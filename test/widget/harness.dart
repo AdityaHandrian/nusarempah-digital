@@ -47,7 +47,7 @@ class Harness {
         penyimpananRahasiaProvider.overrideWithValue(rahasia),
         penyandiProvider.overrideWithValue(penyandi!),
         httpProvider.overrideWithValue(server.klien()),
-        urlServerProvider.overrideWithValue('http://server.uji'),
+        urlServerAwalProvider.overrideWithValue('http://server.uji'),
         jamProvider.overrideWithValue(jam.call),
         konektivitasProvider.overrideWithValue(const Stream.empty()),
         pengambilFotoProvider.overrideWithValue(kamera),

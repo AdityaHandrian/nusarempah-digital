@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
+import '../core/alamat_server.dart';
+import '../core/galat.dart';
 import '../core/keamanan/penyandi.dart';
 import '../core/keamanan/penyimpanan_rahasia.dart';
 import '../core/konfigurasi.dart';
@@ -44,7 +46,37 @@ final penyimpananRahasiaProvider = Provider<PenyimpananRahasia>((ref) => Penyimp
 final penyandiProvider = Provider<PenyandiData>((ref) => throw UnimplementedError('penyandiProvider belum diisi'));
 final httpProvider = Provider<http.Client>((ref) => http.Client());
 final jamProvider = Provider<DateTime Function()>((ref) => () => DateTime.now().toUtc());
-final urlServerProvider = Provider<String>((ref) => Konfigurasi.urlServer);
+
+/// Alamat server saat aplikasi dibuka (tersimpan atau bawaan build).
+/// Di main diisi dari [AlamatServer.muat]; di test diisi alamat tiruan.
+final urlServerAwalProvider = Provider<String>((ref) => Konfigurasi.urlServer);
+
+/// Alamat server yang sedang dipakai. Bisa diganti dari layar masuk.
+class PengaturServer extends Notifier<String> {
+  @override
+  String build() => ref.watch(urlServerAwalProvider);
+
+  /// Memeriksa alamat calon server tanpa menyimpannya.
+  Future<void> uji(String isian) async {
+    final galat = AlamatServer.validasi(isian);
+    if (galat != null) throw GalatValidasi(galat, kolom: 'server');
+    final api = KlienApi(urlDasar: AlamatServer.normalkan(isian), http: ref.read(httpProvider), token: () async => null);
+    await api.sehat();
+  }
+
+  Future<void> ganti(String isian) async {
+    if (ref.read(sesiProvider) != null) throw const GalatPengguna('Keluar dulu sebelum mengganti server.');
+    state = await AlamatServer.ganti(
+      isian: isian,
+      sekarang: state,
+      db: ref.read(basisDataProvider),
+      rahasia: ref.read(penyimpananRahasiaProvider),
+      kunciToken: RepositoriAutentikasiImpl.kunciToken,
+    );
+  }
+}
+
+final urlServerProvider = NotifierProvider<PengaturServer, String>(PengaturServer.new);
 
 /// Folder berkas aplikasi (foto). Di test diganti folder sementara.
 final folderAplikasiProvider = Provider<Future<Directory> Function()>((ref) => getApplicationDocumentsDirectory);

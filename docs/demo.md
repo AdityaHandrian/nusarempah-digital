@@ -5,11 +5,9 @@ Lama demo sekitar 20 menit dengan satu HP Android: babak 1–4 untuk iterasi 1, 
 ## Persiapan
 
 1. Jalankan server dengan data demo, pilih salah satu:
-   - **Server di Render**, lihat [deploy.md](deploy.md).
-   - **Server di laptop**:
-     - jalankan `NR_TOKEN_SECRET=... NR_DEMO_PIN=<PIN> dart run bin/server.dart` di folder `server/`,
-     - sambungkan HP lewat kabel, lalu jalankan `adb reverse tcp:8080 tcp:8080`.
-2. Pasang APK yang dibangun dengan `--dart-define=NR_SERVER_URL=<alamat server>`.
+   - **Server di laptop tanpa akun** (disarankan): laptop tersambung ke hotspot HP, lalu jalankan `.\tool\demo_laptop.ps1`. Langkah lengkapnya di [deploy.md](deploy.md), bagian A.
+   - **Server di Render**, lihat [deploy.md](deploy.md), bagian B.
+2. Pasang APK, lalu di layar masuk ketuk **Server: ...** dan isi alamat server yang ditampilkan skrip (Uji, lalu Simpan).
 3. Data demo bersifat fiktif dan dibuat otomatis:
    - 3 kecamatan pilot, 120 petani, dan sekitar 590 pembelian selama 8 minggu,
    - sebagian pembelian terlambat sinkron,

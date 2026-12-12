@@ -95,11 +95,108 @@ class _LayarMasukState extends ConsumerState<LayarMasuk> {
                   textAlign: TextAlign.center,
                   style: t.textTheme.bodySmall,
                 ),
+                const SizedBox(height: 8),
+                TextButton.icon(
+                  key: const Key('atur-server'),
+                  onPressed: _proses ? null : () => showDialog<void>(context: context, builder: (_) => const DialogServer()),
+                  icon: const Icon(Icons.dns_outlined, size: 18),
+                  label: Text(
+                    ref.watch(urlServerProvider).isEmpty ? 'Server: belum diatur' : 'Server: ${ref.watch(urlServerProvider)}',
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ]),
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Mengatur alamat server (demo dengan laptop lewat hotspot atau tunnel).
+class DialogServer extends ConsumerStatefulWidget {
+  const DialogServer({super.key});
+  @override
+  ConsumerState<DialogServer> createState() => _DialogServerState();
+}
+
+class _DialogServerState extends ConsumerState<DialogServer> {
+  late final _isian = TextEditingController(text: ref.read(urlServerProvider));
+  bool _proses = false;
+  String? _status;
+  bool _berhasil = false;
+
+  @override
+  void dispose() {
+    _isian.dispose();
+    super.dispose();
+  }
+
+  Future<void> _jalankan(Future<void> Function() aksi, String pesanBerhasil, {bool tutup = false}) async {
+    setState(() {
+      _proses = true;
+      _status = null;
+    });
+    try {
+      await aksi();
+      if (tutup && mounted) {
+        Navigator.of(context).pop();
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(pesanBerhasil)));
+        return;
+      }
+      setState(() {
+        _berhasil = true;
+        _status = pesanBerhasil;
+      });
+    } catch (e) {
+      setState(() {
+        _berhasil = false;
+        _status = e is GalatJaringan ? 'Server tidak dapat dihubungi. Periksa alamat dan jaringan.' : pesanGalat(e);
+      });
+    } finally {
+      if (mounted) setState(() => _proses = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    final n = ref.read(urlServerProvider.notifier);
+    return AlertDialog(
+      title: const Text('Alamat server'),
+      content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        TextField(
+          key: const Key('isian-server'),
+          controller: _isian,
+          keyboardType: TextInputType.url,
+          autocorrect: false,
+          decoration: const InputDecoration(labelText: 'Alamat', hintText: 'http://192.168.43.10:8080'),
+        ),
+        const SizedBox(height: 8),
+        Text('Mengganti server menghapus data di ponsel ini yang berasal dari server lama. '
+            'Data yang belum terkirim harus disinkronkan dulu.', style: t.textTheme.bodySmall),
+        if (_status != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Text(_status!,
+                key: const Key('status-server'),
+                style: TextStyle(color: _berhasil ? t.colorScheme.primary : t.colorScheme.error)),
+          ),
+      ]),
+      actions: [
+        TextButton(onPressed: _proses ? null : () => Navigator.of(context).pop(), child: const Text('Batal')),
+        OutlinedButton(
+          key: const Key('uji-server'),
+          onPressed: _proses ? null : () => _jalankan(() => n.uji(_isian.text), 'Server tersambung.'),
+          child: const Text('Uji'),
+        ),
+        FilledButton(
+          key: const Key('simpan-server'),
+          onPressed: _proses ? null : () => _jalankan(() => n.ganti(_isian.text), 'Alamat server disimpan.', tutup: true),
+          child: const Text('Simpan'),
+        ),
+      ],
     );
   }
 }

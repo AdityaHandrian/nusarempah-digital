@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:workmanager/workmanager.dart';
 
+import '../core/alamat_server.dart';
 import '../core/keamanan/penyandi.dart';
 import '../core/keamanan/penyimpanan_rahasia.dart';
 import '../core/konfigurasi.dart';
@@ -31,7 +32,11 @@ void titikMasukLatar() {
   Workmanager().executeTask((tugas, _) async {
     WidgetsFlutterBinding.ensureInitialized();
     final rahasia = PenyimpananRahasiaAman();
-    final awal = ProviderContainer(overrides: [penyimpananRahasiaProvider.overrideWithValue(rahasia)]);
+    final urlServer = await AlamatServer.muat(rahasia);
+    final awal = ProviderContainer(overrides: [
+      penyimpananRahasiaProvider.overrideWithValue(rahasia),
+      urlServerAwalProvider.overrideWithValue(urlServer),
+    ]);
     final repo = awal.read(repoAutentikasiProvider);
     final pengguna = await repo.sesiTersimpan();
     final perangkat = await repo.perangkatId();
@@ -43,6 +48,7 @@ void titikMasukLatar() {
       basisDataProvider.overrideWithValue(db),
       penyimpananRahasiaProvider.overrideWithValue(rahasia),
       penyandiProvider.overrideWithValue(penyandi),
+      urlServerAwalProvider.overrideWithValue(urlServer),
       sesiProvider.overrideWith(() => SesiNotifier(KonteksPengguna(pengguna: pengguna, perangkatId: perangkat))),
     ]);
     try {

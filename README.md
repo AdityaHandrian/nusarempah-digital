@@ -47,7 +47,7 @@ Tanpa `DATABASE_URL`, server memakai penyimpanan memori, jadi data hilang setiap
 
 ## Menjalankan aplikasi di HP Android
 
-Alamat server ditanamkan saat build lewat `--dart-define`, bukan ditulis di kode.
+Alamat server bawaan ditanamkan saat build lewat `--dart-define`, bukan ditulis di kode. Alamat ini bisa diganti dari layar masuk (**Server: ...** → Uji → Simpan), misalnya untuk demo dengan laptop sebagai server lewat hotspot HP atau Cloudflare quick tunnel tanpa akun: jalankan `tool/demo_laptop.ps1`, lihat [docs/deploy.md](docs/deploy.md).
 
 ```bash
 flutter pub get

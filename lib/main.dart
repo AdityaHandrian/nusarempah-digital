@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'app/aplikasi.dart';
 import 'app/penyedia.dart';
 import 'app/sinkron_latar.dart';
+import 'core/alamat_server.dart';
 import 'core/keamanan/penyandi.dart';
 import 'core/keamanan/penyimpanan_rahasia.dart';
 import 'fitur/autentikasi/domain/pengguna.dart';
@@ -18,9 +19,13 @@ Future<void> main() async {
   final rahasia = PenyimpananRahasiaAman();
   final penyandi = await PenyandiData.muat(rahasia);
   final db = bukaBasisData();
+  final urlServer = await AlamatServer.muat(rahasia);
 
   // Pulihkan sesi terakhir supaya agen bisa langsung bekerja tanpa sinyal.
-  final awal = ProviderContainer(overrides: [penyimpananRahasiaProvider.overrideWithValue(rahasia)]);
+  final awal = ProviderContainer(overrides: [
+    penyimpananRahasiaProvider.overrideWithValue(rahasia),
+    urlServerAwalProvider.overrideWithValue(urlServer),
+  ]);
   final repo = awal.read(repoAutentikasiProvider);
   final pengguna = await repo.sesiTersimpan();
   final sesi = pengguna == null ? null : KonteksPengguna(pengguna: pengguna, perangkatId: await repo.perangkatId());
@@ -37,6 +42,7 @@ Future<void> main() async {
       basisDataProvider.overrideWithValue(db),
       penyimpananRahasiaProvider.overrideWithValue(rahasia),
       penyandiProvider.overrideWithValue(penyandi),
+      urlServerAwalProvider.overrideWithValue(urlServer),
       sesiProvider.overrideWith(() => SesiNotifier(sesi)),
     ],
     child: const AplikasiNusaRempah(),
