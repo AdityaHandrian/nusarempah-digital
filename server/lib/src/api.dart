@@ -1,9 +1,12 @@
 import 'dart:convert';
+import 'dart:isolate';
 
 import 'package:nusarempah_protokol/protokol.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 
+import 'aturan_iterasi3.dart';
+import 'dasbor.dart';
 import 'keamanan.dart';
 import 'laporan.dart';
 import 'layanan_bayar.dart';
@@ -22,7 +25,8 @@ class ApiServer {
     this.demo = false,
   })  : _jam = jam ?? (() => DateTime.now().toUtc()),
         slip = slip ?? PembuatSlip(PengirimSlipSimulasi(), jam: jam),
-        laporan = Laporan(simpan) {
+        laporan = Laporan(simpan),
+        dasbor = Dasbor(simpan) {
     this.sinkron = sinkron ?? LayananSinkron(simpan, jam: jam, slip: this.slip);
     bayar = LayananBayar(simpan, slip: this.slip, jam: jam);
   }
@@ -36,6 +40,7 @@ class ApiServer {
   final PenerbitToken token;
   late final LayananSinkron sinkron;
   final Laporan laporan;
+  final Dasbor dasbor;
   final DateTime Function() _jam;
 
   /// Batas percobaan masuk sebelum akun dikunci sementara (N9).
@@ -63,6 +68,9 @@ class ApiServer {
       ..post('/v1/bayar/ekspor', _dgnKlaim(_ekspor))
       ..post('/v1/bayar/impor-mutasi', _dgnKlaim(_imporMutasi))
       ..post('/v1/bayar/simulasi-bank', _dgnKlaim(_simulasiBank))
+      ..get('/v1/dasbor', _dgnKlaim(_dasbor))
+      ..post('/v1/dasbor/input', _dgnKlaim(_inputDasbor))
+      ..get('/v1/ekspor/<jenis>', (Request r, String jenis) => _dgnKlaim((r, k) => _ekspor3(r, k, jenis))(r))
       ..get('/v1/akun', _dgnKlaim(_daftarAkun))
       ..post('/v1/akun', _dgnKlaim(_buatAkun))
       ..post('/v1/akun/<kode>/pin', (Request r, String kode) => _dgnKlaim((r, k) => _gantiPin(r, k, kode))(r))
@@ -102,7 +110,11 @@ class ApiServer {
     if (p.terkunciSampai != null && sekarang.isBefore(p.terkunciSampai!)) {
       return _json({'galat': 'Terlalu banyak percobaan. Coba lagi nanti.'}, status: 429);
     }
-    if (!cocokSandi(sandi, p.hashSandi)) {
+    // PBKDF2 sengaja berat; dijalankan di isolate lain supaya banyak ponsel
+    // yang masuk bersamaan (pagi hari, setelah sinyal kembali) memakai semua
+    // inti CPU dan tidak menahan permintaan sinkron lain.
+    final hash = p.hashSandi;
+    if (!await Isolate.run(() => cocokSandi(sandi, hash))) {
       final gagal = p.gagalBeruntun + 1;
       await simpan.simpanPengguna(gagal >= maksGagal
           ? p.salin(gagalBeruntun: 0, terkunciSampai: sekarang.add(lamaKunci))
@@ -255,6 +267,67 @@ class ApiServer {
         final csv = await bayar.simulasiMutasi(k);
         return Response.ok(csv, headers: {'content-type': 'text/csv; charset=utf-8'});
       });
+
+  // ---------- Dasbor MOV dan ekspor data (F14, N3, N10, N11) ----------
+
+  Future<Response> _dasbor(Request req, Klaim k) async {
+    if (k.peran != Peran.pengurus && k.peran != Peran.keuangan) return _json({'galat': 'Tidak berhak'}, status: 403);
+    final bulan = req.url.queryParameters['bulan'] ?? Dasbor.bulanDari(_jam());
+    if (!JenisInput.polaBulan.hasMatch(bulan)) return _json({'galat': 'Bulan tidak valid'}, status: 400);
+    final h = await dasbor.hitung(bulan);
+    // Angka yang sudah diisi, supaya layar isian bisa menampilkannya.
+    final isian = {
+      for (final r in await simpan.semua(Entitas.inputIndikator))
+        if (r.data['bulan'] == bulan || r.data['bulan'] == JenisInput.bulanDasar) r.data['jenis']: r.data['nilai'],
+    };
+    return _json({...h, 'isian': isian});
+  }
+
+  Future<Response> _inputDasbor(Request req, Klaim k) async {
+    if (k.peran != Peran.pengurus && k.peran != Peran.keuangan) return _json({'galat': 'Tidak berhak'}, status: 403);
+    final j = await _badan(req);
+    if (j == null) return _json({'galat': 'Format permintaan salah'}, status: 400);
+    try {
+      final r = await simpanInputIndikator(simpan, k, j, _jam());
+      return _json({'ok': true, 'id': r.id});
+    } on GalatHak catch (e) {
+      return _json({'galat': e.pesan}, status: 403);
+    } on Penolakan catch (e) {
+      return _json({'galat': e.alasan}, status: 400);
+    }
+  }
+
+  Future<Response> _ekspor3(Request req, Klaim k, String jenis) async {
+    if (!_bolehLaporan(k)) return _json({'galat': 'Tidak berhak'}, status: 403);
+    final q = req.url.queryParameters;
+    final kec = k.peran.lintasKecamatan ? q['kecamatan'] : k.kecamatan;
+    final String csv;
+    switch (jenis) {
+      case 'petani.csv':
+        csv = await dasbor.csvPetani(kecamatan: kec);
+      case 'pembelian.csv':
+        csv = await laporan.csvPembelian(kecamatan: kec);
+      case 'batch.csv':
+        csv = await dasbor.csvBatch(kecamatan: kec);
+      case 'pengiriman.csv':
+        csv = await dasbor.csvPengiriman(kecamatan: kec);
+      case 'dasbor.csv':
+        if (k.peran != Peran.pengurus && k.peran != Peran.keuangan) return _json({'galat': 'Tidak berhak'}, status: 403);
+        final bulan = q['bulan'] ?? Dasbor.bulanDari(_jam());
+        if (!JenisInput.polaBulan.hasMatch(bulan)) return _json({'galat': 'Bulan tidak valid'}, status: 400);
+        csv = await dasbor.csvDasbor(bulan);
+      case 'audit.csv':
+        // Jejak audit lengkap hanya untuk pengurus (pengawas internal).
+        if (k.peran != Peran.pengurus) return _json({'galat': 'Tidak berhak'}, status: 403);
+        csv = await dasbor.csvAudit(
+          dari: q['dari'] == null ? null : DateTime.tryParse(q['dari']!),
+          sampai: q['sampai'] == null ? null : DateTime.tryParse(q['sampai']!),
+        );
+      default:
+        return _json({'galat': 'Jenis ekspor tidak dikenal'}, status: 404);
+    }
+    return Response.ok(csv, headers: {'content-type': 'text/csv; charset=utf-8'});
+  }
 
   // ---------- Akun agen (F9, N4, N9) ----------
 

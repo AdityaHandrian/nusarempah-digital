@@ -5,6 +5,12 @@ import '../../app/penyedia.dart';
 import '../../app/widget_umum.dart';
 import '../akun/layar_akun.dart';
 import '../autentikasi/domain/pengguna.dart';
+import '../dasbor/layar_dasbor.dart';
+import '../dasbor/layar_ekspor.dart';
+import '../ketertelusuran/presentasi/layar_batch.dart';
+import '../ketertelusuran/presentasi/layar_pengiriman.dart';
+import '../ketertelusuran/presentasi/layar_telusur.dart';
+import '../ketertelusuran/presentasi/layar_uji_telusur.dart';
 import '../laporan/layar_laporan.dart';
 import '../mutu/presentasi/layar_standar_grade.dart';
 import '../mutu/presentasi/layar_tabel_harga.dart';
@@ -50,6 +56,21 @@ class LayarBeranda extends ConsumerWidget {
         TombolMenu(key: const Key('menu-stok'), ikon: Icons.warehouse_outlined, label: 'Stok Gudang', onTap: () => _buka(context, const LayarStok())),
       if (HakAkses.kelolaGudang(p.peran))
         TombolMenu(key: const Key('menu-opname'), ikon: Icons.fact_check_outlined, label: 'Stock Opname', onTap: () => _buka(context, const LayarOpname())),
+      if (HakAkses.lihatDasbor(p.peran))
+        TombolMenu(
+            key: const Key('menu-dasbor'),
+            ikon: Icons.dashboard_outlined,
+            label: 'Dasbor MOV',
+            warna: Theme.of(context).colorScheme.tertiaryContainer,
+            onTap: () => _buka(context, const LayarDasbor())),
+      if (HakAkses.telusuriBatch(p.peran))
+        TombolMenu(key: const Key('menu-batch'), ikon: Icons.qr_code_2, label: 'Batch & Label QR', onTap: () => _buka(context, const LayarBatch())),
+      if (HakAkses.telusuriBatch(p.peran))
+        TombolMenu(key: const Key('menu-telusur'), ikon: Icons.qr_code_scanner, label: 'Telusuri Batch', onTap: () => _buka(context, const LayarTelusur())),
+      if (HakAkses.lihatPengiriman(p.peran))
+        TombolMenu(key: const Key('menu-kirim'), ikon: Icons.local_shipping_outlined, label: 'Pengiriman', onTap: () => _buka(context, const LayarPengiriman())),
+      if (HakAkses.catatUjiTelusur(p.peran))
+        TombolMenu(key: const Key('menu-uji-telusur'), ikon: Icons.fact_check, label: 'Uji Telusur', onTap: () => _buka(context, const LayarUjiTelusur())),
       if (HakAkses.lihatUjiSilang(p.peran))
         TombolMenu(key: const Key('menu-uji'), ikon: Icons.rule, label: 'Uji Silang', onTap: () => _buka(context, const LayarUjiSilang())),
       TombolMenu(key: const Key('menu-harga'), ikon: Icons.price_change_outlined, label: 'Tabel Harga', onTap: () => _buka(context, const LayarTabelHarga())),
@@ -58,6 +79,8 @@ class LayarBeranda extends ConsumerWidget {
         TombolMenu(key: const Key('menu-slip'), ikon: Icons.sms_outlined, label: 'Slip ke Petani', onTap: () => _buka(context, const LayarSlip())),
       if (HakAkses.lihatLaporan(p.peran))
         TombolMenu(key: const Key('menu-laporan'), ikon: Icons.insights_outlined, label: 'Indikator Uji', onTap: () => _buka(context, const LayarLaporan())),
+      if (HakAkses.ekspor(p.peran))
+        TombolMenu(key: const Key('menu-ekspor'), ikon: Icons.download_outlined, label: 'Ekspor CSV', onTap: () => _buka(context, const LayarEkspor())),
       if (HakAkses.kelolaAkun(p.peran))
         TombolMenu(key: const Key('menu-akun'), ikon: Icons.manage_accounts_outlined, label: 'Akun', onTap: () => _buka(context, const LayarAkun())),
       TombolMenu(key: const Key('menu-petani'), ikon: Icons.people_alt_outlined, label: 'Petani', onTap: () => _buka(context, const LayarDaftarPetani())),

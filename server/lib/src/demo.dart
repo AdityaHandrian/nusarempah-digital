@@ -4,6 +4,8 @@ import 'dart:math';
 import 'package:nusarempah_protokol/protokol.dart';
 
 import 'acuan.dart';
+import 'aturan_iterasi3.dart';
+import 'dasbor.dart';
 import 'keamanan.dart';
 import 'penyimpanan.dart';
 import 'slip.dart';
@@ -67,6 +69,7 @@ abstract final class DataDemo {
   /// Komoditas: (id, porsi transaksi, harga dasar per kg, berat tipikal maks).
   static const _komoditas = [('cengkeh', 0.5, 100000, 120.0), ('pala', 0.35, 90000, 100.0), ('fuli', 0.15, 220000, 25.0)];
 
+  static const _pembeli = ['PT Rempah Nusantara Ekspor (demo)', 'CV Cengkeh Timur (demo)', 'PT Pala Banda Lestari (demo)'];
   static const _alasanBatal = ['Salah input berat, dicatat ulang', 'Petani membatalkan penjualan', 'Komoditas salah pilih'];
 
   /// Standar grade CONTOH (placeholder) sampai petugas mutu menyerahkan
@@ -127,10 +130,12 @@ int _crc32(List<int> data) {
 class RingkasanDemo {
   int petani = 0, lahan = 0, pembelian = 0, pembatalan = 0, penerimaan = 0, selisihTimbangBesar = 0, terlambat = 0, opname = 0;
   int slip = 0, dibayar = 0, ujiSilang = 0;
+  int batch = 0, pengiriman = 0, hasilPembeli = 0, ujiTelusur = 0;
   @override
   String toString() => 'petani $petani, lahan $lahan, pembelian $pembelian (terlambat sinkron $terlambat), '
       'pembatalan $pembatalan, penerimaan $penerimaan (selisih > 2%: $selisihTimbangBesar), opname $opname, '
-      'slip $slip, dibayar $dibayar, uji silang $ujiSilang';
+      'slip $slip, dibayar $dibayar, uji silang $ujiSilang, batch $batch, pengiriman $pengiriman, '
+      'hasil pembeli $hasilPembeli, uji telusur $ujiTelusur';
 }
 
 /// Mengisi data demo. Tidak melakukan apa pun jika data demo sudah ada,
@@ -224,11 +229,43 @@ Future<RingkasanDemo?> isiDataDemo(
     Future<Rekaman> hargaPada(String kom, String grade, DateTime pada) async =>
         (await s.ambil(Entitas.harga, DataDemo.idHarga(kom, grade, pada.isBefore(mulaiHarga[1]) ? 1 : 2)))!;
 
+    final semuaBatch = <({String id, String kec, DateTime pada, String gudangKode})>[];
     for (final kec in DataDemo.kecamatan) {
+      final lahanPetani = <String, List<(String, String)>>{};
       final agen = [for (final a in DataDemo.akun) if (a.$4 == kec && a.$3 == Peran.agen) a.$1];
       final gudangKode = DataDemo.akun.firstWhere((a) => a.$4 == kec && a.$3 == Peran.gudang).$1;
       final gudangId = DataDemo._gudang[kec]!;
       final desa = DataDemo._desa[kec]!;
+
+      // Opname memakai stok sistem yang sebenarnya, lalu disesuaikan ke fisik.
+      Future<void> opname(Map<String, double> stok, DateTime pada, double min, double rentang) async {
+        for (final kom in ['cengkeh', 'pala']) {
+          final sistem = bulat(stok[kom] ?? 0, 2);
+          if (sistem <= 0) continue;
+          final fisik = bulat(sistem * (1 - (min + acak.nextDouble() * rentang)), 2);
+          final selisihKg = bulat(fisik - sistem, 2);
+          await tulis(Entitas.opname, id('opname'), {
+            'gudang_id': gudangId,
+            'komoditas': kom,
+            'berat_sistem_kg': sistem,
+            'berat_fisik_kg': fisik,
+            'selisih_kg': selisihKg,
+            'selisih_persen': bulat(selisihKg.abs() / sistem * 100, 2),
+            'disesuaikan': true,
+            'catatan': 'Opname bulanan (demo): susut pengeringan dan karung',
+          }, kec, pada, 'u-$gudangKode', Peran.gudang);
+          await tulis(Entitas.mutasiStok, id('mutasi'), {
+            'gudang_id': gudangId,
+            'komoditas': kom,
+            'jenis': 'penyesuaian',
+            'berat_kg': selisihKg,
+            'ref_id': null,
+            'catatan': 'Penyesuaian hasil opname',
+          }, kec, pada.add(const Duration(minutes: 1)), 'u-$gudangKode', Peran.gudang);
+          stok[kom] = fisik;
+          r.opname++;
+        }
+      }
 
       // --- Petani dan lahan (F1), didaftarkan 9–8 minggu lalu.
       final petani = <({String id, String kode, String nama, String desa, String agen})>[];
@@ -262,7 +299,9 @@ Future<RingkasanDemo?> isiDataDemo(
         r.petani++;
         for (var j = 0; j < 1 + acak.nextInt(2); j++) {
           final kom = j == 0 ? 'cengkeh' : (acak.nextBool() ? 'pala' : 'cengkeh');
-          await tulis(Entitas.lahan, id('lahan'), {
+          final idLahan = id('lahan');
+          lahanPetani.putIfAbsent(p.id, () => []).add((idLahan, kom));
+          await tulis(Entitas.lahan, idLahan, {
             'petani_id': p.id,
             'nama': 'Kebun ${['Atas', 'Bawah', 'Dusun', 'Pantai'][acak.nextInt(4)]}',
             'desa': p.desa,
@@ -276,7 +315,13 @@ Future<RingkasanDemo?> isiDataDemo(
       }
 
       // --- Pembelian 8 minggu (F2), penerimaan gudang (F3), pembatalan.
-      final stokMasuk = <String, double>{};
+      // Stok sistem per komoditas (penerimaan − pengiriman ± penyesuaian),
+      // pembelian diterima yang belum dibatch, dan batch yang menunggu dikirim.
+      final stok = <String, double>{};
+      final antre = <String, List<({String id, double berat, DateTime pada})>>{};
+      final siapKirim = <({String id, String kode, String kom, double berat})>[];
+      var urutBatch = 0, urutKirim = 0;
+      String tglKode(DateTime w) => '${(w.year % 100).toString().padLeft(2, '0')}${w.month.toString().padLeft(2, '0')}${w.day.toString().padLeft(2, '0')}';
       for (var hari = 56; hari >= 0; hari--) {
         final jumlah = 2 + acak.nextInt(4); // 2–5 transaksi per hari per kecamatan
         for (var n = 0; n < jumlah; n++) {
@@ -312,7 +357,7 @@ Future<RingkasanDemo?> isiDataDemo(
             'petani_id': p.id,
             'petani_kode': p.kode,
             'petani_nama': p.nama,
-            'lahan_id': null,
+            'lahan_id': (lahanPetani[p.id]!.where((l) => l.$2 == kom.$1).firstOrNull ?? lahanPetani[p.id]!.first).$1,
             'desa': p.desa,
             'komoditas': kom.$1,
             'gudang_id': gudangId,
@@ -359,6 +404,8 @@ Future<RingkasanDemo?> isiDataDemo(
             'grade_gudang': gradeGudang,
           }, kec, padaTerima, 'u-$gudangKode', Peran.gudang);
           r.penerimaan++;
+          stok[kom.$1] = (stok[kom.$1] ?? 0) + terima;
+          antre.putIfAbsent('${kom.$1}|$gradeGudang', () => []).add((id: idBeli, berat: terima, pada: padaTerima));
 
           // Uji silang dengan pembeli pada ±1 dari 6 penerimaan.
           if (acak.nextDouble() < 0.17) {
@@ -407,54 +454,177 @@ Future<RingkasanDemo?> isiDataDemo(
           jamSlip = padaBank.add(const Duration(hours: 2));
           await slip.pembayaran(s, beli, padaBank);
           r.dibayar++;
-          stokMasuk[kom.$1] = (stokMasuk[kom.$1] ?? 0) + terima;
         }
 
-        // Pengiriman ke pembeli tiap Senin (stok keluar), supaya stok realistis.
+        // Tiap Senin (F11, F12): batch minggu lalu dikirim ke pembeli, lalu
+        // pembelian yang sudah diterima dibentuk menjadi batch baru per
+        // komoditas dan grade. Pembeli melapor hasilnya 4–6 hari kemudian (F8).
         final tglHari = DateTime.utc(kini.year, kini.month, kini.day).subtract(Duration(days: hari));
-        if (tglHari.weekday == DateTime.monday && hari > 3) {
-          for (final kom in stokMasuk.keys.toList()) {
-            final keluar = bulat(stokMasuk[kom]! * 0.7);
-            if (keluar <= 0) continue;
-            stokMasuk[kom] = stokMasuk[kom]! - keluar;
-            await tulis(Entitas.mutasiStok, id('mutasi'), {
+        if (tglHari.weekday == DateTime.monday && hari > 0) {
+          final padaKirim = tglHari.add(const Duration(hours: 1));
+          if (siapKirim.isNotEmpty && padaKirim.isBefore(kini)) {
+            final idKirim = id('kirim');
+            final total = bulat(siapKirim.fold(0.0, (t, b) => t + b.berat), 2);
+            final kirim = await tulis(Entitas.pengiriman, idKirim, {
+              'no_surat_jalan': 'SJ-$gudangKode-${tglKode(tglHari)}-${(++urutKirim).toString().padLeft(3, '0')}',
+              'gudang_id': gudangId,
+              'pembeli': DataDemo._pembeli[acak.nextInt(DataDemo._pembeli.length)],
+              'tujuan': 'Pelabuhan ${kec.replaceFirst('Pilot ', '')}',
+              'batch_ids': [for (final b in siapKirim) b.id],
+              'berat_kg': total,
+              'catatan': null,
+            }, kec, padaKirim, 'u-$gudangKode', Peran.gudang);
+            await pascaIterasi3[Entitas.pengiriman]!(s, kirim);
+            r.pengiriman++;
+            final perKom = <String, double>{};
+            for (final b in siapKirim) {
+              perKom[b.kom] = (perKom[b.kom] ?? 0) + b.berat;
+            }
+            for (final e in perKom.entries) {
+              stok[e.key] = (stok[e.key] ?? 0) - e.value;
+              await tulis(Entitas.mutasiStok, id('mutasi'), {
+                'gudang_id': gudangId,
+                'komoditas': e.key,
+                'jenis': 'kirim',
+                'berat_kg': -bulat(e.value, 2),
+                'ref_id': idKirim,
+                'catatan': 'Pengiriman ${kirim.data['no_surat_jalan']}',
+              }, kec, padaKirim.add(const Duration(minutes: 1)), 'u-$gudangKode', Peran.gudang);
+            }
+            // Penolakan mutu membaik selama pilot: ±12% di awal, ±7% di akhir.
+            final padaHasil = padaKirim.add(Duration(days: 4 + acak.nextInt(3)));
+            if (padaHasil.isBefore(kini)) {
+              final peluang = 0.45 - 0.2 * (1 - hari / 56);
+              await tulis(Entitas.hasilPembeli, idKirim, {
+                'pengiriman_id': idKirim,
+                'tanggal_terima': padaHasil.toIso8601String(),
+                'item': [
+                  for (final b in siapKirim)
+                    () {
+                      final masalah = acak.nextDouble() < peluang;
+                      final porsi = masalah ? 0.1 + acak.nextDouble() * 0.25 : 0.0;
+                      final tolak = bulat(b.berat * porsi * 0.4, 2), turun = bulat(b.berat * porsi * 0.6, 2);
+                      final susut = bulat(b.berat * acak.nextDouble() * 0.008, 2);
+                      final x = acak.nextDouble();
+                      final alasan = !masalah
+                          ? <String>[]
+                          : [x < 0.5 ? 'kadar_air' : x < 0.8 ? 'benda_asing' : x < 0.95 ? 'ukuran' : 'lainnya'];
+                      return {
+                        'batch_id': b.id,
+                        'berat_diterima_kg': bulat(b.berat - tolak - turun - susut, 2),
+                        'berat_ditolak_kg': tolak,
+                        'berat_turun_kelas_kg': turun,
+                        'alasan': alasan,
+                        'keterangan': alasan.contains('lainnya') ? 'Sebagian biji berjamur (demo)' : null,
+                      };
+                    }(),
+                ],
+                'catatan': 'Laporan penerimaan pembeli (demo)',
+              }, kec, padaHasil, 'u-$gudangKode', Peran.gudang);
+              r.hasilPembeli++;
+            }
+            siapKirim.clear();
+          }
+          for (final e in antre.entries.toList()..sort((a, b) => a.key.compareTo(b.key))) {
+            if (e.value.isEmpty) continue;
+            final [kom, grade] = e.key.split('|');
+            final padaBatch = tglHari.add(Duration(minutes: 5 + urutBatch));
+            if (!padaBatch.isBefore(kini)) continue;
+            final idBatch = id('batch');
+            final kode = 'B-$gudangKode-${tglKode(tglHari)}-${(++urutBatch).toString().padLeft(3, '0')}';
+            final berat = bulat(e.value.fold(0.0, (t, b) => t + b.berat), 2);
+            final b = await tulis(Entitas.batch, idBatch, {
+              'kode': kode,
               'gudang_id': gudangId,
               'komoditas': kom,
-              'jenis': 'keluar',
-              'berat_kg': -keluar,
-              'ref_id': null,
-              'catatan': 'Dikirim ke pembeli (demo)',
-            }, kec, tglHari.add(const Duration(hours: 3)), 'u-$gudangKode', Peran.gudang);
+              'grade': grade,
+              'pembelian_ids': [for (final x in e.value) x.id],
+              'berat_kg': berat,
+              'catatan': null,
+            }, kec, padaBatch, 'u-$gudangKode', Peran.gudang);
+            await pascaIterasi3[Entitas.batch]!(s, b);
+            siapKirim.add((id: idBatch, kode: kode, kom: kom, berat: berat));
+            semuaBatch.add((id: idBatch, kec: kec, pada: padaBatch, gudangKode: gudangKode));
+            r.batch++;
+            e.value.clear();
           }
+        }
+
+        // Stock opname akhir bulan (F4): selisih ±5–7% di bulan pertama pilot.
+        if (hari > 0 && tglHari.add(const Duration(days: 1)).month != tglHari.month) {
+          await opname(stok, tglHari.add(const Duration(hours: 10)), 0.05, 0.02);
         }
       }
 
       // --- Stock opname terakhir (F4): selisih ±3–5%, lalu disesuaikan.
-      final padaOpname = kini.subtract(const Duration(hours: 1));
-      for (final kom in ['cengkeh', 'pala']) {
-        final sistem = bulat(stokMasuk[kom] ?? 0);
-        if (sistem <= 0) continue;
-        final fisik = bulat(sistem * (1 - (0.03 + acak.nextDouble() * 0.02)));
-        final selisihKg = bulat(fisik - sistem);
-        await tulis(Entitas.opname, id('opname'), {
-          'gudang_id': gudangId,
-          'komoditas': kom,
-          'berat_sistem_kg': sistem,
-          'berat_fisik_kg': fisik,
-          'selisih_kg': selisihKg,
-          'selisih_persen': bulat(selisihKg.abs() / sistem * 100, 2),
-          'disesuaikan': true,
-          'catatan': 'Opname bulanan (demo): susut pengeringan dan karung',
-        }, kec, padaOpname, 'u-$gudangKode', Peran.gudang);
-        await tulis(Entitas.mutasiStok, id('mutasi'), {
-          'gudang_id': gudangId,
-          'komoditas': kom,
-          'jenis': 'penyesuaian',
-          'berat_kg': selisihKg,
-          'ref_id': null,
-          'catatan': 'Penyesuaian hasil opname',
-        }, kec, padaOpname.add(const Duration(minutes: 1)), 'u-$gudangKode', Peran.gudang);
-        r.opname++;
+      await opname(stok, kini.subtract(const Duration(hours: 1)), 0.03, 0.02);
+    }
+
+    // --- Uji telusur acak 30 batch per bulan (indikator ketertelusuran):
+    // ±80% terlacak bulan lalu, ±90% bulan ini.
+    final awalIni = Dasbor.rentang(Dasbor.bulanDari(kini)).awal;
+    final awalLalu = Dasbor.rentang(Dasbor.bulanDari(awalIni.subtract(const Duration(days: 1)))).awal;
+    const masalah = ['Label QR rusak terkena air, kode tidak terbaca', 'Isi karung tercampur dengan batch lain', 'Nota asal tidak ditemukan di gudang'];
+    for (final (awal, akhir, gagal) in [(awalLalu, awalIni, 6), (awalIni, kini, 3)]) {
+      final calon = semuaBatch.where((b) => b.pada.isBefore(akhir)).toList()..shuffle(acak);
+      final sampel = calon.take(Dasbor.sampelTelusur).toList();
+      for (final (i, b) in sampel.indexed) {
+        final rentang = akhir.difference(awal).inMinutes;
+        var pada = awal.add(Duration(minutes: (rentang * (i + 0.5) / sampel.length).round()));
+        if (pada.isBefore(b.pada)) pada = b.pada.add(const Duration(hours: 2));
+        if (!pada.isBefore(kini)) continue;
+        final ok = i >= gagal;
+        await tulis(Entitas.ujiTelusur, id('telusur'), {
+          'batch_id': b.id,
+          'terlacak': ok,
+          'catatan': ok ? 'QR terbaca, semua nota dan petani asal cocok (demo)' : masalah[i % masalah.length],
+        }, b.kec, pada, 'u-$pgr', Peran.pengurus);
+        r.ujiTelusur++;
+      }
+    }
+  });
+
+  // --- Angka bulanan dasbor (F14): jumlah nota pilot, survei, dan biaya.
+  final bulanIni = Dasbor.bulanDari(kini);
+  final bulanLalu = Dasbor.bulanDari(Dasbor.rentang(bulanIni).awal.subtract(const Duration(days: 1)));
+  final bulanAwal = Dasbor.bulanDari(Dasbor.rentang(bulanLalu).awal.subtract(const Duration(days: 1)));
+  final batal = {for (final b in await simpan.semua(Entitas.pembatalan)) b.id};
+  final perBulan = <String, int>{};
+  for (final b in await simpan.semua(Entitas.pembelian)) {
+    if (!batal.contains(b.id)) perBulan.update(Dasbor.bulanDari(b.diubahPada), (n) => n + 1, ifAbsent: () => 1);
+  }
+  await simpan.transaksi((s) async {
+    Future<void> isi(String bulan, JenisInput j, num nilai, String oleh, Peran peran, {String? catatan}) => s.simpan(Rekaman(
+          entitas: Entitas.inputIndikator,
+          id: '$bulan:${j.kode}',
+          data: {'bulan': bulan, 'jenis': j.kode, 'nilai': nilai, 'catatan': catatan ?? 'Data demo', 'demo': true},
+          kecamatan: kecamatanSemua,
+          diubahPada: kini,
+          diubahOleh: 'u-${peran == Peran.pengurus ? pgr : keu}',
+          peran: peran,
+        ));
+    // Cakupan naik dari ±72% ke ±86% (target 3 bulan 60%, 6 bulan 80%).
+    for (final (bulan, porsi) in [(bulanLalu, 0.72), (bulanIni, 0.86)]) {
+      final n = perBulan[bulan] ?? 0;
+      if (n > 0) await isi(bulan, JenisInput.totalTransaksiPilot, (n / porsi).round(), pgr, Peran.pengurus, catatan: 'Pencocokan nota dan bukti bayar (demo)');
+    }
+    await isi(bulanAwal, JenisInput.surveiTransparansi, 52, pgr, Peran.pengurus, catatan: 'Survei awal oleh pendamping Pemda (demo)');
+    await isi(bulanIni, JenisInput.surveiTransparansi, 78, pgr, Peran.pengurus, catatan: 'Survei lanjutan oleh pendamping Pemda (demo)');
+    // Biaya: bulan lalu ±Rp76 ribu per transaksi (indeks ±106), bulan ini
+    // ±Rp67 ribu (indeks ±93) karena slip dan rekap manual berkurang.
+    await isi(JenisInput.bulanDasar, JenisInput.biayaDasarPerTransaksi, 72000, keu, Peran.keuangan, catatan: 'Dari laporan keuangan sebelum pilot (demo)');
+    const porsiKomponen = {
+      JenisInput.biayaAdministrasi: 0.44,
+      JenisInput.biayaKomunikasi: 0.10,
+      JenisInput.biayaPerangkat: 0.28,
+      JenisInput.biayaCloud: 0.18,
+    };
+    for (final (bulan, perTransaksi) in [(bulanLalu, 76000), (bulanIni, 67000)]) {
+      final total = (perBulan[bulan] ?? 0) * perTransaksi;
+      if (total == 0) continue;
+      for (final e in porsiKomponen.entries) {
+        await isi(bulan, e.key, (total * e.value / 1000).round() * 1000, keu, Peran.keuangan,
+            catatan: bulan == bulanIni ? 'Biaya berjalan sampai hari ini (demo)' : null);
       }
     }
   });

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:nusarempah_protokol/protokol.dart';
 
 import 'aturan_iterasi2.dart';
+import 'aturan_iterasi3.dart';
 import 'keamanan.dart';
 import 'penyimpanan.dart';
 import 'slip.dart';
@@ -28,11 +29,12 @@ class LayananSinkron {
   LayananSinkron(this._simpan, {DateTime Function()? jam, PembuatSlip? slip})
       : _jam = jam ?? (() => DateTime.now().toUtc()),
         slip = slip ?? PembuatSlip(PengirimSlipSimulasi(), jam: jam) {
-    for (final m in [_pemeriksaIterasi1, pemeriksaIterasi2]) {
+    for (final m in [_pemeriksaIterasi1, pemeriksaIterasi2, pemeriksaIterasi3]) {
       m.forEach((e, f) => _pemeriksa.putIfAbsent(e, () => []).add(f));
     }
     _pasca[Entitas.pembelian] = this.slip.pembelian;
     _pasca[Entitas.pembatalan] = this.slip.pembatalan;
+    _pasca.addAll(pascaIterasi3);
   }
 
   final Penyimpanan _simpan;

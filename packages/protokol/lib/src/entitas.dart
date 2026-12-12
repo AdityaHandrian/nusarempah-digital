@@ -73,6 +73,27 @@ abstract final class Entitas {
   /// tindakan keuangan (setujui, ekspor ke bank, impor mutasi bank).
   static const statusBayar = 'status_bayar';
 
+  // --- Iterasi 3: ketertelusuran, pengiriman, dasbor (F8, F11, F12, F14) ---
+  /// Batch gudang berisi daftar pembelian asal, diberi label QR (F11, ADR 5).
+  static const batch = 'batch';
+
+  /// Pengiriman batch ke pembeli, sekaligus stok keluar (F12).
+  static const pengiriman = 'pengiriman';
+
+  /// Hasil penerimaan pembeli per pengiriman beserta alasan penolakan (F8).
+  static const hasilPembeli = 'hasil_pembeli';
+
+  /// Uji telusur batch sampai ke petani dan lahan (indikator ketertelusuran).
+  static const ujiTelusur = 'uji_telusur';
+
+  /// Angka bulanan yang tidak berasal dari transaksi (biaya, survei, jumlah
+  /// nota pilot) untuk dasbor MOV (F14). Diisi lewat API, hanya di server.
+  static const inputIndikator = 'input_indikator';
+
+  /// Indeks keunikan di server (satu pembelian hanya di satu batch, satu
+  /// batch hanya sekali dikirim). Tidak pernah dikirim ke perangkat.
+  static const indeksUnik = 'indeks_unik';
+
   static const _pencatat = {Peran.agen, Peran.gudang};
   static const _semua = {Peran.agen, Peran.gudang, Peran.keuangan, Peran.pengurus};
 
@@ -94,6 +115,12 @@ abstract final class Entitas {
     ujiSilang: DefinisiEntitas(ujiSilang, SifatEntitas.catatan, {Peran.gudang, Peran.pengurus}),
     slip: DefinisiEntitas(slip, SifatEntitas.catatan, {}),
     statusBayar: DefinisiEntitas(statusBayar, SifatEntitas.catatan, {}),
+    batch: DefinisiEntitas(batch, SifatEntitas.catatan, {Peran.gudang}),
+    pengiriman: DefinisiEntitas(pengiriman, SifatEntitas.catatan, {Peran.gudang}),
+    hasilPembeli: DefinisiEntitas(hasilPembeli, SifatEntitas.catatan, {Peran.gudang, Peran.pengurus}),
+    ujiTelusur: DefinisiEntitas(ujiTelusur, SifatEntitas.catatan, {Peran.gudang, Peran.pengurus}),
+    inputIndikator: DefinisiEntitas(inputIndikator, SifatEntitas.catatan, {}, ditarikKlien: false),
+    indeksUnik: DefinisiEntitas(indeksUnik, SifatEntitas.catatan, {}, ditarikKlien: false),
   };
 
   static DefinisiEntitas? cari(String nama) => semua[nama];

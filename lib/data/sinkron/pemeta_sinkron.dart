@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:nusarempah_protokol/protokol.dart';
 
@@ -125,6 +127,50 @@ class PemetaSinkron {
         'disesuaikan': b.disesuaikan,
         'catatan': b.catatan,
       };
+
+  static Map<String, Object?> dataBatch(BarisBatch b) => {
+        'kode': b.kode,
+        'gudang_id': b.gudangId,
+        'komoditas': b.komoditas,
+        'grade': b.grade,
+        'pembelian_ids': jsonDecode(b.pembelianIds),
+        'berat_kg': b.beratKg,
+        'catatan': b.catatan,
+      };
+
+  static Map<String, Object?> dataPengiriman(BarisPengiriman b) => {
+        'no_surat_jalan': b.noSuratJalan,
+        'gudang_id': b.gudangId,
+        'pembeli': b.pembeli,
+        'tujuan': b.tujuan,
+        'batch_ids': jsonDecode(b.batchIds),
+        'berat_kg': b.beratKg,
+        'catatan': b.catatan,
+      };
+
+  static Map<String, Object?> dataHasilPembeli(BarisHasilPembeli b) => {
+        'pengiriman_id': b.id,
+        'tanggal_terima': b.tanggalTerima.toUtc().toIso8601String(),
+        'item': jsonDecode(b.item),
+        'catatan': b.catatan,
+      };
+
+  static Map<String, Object?> dataUjiTelusur(BarisUjiTelusur b) => {'batch_id': b.batchId, 'terlacak': b.terlacak, 'catatan': b.catatan};
+
+  /// Menyimpan batch beserta daftar anggotanya.
+  Future<void> simpanBatch(BarisBatch b) async {
+    await _db.into(_db.tabelBatch).insertOnConflictUpdate(b);
+    for (final id in (jsonDecode(b.pembelianIds) as List).cast<String>()) {
+      await _db.into(_db.tabelAnggotaBatch).insert(BarisAnggotaBatch(batchId: b.id, pembelianId: id), mode: InsertMode.insertOrIgnore);
+    }
+  }
+
+  Future<void> simpanPengiriman(BarisPengiriman b) async {
+    await _db.into(_db.tabelPengiriman).insertOnConflictUpdate(b);
+    for (final id in (jsonDecode(b.batchIds) as List).cast<String>()) {
+      await _db.into(_db.tabelKirimBatch).insert(BarisKirimBatch(pengirimanId: b.id, batchId: id), mode: InsertMode.insertOrIgnore);
+    }
+  }
 
   // ---------------------------------------------------------------- masuk
 
@@ -340,6 +386,58 @@ class PemetaSinkron {
               diubahOleh: r.diubahOleh,
               seqServer: r.seq,
             ));
+      case Entitas.batch:
+        await simpanBatch(BarisBatch(
+          id: r.id,
+          kode: _s(d['kode']),
+          gudangId: _s(d['gudang_id']),
+          komoditas: _s(d['komoditas']),
+          grade: _s(d['grade']),
+          pembelianIds: jsonEncode(d['pembelian_ids'] ?? const []),
+          beratKg: _d(d['berat_kg']),
+          catatan: d['catatan'] as String?,
+          kecamatan: r.kecamatan,
+          diubahPada: r.diubahPada,
+          diubahOleh: r.diubahOleh,
+          seqServer: r.seq,
+        ));
+      case Entitas.pengiriman:
+        await simpanPengiriman(BarisPengiriman(
+          id: r.id,
+          noSuratJalan: _s(d['no_surat_jalan']),
+          gudangId: _s(d['gudang_id']),
+          pembeli: _s(d['pembeli']),
+          tujuan: d['tujuan'] as String?,
+          batchIds: jsonEncode(d['batch_ids'] ?? const []),
+          beratKg: _d(d['berat_kg']),
+          catatan: d['catatan'] as String?,
+          kecamatan: r.kecamatan,
+          diubahPada: r.diubahPada,
+          diubahOleh: r.diubahOleh,
+          seqServer: r.seq,
+        ));
+      case Entitas.hasilPembeli:
+        await _db.into(_db.tabelHasilPembeli).insertOnConflictUpdate(BarisHasilPembeli(
+              id: r.id,
+              tanggalTerima: DateTime.parse(_s(d['tanggal_terima'])),
+              item: jsonEncode(d['item'] ?? const []),
+              catatan: d['catatan'] as String?,
+              kecamatan: r.kecamatan,
+              diubahPada: r.diubahPada,
+              diubahOleh: r.diubahOleh,
+              seqServer: r.seq,
+            ));
+      case Entitas.ujiTelusur:
+        await _db.into(_db.tabelUjiTelusur).insertOnConflictUpdate(BarisUjiTelusur(
+              id: r.id,
+              batchId: _s(d['batch_id']),
+              terlacak: d['terlacak'] == true,
+              catatan: d['catatan'] as String?,
+              kecamatan: r.kecamatan,
+              diubahPada: r.diubahPada,
+              diubahOleh: r.diubahOleh,
+              seqServer: r.seq,
+            ));
       default:
         break;
     }
@@ -375,6 +473,19 @@ class PemetaSinkron {
         await (_db.delete(_db.tabelHarga)..where((t) => t.id.equals(id))).go();
       case Entitas.ujiSilang:
         await (_db.delete(_db.tabelUjiSilang)..where((t) => t.id.equals(id))).go();
+      case Entitas.batch:
+        await (_db.delete(_db.tabelAnggotaBatch)..where((t) => t.batchId.equals(id))).go();
+        await (_db.delete(_db.tabelBatch)..where((t) => t.id.equals(id))).go();
+      case Entitas.pengiriman:
+        // Stok keluar milik pengiriman ini ikut ditolak server (rujukannya
+        // tidak ada), jadi dihapus juga supaya stok kembali.
+        await (_db.delete(_db.tabelMutasiStok)..where((t) => t.refId.equals(id) & t.jenis.equals('kirim'))).go();
+        await (_db.delete(_db.tabelKirimBatch)..where((t) => t.pengirimanId.equals(id))).go();
+        await (_db.delete(_db.tabelPengiriman)..where((t) => t.id.equals(id))).go();
+      case Entitas.hasilPembeli:
+        await (_db.delete(_db.tabelHasilPembeli)..where((t) => t.id.equals(id))).go();
+      case Entitas.ujiTelusur:
+        await (_db.delete(_db.tabelUjiTelusur)..where((t) => t.id.equals(id))).go();
       default:
         break;
     }

@@ -46,6 +46,16 @@ abstract final class HakAkses {
   static bool kelolaAkun(Peran p) => p == Peran.pengurus;
   static bool lihatSlip(Peran p) => p == Peran.pengurus || p == Peran.keuangan;
   static bool lihatLaporan(Peran p) => p != Peran.agen;
+
+  // Iterasi 3 (F8, F11, F12, F14, N4).
+  static bool kelolaBatch(Peran p) => Entitas.cari(Entitas.batch)!.izinkan(p);
+  static bool kirimBatch(Peran p) => Entitas.cari(Entitas.pengiriman)!.izinkan(p);
+  static bool catatHasilPembeli(Peran p) => Entitas.cari(Entitas.hasilPembeli)!.izinkan(p);
+  static bool catatUjiTelusur(Peran p) => Entitas.cari(Entitas.ujiTelusur)!.izinkan(p);
+  static bool telusuriBatch(Peran p) => p != Peran.agen;
+  static bool lihatPengiriman(Peran p) => p != Peran.agen;
+  static bool lihatDasbor(Peran p) => p == Peran.pengurus || p == Peran.keuangan;
+  static bool ekspor(Peran p) => p != Peran.agen;
 }
 
 abstract interface class RepositoriAutentikasi {

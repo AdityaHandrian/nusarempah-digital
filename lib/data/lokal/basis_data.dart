@@ -307,6 +307,94 @@ class TabelStatusBayar extends Table with KolomSinkron {
 }
 
 // ---------------------------------------------------------------------------
+// Iterasi 3: batch QR, pengiriman, hasil pembeli, uji telusur (F8, F11, F12)
+// ---------------------------------------------------------------------------
+
+/// Batch gudang (F11). Daftar pembelian asalnya juga disimpan di
+/// [TabelAnggotaBatch] supaya mudah dicari.
+@DataClassName('BarisBatch')
+class TabelBatch extends Table with KolomSinkron {
+  @override
+  String get tableName => 'batch';
+  TextColumn get id => text()();
+  TextColumn get kode => text()();
+  TextColumn get gudangId => text()();
+  TextColumn get komoditas => text()();
+  TextColumn get grade => text()();
+
+  /// JSON daftar ID pembelian, urut seperti saat dibentuk.
+  TextColumn get pembelianIds => text()();
+  RealColumn get beratKg => real()();
+  TextColumn get catatan => text().nullable()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('BarisAnggotaBatch')
+class TabelAnggotaBatch extends Table {
+  @override
+  String get tableName => 'anggota_batch';
+  TextColumn get batchId => text()();
+  TextColumn get pembelianId => text()();
+  @override
+  Set<Column> get primaryKey => {batchId, pembelianId};
+}
+
+/// Pengiriman ke pembeli (F12). Batch di dalamnya juga di [TabelKirimBatch].
+@DataClassName('BarisPengiriman')
+class TabelPengiriman extends Table with KolomSinkron {
+  @override
+  String get tableName => 'pengiriman';
+  TextColumn get id => text()();
+  TextColumn get noSuratJalan => text()();
+  TextColumn get gudangId => text()();
+  TextColumn get pembeli => text()();
+  TextColumn get tujuan => text().nullable()();
+  TextColumn get batchIds => text()();
+  RealColumn get beratKg => real()();
+  TextColumn get catatan => text().nullable()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('BarisKirimBatch')
+class TabelKirimBatch extends Table {
+  @override
+  String get tableName => 'kirim_batch';
+  TextColumn get pengirimanId => text()();
+  TextColumn get batchId => text()();
+  @override
+  Set<Column> get primaryKey => {pengirimanId, batchId};
+}
+
+/// Hasil penerimaan pembeli untuk satu pengiriman (F8). ID = ID pengiriman.
+@DataClassName('BarisHasilPembeli')
+class TabelHasilPembeli extends Table with KolomSinkron {
+  @override
+  String get tableName => 'hasil_pembeli';
+  TextColumn get id => text()();
+  DateTimeColumn get tanggalTerima => dateTime()();
+
+  /// JSON daftar hasil per batch (berat diterima/ditolak/turun kelas, alasan).
+  TextColumn get item => text()();
+  TextColumn get catatan => text().nullable()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('BarisUjiTelusur')
+class TabelUjiTelusur extends Table with KolomSinkron {
+  @override
+  String get tableName => 'uji_telusur';
+  TextColumn get id => text()();
+  TextColumn get batchId => text()();
+  BoolColumn get terlacak => boolean()();
+  TextColumn get catatan => text().nullable()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+// ---------------------------------------------------------------------------
 // N3 Jejak audit dan antrean sinkron
 // ---------------------------------------------------------------------------
 
@@ -391,6 +479,12 @@ class TabelMeta extends Table {
   TabelUjiSilang,
   TabelSlip,
   TabelStatusBayar,
+  TabelBatch,
+  TabelAnggotaBatch,
+  TabelPengiriman,
+  TabelKirimBatch,
+  TabelHasilPembeli,
+  TabelUjiTelusur,
   TabelAudit,
   TabelOutbox,
   TabelLogSinkron,
@@ -400,7 +494,7 @@ class BasisData extends _$BasisData {
   BasisData(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -411,6 +505,7 @@ class BasisData extends _$BasisData {
           await customStatement('CREATE INDEX idx_pembelian_pada ON pembelian (diubah_pada)');
           await customStatement('CREATE INDEX idx_outbox_entitas ON outbox (entitas, entitas_id)');
           await _indeksIterasi2();
+          await _indeksIterasi3();
         },
         onUpgrade: (m, dari, ke) async {
           if (dari < 2) {
@@ -430,6 +525,13 @@ class BasisData extends _$BasisData {
             await _indeksIterasi2();
             await customStatement("DELETE FROM meta WHERE kunci = 'seq_tarik'");
           }
+          if (dari < 3) {
+            // Iterasi 3: tabel baru saja; data yang ada tidak berubah.
+            for (final TableInfo t in [tabelBatch, tabelAnggotaBatch, tabelPengiriman, tabelKirimBatch, tabelHasilPembeli, tabelUjiTelusur]) {
+              await m.createTable(t);
+            }
+            await _indeksIterasi3();
+          }
         },
         beforeOpen: (d) async => customStatement('PRAGMA foreign_keys = ON'),
       );
@@ -438,6 +540,13 @@ class BasisData extends _$BasisData {
     await customStatement('CREATE INDEX IF NOT EXISTS idx_status_bayar_beli ON status_bayar (pembelian_id, urutan)');
     await customStatement('CREATE INDEX IF NOT EXISTS idx_slip_ref ON slip (ref_id)');
     await customStatement('CREATE INDEX IF NOT EXISTS idx_harga_kg ON harga (komoditas, grade, berlaku_mulai)');
+  }
+
+  Future<void> _indeksIterasi3() async {
+    await customStatement('CREATE INDEX IF NOT EXISTS idx_anggota_beli ON anggota_batch (pembelian_id)');
+    await customStatement('CREATE INDEX IF NOT EXISTS idx_kirim_batch ON kirim_batch (batch_id)');
+    await customStatement('CREATE UNIQUE INDEX IF NOT EXISTS idx_batch_kode ON batch (kode)');
+    await customStatement('CREATE INDEX IF NOT EXISTS idx_uji_telusur_batch ON uji_telusur (batch_id)');
   }
 
   Future<String?> bacaMeta(String kunci) async =>

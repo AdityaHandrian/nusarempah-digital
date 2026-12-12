@@ -28,6 +28,11 @@ dependencies:
   image_picker: ^1.2.4
   share_plus: ^13.3.1
   file_picker: ^13.6.1
+  mobile_scanner: ^7.5.1
+  qr_flutter: ^4.1.0
+  pdf: ^3.12.0
+  # Dipatok: image >=4.6 butuh archive >=4.1, sedangkan pdf 3.12 membatasi archive <4.1.
+  image: ">=4.5.0 <4.6.0"
 
 dev_dependencies:
   nusarempah_server:

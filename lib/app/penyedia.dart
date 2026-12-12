@@ -15,6 +15,9 @@ import '../data/lokal/basis_data.dart';
 import '../data/lokal/pencatat_perubahan.dart';
 import '../data/sinkron/mesin_sinkron.dart';
 import '../data/sinkron/pemeta_sinkron.dart';
+import '../fitur/dasbor/layanan_dasbor.dart';
+import '../fitur/ketertelusuran/data/repositori_ketertelusuran_impl.dart';
+import '../fitur/ketertelusuran/domain/ketertelusuran.dart';
 import '../fitur/autentikasi/data/repositori_autentikasi_impl.dart';
 import '../fitur/akun/layanan_akun.dart';
 import '../fitur/autentikasi/domain/pengguna.dart';
@@ -116,6 +119,10 @@ final layananLaporanProvider = Provider<LayananLaporan>((ref) => LayananLaporan(
 
 /// Server dalam mode demo (menampilkan tombol simulasi bank).
 final modeDemoProvider = FutureProvider<bool>((ref) => ref.watch(layananLaporanProvider).modeDemo());
+
+final repoKetertelusuranProvider = Provider<RepositoriKetertelusuran>((ref) => RepositoriKetertelusuranImpl(
+    ref.watch(basisDataProvider), ref.watch(pencatatProvider), PemetaSinkron(ref.watch(basisDataProvider), ref.watch(penyandiProvider))));
+final layananDasborProvider = Provider<LayananDasbor>((ref) => LayananDasbor(ref.watch(klienApiProvider)));
 
 final repoStokProvider = Provider<RepositoriStok>((ref) => RepositoriStokImpl(ref.watch(basisDataProvider), ref.watch(pencatatProvider)));
 

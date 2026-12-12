@@ -10234,6 +10234,2938 @@ class TabelStatusBayarCompanion extends UpdateCompanion<BarisStatusBayar> {
   }
 }
 
+class $TabelBatchTable extends TabelBatch
+    with TableInfo<$TabelBatchTable, BarisBatch> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TabelBatchTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _kecamatanMeta = const VerificationMeta(
+    'kecamatan',
+  );
+  @override
+  late final GeneratedColumn<String> kecamatan = GeneratedColumn<String>(
+    'kecamatan',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _diubahPadaMeta = const VerificationMeta(
+    'diubahPada',
+  );
+  @override
+  late final GeneratedColumn<DateTime> diubahPada = GeneratedColumn<DateTime>(
+    'diubah_pada',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _diubahOlehMeta = const VerificationMeta(
+    'diubahOleh',
+  );
+  @override
+  late final GeneratedColumn<String> diubahOleh = GeneratedColumn<String>(
+    'diubah_oleh',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _seqServerMeta = const VerificationMeta(
+    'seqServer',
+  );
+  @override
+  late final GeneratedColumn<int> seqServer = GeneratedColumn<int>(
+    'seq_server',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kodeMeta = const VerificationMeta('kode');
+  @override
+  late final GeneratedColumn<String> kode = GeneratedColumn<String>(
+    'kode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _gudangIdMeta = const VerificationMeta(
+    'gudangId',
+  );
+  @override
+  late final GeneratedColumn<String> gudangId = GeneratedColumn<String>(
+    'gudang_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _komoditasMeta = const VerificationMeta(
+    'komoditas',
+  );
+  @override
+  late final GeneratedColumn<String> komoditas = GeneratedColumn<String>(
+    'komoditas',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _gradeMeta = const VerificationMeta('grade');
+  @override
+  late final GeneratedColumn<String> grade = GeneratedColumn<String>(
+    'grade',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pembelianIdsMeta = const VerificationMeta(
+    'pembelianIds',
+  );
+  @override
+  late final GeneratedColumn<String> pembelianIds = GeneratedColumn<String>(
+    'pembelian_ids',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _beratKgMeta = const VerificationMeta(
+    'beratKg',
+  );
+  @override
+  late final GeneratedColumn<double> beratKg = GeneratedColumn<double>(
+    'berat_kg',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _catatanMeta = const VerificationMeta(
+    'catatan',
+  );
+  @override
+  late final GeneratedColumn<String> catatan = GeneratedColumn<String>(
+    'catatan',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    kecamatan,
+    diubahPada,
+    diubahOleh,
+    seqServer,
+    id,
+    kode,
+    gudangId,
+    komoditas,
+    grade,
+    pembelianIds,
+    beratKg,
+    catatan,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'batch';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BarisBatch> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('kecamatan')) {
+      context.handle(
+        _kecamatanMeta,
+        kecamatan.isAcceptableOrUnknown(data['kecamatan']!, _kecamatanMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kecamatanMeta);
+    }
+    if (data.containsKey('diubah_pada')) {
+      context.handle(
+        _diubahPadaMeta,
+        diubahPada.isAcceptableOrUnknown(data['diubah_pada']!, _diubahPadaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diubahPadaMeta);
+    }
+    if (data.containsKey('diubah_oleh')) {
+      context.handle(
+        _diubahOlehMeta,
+        diubahOleh.isAcceptableOrUnknown(data['diubah_oleh']!, _diubahOlehMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diubahOlehMeta);
+    }
+    if (data.containsKey('seq_server')) {
+      context.handle(
+        _seqServerMeta,
+        seqServer.isAcceptableOrUnknown(data['seq_server']!, _seqServerMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('kode')) {
+      context.handle(
+        _kodeMeta,
+        kode.isAcceptableOrUnknown(data['kode']!, _kodeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kodeMeta);
+    }
+    if (data.containsKey('gudang_id')) {
+      context.handle(
+        _gudangIdMeta,
+        gudangId.isAcceptableOrUnknown(data['gudang_id']!, _gudangIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_gudangIdMeta);
+    }
+    if (data.containsKey('komoditas')) {
+      context.handle(
+        _komoditasMeta,
+        komoditas.isAcceptableOrUnknown(data['komoditas']!, _komoditasMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_komoditasMeta);
+    }
+    if (data.containsKey('grade')) {
+      context.handle(
+        _gradeMeta,
+        grade.isAcceptableOrUnknown(data['grade']!, _gradeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_gradeMeta);
+    }
+    if (data.containsKey('pembelian_ids')) {
+      context.handle(
+        _pembelianIdsMeta,
+        pembelianIds.isAcceptableOrUnknown(
+          data['pembelian_ids']!,
+          _pembelianIdsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_pembelianIdsMeta);
+    }
+    if (data.containsKey('berat_kg')) {
+      context.handle(
+        _beratKgMeta,
+        beratKg.isAcceptableOrUnknown(data['berat_kg']!, _beratKgMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_beratKgMeta);
+    }
+    if (data.containsKey('catatan')) {
+      context.handle(
+        _catatanMeta,
+        catatan.isAcceptableOrUnknown(data['catatan']!, _catatanMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BarisBatch map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BarisBatch(
+      kecamatan: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kecamatan'],
+      )!,
+      diubahPada: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}diubah_pada'],
+      )!,
+      diubahOleh: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}diubah_oleh'],
+      )!,
+      seqServer: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seq_server'],
+      ),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      kode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kode'],
+      )!,
+      gudangId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}gudang_id'],
+      )!,
+      komoditas: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}komoditas'],
+      )!,
+      grade: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}grade'],
+      )!,
+      pembelianIds: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pembelian_ids'],
+      )!,
+      beratKg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}berat_kg'],
+      )!,
+      catatan: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}catatan'],
+      ),
+    );
+  }
+
+  @override
+  $TabelBatchTable createAlias(String alias) {
+    return $TabelBatchTable(attachedDatabase, alias);
+  }
+}
+
+class BarisBatch extends DataClass implements Insertable<BarisBatch> {
+  final String kecamatan;
+  final DateTime diubahPada;
+  final String diubahOleh;
+
+  /// Nomor urut server terakhir yang diketahui (null = belum pernah sampai
+  /// server). Dipakai sebagai `seqDasar` saat mengubah data master.
+  final int? seqServer;
+  final String id;
+  final String kode;
+  final String gudangId;
+  final String komoditas;
+  final String grade;
+
+  /// JSON daftar ID pembelian, urut seperti saat dibentuk.
+  final String pembelianIds;
+  final double beratKg;
+  final String? catatan;
+  const BarisBatch({
+    required this.kecamatan,
+    required this.diubahPada,
+    required this.diubahOleh,
+    this.seqServer,
+    required this.id,
+    required this.kode,
+    required this.gudangId,
+    required this.komoditas,
+    required this.grade,
+    required this.pembelianIds,
+    required this.beratKg,
+    this.catatan,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['kecamatan'] = Variable<String>(kecamatan);
+    map['diubah_pada'] = Variable<DateTime>(diubahPada);
+    map['diubah_oleh'] = Variable<String>(diubahOleh);
+    if (!nullToAbsent || seqServer != null) {
+      map['seq_server'] = Variable<int>(seqServer);
+    }
+    map['id'] = Variable<String>(id);
+    map['kode'] = Variable<String>(kode);
+    map['gudang_id'] = Variable<String>(gudangId);
+    map['komoditas'] = Variable<String>(komoditas);
+    map['grade'] = Variable<String>(grade);
+    map['pembelian_ids'] = Variable<String>(pembelianIds);
+    map['berat_kg'] = Variable<double>(beratKg);
+    if (!nullToAbsent || catatan != null) {
+      map['catatan'] = Variable<String>(catatan);
+    }
+    return map;
+  }
+
+  TabelBatchCompanion toCompanion(bool nullToAbsent) {
+    return TabelBatchCompanion(
+      kecamatan: Value(kecamatan),
+      diubahPada: Value(diubahPada),
+      diubahOleh: Value(diubahOleh),
+      seqServer: seqServer == null && nullToAbsent
+          ? const Value.absent()
+          : Value(seqServer),
+      id: Value(id),
+      kode: Value(kode),
+      gudangId: Value(gudangId),
+      komoditas: Value(komoditas),
+      grade: Value(grade),
+      pembelianIds: Value(pembelianIds),
+      beratKg: Value(beratKg),
+      catatan: catatan == null && nullToAbsent
+          ? const Value.absent()
+          : Value(catatan),
+    );
+  }
+
+  factory BarisBatch.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BarisBatch(
+      kecamatan: serializer.fromJson<String>(json['kecamatan']),
+      diubahPada: serializer.fromJson<DateTime>(json['diubahPada']),
+      diubahOleh: serializer.fromJson<String>(json['diubahOleh']),
+      seqServer: serializer.fromJson<int?>(json['seqServer']),
+      id: serializer.fromJson<String>(json['id']),
+      kode: serializer.fromJson<String>(json['kode']),
+      gudangId: serializer.fromJson<String>(json['gudangId']),
+      komoditas: serializer.fromJson<String>(json['komoditas']),
+      grade: serializer.fromJson<String>(json['grade']),
+      pembelianIds: serializer.fromJson<String>(json['pembelianIds']),
+      beratKg: serializer.fromJson<double>(json['beratKg']),
+      catatan: serializer.fromJson<String?>(json['catatan']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'kecamatan': serializer.toJson<String>(kecamatan),
+      'diubahPada': serializer.toJson<DateTime>(diubahPada),
+      'diubahOleh': serializer.toJson<String>(diubahOleh),
+      'seqServer': serializer.toJson<int?>(seqServer),
+      'id': serializer.toJson<String>(id),
+      'kode': serializer.toJson<String>(kode),
+      'gudangId': serializer.toJson<String>(gudangId),
+      'komoditas': serializer.toJson<String>(komoditas),
+      'grade': serializer.toJson<String>(grade),
+      'pembelianIds': serializer.toJson<String>(pembelianIds),
+      'beratKg': serializer.toJson<double>(beratKg),
+      'catatan': serializer.toJson<String?>(catatan),
+    };
+  }
+
+  BarisBatch copyWith({
+    String? kecamatan,
+    DateTime? diubahPada,
+    String? diubahOleh,
+    Value<int?> seqServer = const Value.absent(),
+    String? id,
+    String? kode,
+    String? gudangId,
+    String? komoditas,
+    String? grade,
+    String? pembelianIds,
+    double? beratKg,
+    Value<String?> catatan = const Value.absent(),
+  }) => BarisBatch(
+    kecamatan: kecamatan ?? this.kecamatan,
+    diubahPada: diubahPada ?? this.diubahPada,
+    diubahOleh: diubahOleh ?? this.diubahOleh,
+    seqServer: seqServer.present ? seqServer.value : this.seqServer,
+    id: id ?? this.id,
+    kode: kode ?? this.kode,
+    gudangId: gudangId ?? this.gudangId,
+    komoditas: komoditas ?? this.komoditas,
+    grade: grade ?? this.grade,
+    pembelianIds: pembelianIds ?? this.pembelianIds,
+    beratKg: beratKg ?? this.beratKg,
+    catatan: catatan.present ? catatan.value : this.catatan,
+  );
+  BarisBatch copyWithCompanion(TabelBatchCompanion data) {
+    return BarisBatch(
+      kecamatan: data.kecamatan.present ? data.kecamatan.value : this.kecamatan,
+      diubahPada: data.diubahPada.present
+          ? data.diubahPada.value
+          : this.diubahPada,
+      diubahOleh: data.diubahOleh.present
+          ? data.diubahOleh.value
+          : this.diubahOleh,
+      seqServer: data.seqServer.present ? data.seqServer.value : this.seqServer,
+      id: data.id.present ? data.id.value : this.id,
+      kode: data.kode.present ? data.kode.value : this.kode,
+      gudangId: data.gudangId.present ? data.gudangId.value : this.gudangId,
+      komoditas: data.komoditas.present ? data.komoditas.value : this.komoditas,
+      grade: data.grade.present ? data.grade.value : this.grade,
+      pembelianIds: data.pembelianIds.present
+          ? data.pembelianIds.value
+          : this.pembelianIds,
+      beratKg: data.beratKg.present ? data.beratKg.value : this.beratKg,
+      catatan: data.catatan.present ? data.catatan.value : this.catatan,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BarisBatch(')
+          ..write('kecamatan: $kecamatan, ')
+          ..write('diubahPada: $diubahPada, ')
+          ..write('diubahOleh: $diubahOleh, ')
+          ..write('seqServer: $seqServer, ')
+          ..write('id: $id, ')
+          ..write('kode: $kode, ')
+          ..write('gudangId: $gudangId, ')
+          ..write('komoditas: $komoditas, ')
+          ..write('grade: $grade, ')
+          ..write('pembelianIds: $pembelianIds, ')
+          ..write('beratKg: $beratKg, ')
+          ..write('catatan: $catatan')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    kecamatan,
+    diubahPada,
+    diubahOleh,
+    seqServer,
+    id,
+    kode,
+    gudangId,
+    komoditas,
+    grade,
+    pembelianIds,
+    beratKg,
+    catatan,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BarisBatch &&
+          other.kecamatan == this.kecamatan &&
+          other.diubahPada == this.diubahPada &&
+          other.diubahOleh == this.diubahOleh &&
+          other.seqServer == this.seqServer &&
+          other.id == this.id &&
+          other.kode == this.kode &&
+          other.gudangId == this.gudangId &&
+          other.komoditas == this.komoditas &&
+          other.grade == this.grade &&
+          other.pembelianIds == this.pembelianIds &&
+          other.beratKg == this.beratKg &&
+          other.catatan == this.catatan);
+}
+
+class TabelBatchCompanion extends UpdateCompanion<BarisBatch> {
+  final Value<String> kecamatan;
+  final Value<DateTime> diubahPada;
+  final Value<String> diubahOleh;
+  final Value<int?> seqServer;
+  final Value<String> id;
+  final Value<String> kode;
+  final Value<String> gudangId;
+  final Value<String> komoditas;
+  final Value<String> grade;
+  final Value<String> pembelianIds;
+  final Value<double> beratKg;
+  final Value<String?> catatan;
+  final Value<int> rowid;
+  const TabelBatchCompanion({
+    this.kecamatan = const Value.absent(),
+    this.diubahPada = const Value.absent(),
+    this.diubahOleh = const Value.absent(),
+    this.seqServer = const Value.absent(),
+    this.id = const Value.absent(),
+    this.kode = const Value.absent(),
+    this.gudangId = const Value.absent(),
+    this.komoditas = const Value.absent(),
+    this.grade = const Value.absent(),
+    this.pembelianIds = const Value.absent(),
+    this.beratKg = const Value.absent(),
+    this.catatan = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TabelBatchCompanion.insert({
+    required String kecamatan,
+    required DateTime diubahPada,
+    required String diubahOleh,
+    this.seqServer = const Value.absent(),
+    required String id,
+    required String kode,
+    required String gudangId,
+    required String komoditas,
+    required String grade,
+    required String pembelianIds,
+    required double beratKg,
+    this.catatan = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : kecamatan = Value(kecamatan),
+       diubahPada = Value(diubahPada),
+       diubahOleh = Value(diubahOleh),
+       id = Value(id),
+       kode = Value(kode),
+       gudangId = Value(gudangId),
+       komoditas = Value(komoditas),
+       grade = Value(grade),
+       pembelianIds = Value(pembelianIds),
+       beratKg = Value(beratKg);
+  static Insertable<BarisBatch> custom({
+    Expression<String>? kecamatan,
+    Expression<DateTime>? diubahPada,
+    Expression<String>? diubahOleh,
+    Expression<int>? seqServer,
+    Expression<String>? id,
+    Expression<String>? kode,
+    Expression<String>? gudangId,
+    Expression<String>? komoditas,
+    Expression<String>? grade,
+    Expression<String>? pembelianIds,
+    Expression<double>? beratKg,
+    Expression<String>? catatan,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (kecamatan != null) 'kecamatan': kecamatan,
+      if (diubahPada != null) 'diubah_pada': diubahPada,
+      if (diubahOleh != null) 'diubah_oleh': diubahOleh,
+      if (seqServer != null) 'seq_server': seqServer,
+      if (id != null) 'id': id,
+      if (kode != null) 'kode': kode,
+      if (gudangId != null) 'gudang_id': gudangId,
+      if (komoditas != null) 'komoditas': komoditas,
+      if (grade != null) 'grade': grade,
+      if (pembelianIds != null) 'pembelian_ids': pembelianIds,
+      if (beratKg != null) 'berat_kg': beratKg,
+      if (catatan != null) 'catatan': catatan,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TabelBatchCompanion copyWith({
+    Value<String>? kecamatan,
+    Value<DateTime>? diubahPada,
+    Value<String>? diubahOleh,
+    Value<int?>? seqServer,
+    Value<String>? id,
+    Value<String>? kode,
+    Value<String>? gudangId,
+    Value<String>? komoditas,
+    Value<String>? grade,
+    Value<String>? pembelianIds,
+    Value<double>? beratKg,
+    Value<String?>? catatan,
+    Value<int>? rowid,
+  }) {
+    return TabelBatchCompanion(
+      kecamatan: kecamatan ?? this.kecamatan,
+      diubahPada: diubahPada ?? this.diubahPada,
+      diubahOleh: diubahOleh ?? this.diubahOleh,
+      seqServer: seqServer ?? this.seqServer,
+      id: id ?? this.id,
+      kode: kode ?? this.kode,
+      gudangId: gudangId ?? this.gudangId,
+      komoditas: komoditas ?? this.komoditas,
+      grade: grade ?? this.grade,
+      pembelianIds: pembelianIds ?? this.pembelianIds,
+      beratKg: beratKg ?? this.beratKg,
+      catatan: catatan ?? this.catatan,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (kecamatan.present) {
+      map['kecamatan'] = Variable<String>(kecamatan.value);
+    }
+    if (diubahPada.present) {
+      map['diubah_pada'] = Variable<DateTime>(diubahPada.value);
+    }
+    if (diubahOleh.present) {
+      map['diubah_oleh'] = Variable<String>(diubahOleh.value);
+    }
+    if (seqServer.present) {
+      map['seq_server'] = Variable<int>(seqServer.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (kode.present) {
+      map['kode'] = Variable<String>(kode.value);
+    }
+    if (gudangId.present) {
+      map['gudang_id'] = Variable<String>(gudangId.value);
+    }
+    if (komoditas.present) {
+      map['komoditas'] = Variable<String>(komoditas.value);
+    }
+    if (grade.present) {
+      map['grade'] = Variable<String>(grade.value);
+    }
+    if (pembelianIds.present) {
+      map['pembelian_ids'] = Variable<String>(pembelianIds.value);
+    }
+    if (beratKg.present) {
+      map['berat_kg'] = Variable<double>(beratKg.value);
+    }
+    if (catatan.present) {
+      map['catatan'] = Variable<String>(catatan.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TabelBatchCompanion(')
+          ..write('kecamatan: $kecamatan, ')
+          ..write('diubahPada: $diubahPada, ')
+          ..write('diubahOleh: $diubahOleh, ')
+          ..write('seqServer: $seqServer, ')
+          ..write('id: $id, ')
+          ..write('kode: $kode, ')
+          ..write('gudangId: $gudangId, ')
+          ..write('komoditas: $komoditas, ')
+          ..write('grade: $grade, ')
+          ..write('pembelianIds: $pembelianIds, ')
+          ..write('beratKg: $beratKg, ')
+          ..write('catatan: $catatan, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TabelAnggotaBatchTable extends TabelAnggotaBatch
+    with TableInfo<$TabelAnggotaBatchTable, BarisAnggotaBatch> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TabelAnggotaBatchTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _batchIdMeta = const VerificationMeta(
+    'batchId',
+  );
+  @override
+  late final GeneratedColumn<String> batchId = GeneratedColumn<String>(
+    'batch_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pembelianIdMeta = const VerificationMeta(
+    'pembelianId',
+  );
+  @override
+  late final GeneratedColumn<String> pembelianId = GeneratedColumn<String>(
+    'pembelian_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [batchId, pembelianId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'anggota_batch';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BarisAnggotaBatch> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('batch_id')) {
+      context.handle(
+        _batchIdMeta,
+        batchId.isAcceptableOrUnknown(data['batch_id']!, _batchIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_batchIdMeta);
+    }
+    if (data.containsKey('pembelian_id')) {
+      context.handle(
+        _pembelianIdMeta,
+        pembelianId.isAcceptableOrUnknown(
+          data['pembelian_id']!,
+          _pembelianIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_pembelianIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {batchId, pembelianId};
+  @override
+  BarisAnggotaBatch map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BarisAnggotaBatch(
+      batchId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}batch_id'],
+      )!,
+      pembelianId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pembelian_id'],
+      )!,
+    );
+  }
+
+  @override
+  $TabelAnggotaBatchTable createAlias(String alias) {
+    return $TabelAnggotaBatchTable(attachedDatabase, alias);
+  }
+}
+
+class BarisAnggotaBatch extends DataClass
+    implements Insertable<BarisAnggotaBatch> {
+  final String batchId;
+  final String pembelianId;
+  const BarisAnggotaBatch({required this.batchId, required this.pembelianId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['batch_id'] = Variable<String>(batchId);
+    map['pembelian_id'] = Variable<String>(pembelianId);
+    return map;
+  }
+
+  TabelAnggotaBatchCompanion toCompanion(bool nullToAbsent) {
+    return TabelAnggotaBatchCompanion(
+      batchId: Value(batchId),
+      pembelianId: Value(pembelianId),
+    );
+  }
+
+  factory BarisAnggotaBatch.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BarisAnggotaBatch(
+      batchId: serializer.fromJson<String>(json['batchId']),
+      pembelianId: serializer.fromJson<String>(json['pembelianId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'batchId': serializer.toJson<String>(batchId),
+      'pembelianId': serializer.toJson<String>(pembelianId),
+    };
+  }
+
+  BarisAnggotaBatch copyWith({String? batchId, String? pembelianId}) =>
+      BarisAnggotaBatch(
+        batchId: batchId ?? this.batchId,
+        pembelianId: pembelianId ?? this.pembelianId,
+      );
+  BarisAnggotaBatch copyWithCompanion(TabelAnggotaBatchCompanion data) {
+    return BarisAnggotaBatch(
+      batchId: data.batchId.present ? data.batchId.value : this.batchId,
+      pembelianId: data.pembelianId.present
+          ? data.pembelianId.value
+          : this.pembelianId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BarisAnggotaBatch(')
+          ..write('batchId: $batchId, ')
+          ..write('pembelianId: $pembelianId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(batchId, pembelianId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BarisAnggotaBatch &&
+          other.batchId == this.batchId &&
+          other.pembelianId == this.pembelianId);
+}
+
+class TabelAnggotaBatchCompanion extends UpdateCompanion<BarisAnggotaBatch> {
+  final Value<String> batchId;
+  final Value<String> pembelianId;
+  final Value<int> rowid;
+  const TabelAnggotaBatchCompanion({
+    this.batchId = const Value.absent(),
+    this.pembelianId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TabelAnggotaBatchCompanion.insert({
+    required String batchId,
+    required String pembelianId,
+    this.rowid = const Value.absent(),
+  }) : batchId = Value(batchId),
+       pembelianId = Value(pembelianId);
+  static Insertable<BarisAnggotaBatch> custom({
+    Expression<String>? batchId,
+    Expression<String>? pembelianId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (batchId != null) 'batch_id': batchId,
+      if (pembelianId != null) 'pembelian_id': pembelianId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TabelAnggotaBatchCompanion copyWith({
+    Value<String>? batchId,
+    Value<String>? pembelianId,
+    Value<int>? rowid,
+  }) {
+    return TabelAnggotaBatchCompanion(
+      batchId: batchId ?? this.batchId,
+      pembelianId: pembelianId ?? this.pembelianId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (batchId.present) {
+      map['batch_id'] = Variable<String>(batchId.value);
+    }
+    if (pembelianId.present) {
+      map['pembelian_id'] = Variable<String>(pembelianId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TabelAnggotaBatchCompanion(')
+          ..write('batchId: $batchId, ')
+          ..write('pembelianId: $pembelianId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TabelPengirimanTable extends TabelPengiriman
+    with TableInfo<$TabelPengirimanTable, BarisPengiriman> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TabelPengirimanTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _kecamatanMeta = const VerificationMeta(
+    'kecamatan',
+  );
+  @override
+  late final GeneratedColumn<String> kecamatan = GeneratedColumn<String>(
+    'kecamatan',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _diubahPadaMeta = const VerificationMeta(
+    'diubahPada',
+  );
+  @override
+  late final GeneratedColumn<DateTime> diubahPada = GeneratedColumn<DateTime>(
+    'diubah_pada',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _diubahOlehMeta = const VerificationMeta(
+    'diubahOleh',
+  );
+  @override
+  late final GeneratedColumn<String> diubahOleh = GeneratedColumn<String>(
+    'diubah_oleh',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _seqServerMeta = const VerificationMeta(
+    'seqServer',
+  );
+  @override
+  late final GeneratedColumn<int> seqServer = GeneratedColumn<int>(
+    'seq_server',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noSuratJalanMeta = const VerificationMeta(
+    'noSuratJalan',
+  );
+  @override
+  late final GeneratedColumn<String> noSuratJalan = GeneratedColumn<String>(
+    'no_surat_jalan',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _gudangIdMeta = const VerificationMeta(
+    'gudangId',
+  );
+  @override
+  late final GeneratedColumn<String> gudangId = GeneratedColumn<String>(
+    'gudang_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pembeliMeta = const VerificationMeta(
+    'pembeli',
+  );
+  @override
+  late final GeneratedColumn<String> pembeli = GeneratedColumn<String>(
+    'pembeli',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tujuanMeta = const VerificationMeta('tujuan');
+  @override
+  late final GeneratedColumn<String> tujuan = GeneratedColumn<String>(
+    'tujuan',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _batchIdsMeta = const VerificationMeta(
+    'batchIds',
+  );
+  @override
+  late final GeneratedColumn<String> batchIds = GeneratedColumn<String>(
+    'batch_ids',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _beratKgMeta = const VerificationMeta(
+    'beratKg',
+  );
+  @override
+  late final GeneratedColumn<double> beratKg = GeneratedColumn<double>(
+    'berat_kg',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _catatanMeta = const VerificationMeta(
+    'catatan',
+  );
+  @override
+  late final GeneratedColumn<String> catatan = GeneratedColumn<String>(
+    'catatan',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    kecamatan,
+    diubahPada,
+    diubahOleh,
+    seqServer,
+    id,
+    noSuratJalan,
+    gudangId,
+    pembeli,
+    tujuan,
+    batchIds,
+    beratKg,
+    catatan,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pengiriman';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BarisPengiriman> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('kecamatan')) {
+      context.handle(
+        _kecamatanMeta,
+        kecamatan.isAcceptableOrUnknown(data['kecamatan']!, _kecamatanMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kecamatanMeta);
+    }
+    if (data.containsKey('diubah_pada')) {
+      context.handle(
+        _diubahPadaMeta,
+        diubahPada.isAcceptableOrUnknown(data['diubah_pada']!, _diubahPadaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diubahPadaMeta);
+    }
+    if (data.containsKey('diubah_oleh')) {
+      context.handle(
+        _diubahOlehMeta,
+        diubahOleh.isAcceptableOrUnknown(data['diubah_oleh']!, _diubahOlehMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diubahOlehMeta);
+    }
+    if (data.containsKey('seq_server')) {
+      context.handle(
+        _seqServerMeta,
+        seqServer.isAcceptableOrUnknown(data['seq_server']!, _seqServerMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('no_surat_jalan')) {
+      context.handle(
+        _noSuratJalanMeta,
+        noSuratJalan.isAcceptableOrUnknown(
+          data['no_surat_jalan']!,
+          _noSuratJalanMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_noSuratJalanMeta);
+    }
+    if (data.containsKey('gudang_id')) {
+      context.handle(
+        _gudangIdMeta,
+        gudangId.isAcceptableOrUnknown(data['gudang_id']!, _gudangIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_gudangIdMeta);
+    }
+    if (data.containsKey('pembeli')) {
+      context.handle(
+        _pembeliMeta,
+        pembeli.isAcceptableOrUnknown(data['pembeli']!, _pembeliMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pembeliMeta);
+    }
+    if (data.containsKey('tujuan')) {
+      context.handle(
+        _tujuanMeta,
+        tujuan.isAcceptableOrUnknown(data['tujuan']!, _tujuanMeta),
+      );
+    }
+    if (data.containsKey('batch_ids')) {
+      context.handle(
+        _batchIdsMeta,
+        batchIds.isAcceptableOrUnknown(data['batch_ids']!, _batchIdsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_batchIdsMeta);
+    }
+    if (data.containsKey('berat_kg')) {
+      context.handle(
+        _beratKgMeta,
+        beratKg.isAcceptableOrUnknown(data['berat_kg']!, _beratKgMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_beratKgMeta);
+    }
+    if (data.containsKey('catatan')) {
+      context.handle(
+        _catatanMeta,
+        catatan.isAcceptableOrUnknown(data['catatan']!, _catatanMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BarisPengiriman map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BarisPengiriman(
+      kecamatan: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kecamatan'],
+      )!,
+      diubahPada: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}diubah_pada'],
+      )!,
+      diubahOleh: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}diubah_oleh'],
+      )!,
+      seqServer: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seq_server'],
+      ),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      noSuratJalan: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}no_surat_jalan'],
+      )!,
+      gudangId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}gudang_id'],
+      )!,
+      pembeli: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pembeli'],
+      )!,
+      tujuan: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tujuan'],
+      ),
+      batchIds: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}batch_ids'],
+      )!,
+      beratKg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}berat_kg'],
+      )!,
+      catatan: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}catatan'],
+      ),
+    );
+  }
+
+  @override
+  $TabelPengirimanTable createAlias(String alias) {
+    return $TabelPengirimanTable(attachedDatabase, alias);
+  }
+}
+
+class BarisPengiriman extends DataClass implements Insertable<BarisPengiriman> {
+  final String kecamatan;
+  final DateTime diubahPada;
+  final String diubahOleh;
+
+  /// Nomor urut server terakhir yang diketahui (null = belum pernah sampai
+  /// server). Dipakai sebagai `seqDasar` saat mengubah data master.
+  final int? seqServer;
+  final String id;
+  final String noSuratJalan;
+  final String gudangId;
+  final String pembeli;
+  final String? tujuan;
+  final String batchIds;
+  final double beratKg;
+  final String? catatan;
+  const BarisPengiriman({
+    required this.kecamatan,
+    required this.diubahPada,
+    required this.diubahOleh,
+    this.seqServer,
+    required this.id,
+    required this.noSuratJalan,
+    required this.gudangId,
+    required this.pembeli,
+    this.tujuan,
+    required this.batchIds,
+    required this.beratKg,
+    this.catatan,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['kecamatan'] = Variable<String>(kecamatan);
+    map['diubah_pada'] = Variable<DateTime>(diubahPada);
+    map['diubah_oleh'] = Variable<String>(diubahOleh);
+    if (!nullToAbsent || seqServer != null) {
+      map['seq_server'] = Variable<int>(seqServer);
+    }
+    map['id'] = Variable<String>(id);
+    map['no_surat_jalan'] = Variable<String>(noSuratJalan);
+    map['gudang_id'] = Variable<String>(gudangId);
+    map['pembeli'] = Variable<String>(pembeli);
+    if (!nullToAbsent || tujuan != null) {
+      map['tujuan'] = Variable<String>(tujuan);
+    }
+    map['batch_ids'] = Variable<String>(batchIds);
+    map['berat_kg'] = Variable<double>(beratKg);
+    if (!nullToAbsent || catatan != null) {
+      map['catatan'] = Variable<String>(catatan);
+    }
+    return map;
+  }
+
+  TabelPengirimanCompanion toCompanion(bool nullToAbsent) {
+    return TabelPengirimanCompanion(
+      kecamatan: Value(kecamatan),
+      diubahPada: Value(diubahPada),
+      diubahOleh: Value(diubahOleh),
+      seqServer: seqServer == null && nullToAbsent
+          ? const Value.absent()
+          : Value(seqServer),
+      id: Value(id),
+      noSuratJalan: Value(noSuratJalan),
+      gudangId: Value(gudangId),
+      pembeli: Value(pembeli),
+      tujuan: tujuan == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tujuan),
+      batchIds: Value(batchIds),
+      beratKg: Value(beratKg),
+      catatan: catatan == null && nullToAbsent
+          ? const Value.absent()
+          : Value(catatan),
+    );
+  }
+
+  factory BarisPengiriman.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BarisPengiriman(
+      kecamatan: serializer.fromJson<String>(json['kecamatan']),
+      diubahPada: serializer.fromJson<DateTime>(json['diubahPada']),
+      diubahOleh: serializer.fromJson<String>(json['diubahOleh']),
+      seqServer: serializer.fromJson<int?>(json['seqServer']),
+      id: serializer.fromJson<String>(json['id']),
+      noSuratJalan: serializer.fromJson<String>(json['noSuratJalan']),
+      gudangId: serializer.fromJson<String>(json['gudangId']),
+      pembeli: serializer.fromJson<String>(json['pembeli']),
+      tujuan: serializer.fromJson<String?>(json['tujuan']),
+      batchIds: serializer.fromJson<String>(json['batchIds']),
+      beratKg: serializer.fromJson<double>(json['beratKg']),
+      catatan: serializer.fromJson<String?>(json['catatan']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'kecamatan': serializer.toJson<String>(kecamatan),
+      'diubahPada': serializer.toJson<DateTime>(diubahPada),
+      'diubahOleh': serializer.toJson<String>(diubahOleh),
+      'seqServer': serializer.toJson<int?>(seqServer),
+      'id': serializer.toJson<String>(id),
+      'noSuratJalan': serializer.toJson<String>(noSuratJalan),
+      'gudangId': serializer.toJson<String>(gudangId),
+      'pembeli': serializer.toJson<String>(pembeli),
+      'tujuan': serializer.toJson<String?>(tujuan),
+      'batchIds': serializer.toJson<String>(batchIds),
+      'beratKg': serializer.toJson<double>(beratKg),
+      'catatan': serializer.toJson<String?>(catatan),
+    };
+  }
+
+  BarisPengiriman copyWith({
+    String? kecamatan,
+    DateTime? diubahPada,
+    String? diubahOleh,
+    Value<int?> seqServer = const Value.absent(),
+    String? id,
+    String? noSuratJalan,
+    String? gudangId,
+    String? pembeli,
+    Value<String?> tujuan = const Value.absent(),
+    String? batchIds,
+    double? beratKg,
+    Value<String?> catatan = const Value.absent(),
+  }) => BarisPengiriman(
+    kecamatan: kecamatan ?? this.kecamatan,
+    diubahPada: diubahPada ?? this.diubahPada,
+    diubahOleh: diubahOleh ?? this.diubahOleh,
+    seqServer: seqServer.present ? seqServer.value : this.seqServer,
+    id: id ?? this.id,
+    noSuratJalan: noSuratJalan ?? this.noSuratJalan,
+    gudangId: gudangId ?? this.gudangId,
+    pembeli: pembeli ?? this.pembeli,
+    tujuan: tujuan.present ? tujuan.value : this.tujuan,
+    batchIds: batchIds ?? this.batchIds,
+    beratKg: beratKg ?? this.beratKg,
+    catatan: catatan.present ? catatan.value : this.catatan,
+  );
+  BarisPengiriman copyWithCompanion(TabelPengirimanCompanion data) {
+    return BarisPengiriman(
+      kecamatan: data.kecamatan.present ? data.kecamatan.value : this.kecamatan,
+      diubahPada: data.diubahPada.present
+          ? data.diubahPada.value
+          : this.diubahPada,
+      diubahOleh: data.diubahOleh.present
+          ? data.diubahOleh.value
+          : this.diubahOleh,
+      seqServer: data.seqServer.present ? data.seqServer.value : this.seqServer,
+      id: data.id.present ? data.id.value : this.id,
+      noSuratJalan: data.noSuratJalan.present
+          ? data.noSuratJalan.value
+          : this.noSuratJalan,
+      gudangId: data.gudangId.present ? data.gudangId.value : this.gudangId,
+      pembeli: data.pembeli.present ? data.pembeli.value : this.pembeli,
+      tujuan: data.tujuan.present ? data.tujuan.value : this.tujuan,
+      batchIds: data.batchIds.present ? data.batchIds.value : this.batchIds,
+      beratKg: data.beratKg.present ? data.beratKg.value : this.beratKg,
+      catatan: data.catatan.present ? data.catatan.value : this.catatan,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BarisPengiriman(')
+          ..write('kecamatan: $kecamatan, ')
+          ..write('diubahPada: $diubahPada, ')
+          ..write('diubahOleh: $diubahOleh, ')
+          ..write('seqServer: $seqServer, ')
+          ..write('id: $id, ')
+          ..write('noSuratJalan: $noSuratJalan, ')
+          ..write('gudangId: $gudangId, ')
+          ..write('pembeli: $pembeli, ')
+          ..write('tujuan: $tujuan, ')
+          ..write('batchIds: $batchIds, ')
+          ..write('beratKg: $beratKg, ')
+          ..write('catatan: $catatan')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    kecamatan,
+    diubahPada,
+    diubahOleh,
+    seqServer,
+    id,
+    noSuratJalan,
+    gudangId,
+    pembeli,
+    tujuan,
+    batchIds,
+    beratKg,
+    catatan,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BarisPengiriman &&
+          other.kecamatan == this.kecamatan &&
+          other.diubahPada == this.diubahPada &&
+          other.diubahOleh == this.diubahOleh &&
+          other.seqServer == this.seqServer &&
+          other.id == this.id &&
+          other.noSuratJalan == this.noSuratJalan &&
+          other.gudangId == this.gudangId &&
+          other.pembeli == this.pembeli &&
+          other.tujuan == this.tujuan &&
+          other.batchIds == this.batchIds &&
+          other.beratKg == this.beratKg &&
+          other.catatan == this.catatan);
+}
+
+class TabelPengirimanCompanion extends UpdateCompanion<BarisPengiriman> {
+  final Value<String> kecamatan;
+  final Value<DateTime> diubahPada;
+  final Value<String> diubahOleh;
+  final Value<int?> seqServer;
+  final Value<String> id;
+  final Value<String> noSuratJalan;
+  final Value<String> gudangId;
+  final Value<String> pembeli;
+  final Value<String?> tujuan;
+  final Value<String> batchIds;
+  final Value<double> beratKg;
+  final Value<String?> catatan;
+  final Value<int> rowid;
+  const TabelPengirimanCompanion({
+    this.kecamatan = const Value.absent(),
+    this.diubahPada = const Value.absent(),
+    this.diubahOleh = const Value.absent(),
+    this.seqServer = const Value.absent(),
+    this.id = const Value.absent(),
+    this.noSuratJalan = const Value.absent(),
+    this.gudangId = const Value.absent(),
+    this.pembeli = const Value.absent(),
+    this.tujuan = const Value.absent(),
+    this.batchIds = const Value.absent(),
+    this.beratKg = const Value.absent(),
+    this.catatan = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TabelPengirimanCompanion.insert({
+    required String kecamatan,
+    required DateTime diubahPada,
+    required String diubahOleh,
+    this.seqServer = const Value.absent(),
+    required String id,
+    required String noSuratJalan,
+    required String gudangId,
+    required String pembeli,
+    this.tujuan = const Value.absent(),
+    required String batchIds,
+    required double beratKg,
+    this.catatan = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : kecamatan = Value(kecamatan),
+       diubahPada = Value(diubahPada),
+       diubahOleh = Value(diubahOleh),
+       id = Value(id),
+       noSuratJalan = Value(noSuratJalan),
+       gudangId = Value(gudangId),
+       pembeli = Value(pembeli),
+       batchIds = Value(batchIds),
+       beratKg = Value(beratKg);
+  static Insertable<BarisPengiriman> custom({
+    Expression<String>? kecamatan,
+    Expression<DateTime>? diubahPada,
+    Expression<String>? diubahOleh,
+    Expression<int>? seqServer,
+    Expression<String>? id,
+    Expression<String>? noSuratJalan,
+    Expression<String>? gudangId,
+    Expression<String>? pembeli,
+    Expression<String>? tujuan,
+    Expression<String>? batchIds,
+    Expression<double>? beratKg,
+    Expression<String>? catatan,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (kecamatan != null) 'kecamatan': kecamatan,
+      if (diubahPada != null) 'diubah_pada': diubahPada,
+      if (diubahOleh != null) 'diubah_oleh': diubahOleh,
+      if (seqServer != null) 'seq_server': seqServer,
+      if (id != null) 'id': id,
+      if (noSuratJalan != null) 'no_surat_jalan': noSuratJalan,
+      if (gudangId != null) 'gudang_id': gudangId,
+      if (pembeli != null) 'pembeli': pembeli,
+      if (tujuan != null) 'tujuan': tujuan,
+      if (batchIds != null) 'batch_ids': batchIds,
+      if (beratKg != null) 'berat_kg': beratKg,
+      if (catatan != null) 'catatan': catatan,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TabelPengirimanCompanion copyWith({
+    Value<String>? kecamatan,
+    Value<DateTime>? diubahPada,
+    Value<String>? diubahOleh,
+    Value<int?>? seqServer,
+    Value<String>? id,
+    Value<String>? noSuratJalan,
+    Value<String>? gudangId,
+    Value<String>? pembeli,
+    Value<String?>? tujuan,
+    Value<String>? batchIds,
+    Value<double>? beratKg,
+    Value<String?>? catatan,
+    Value<int>? rowid,
+  }) {
+    return TabelPengirimanCompanion(
+      kecamatan: kecamatan ?? this.kecamatan,
+      diubahPada: diubahPada ?? this.diubahPada,
+      diubahOleh: diubahOleh ?? this.diubahOleh,
+      seqServer: seqServer ?? this.seqServer,
+      id: id ?? this.id,
+      noSuratJalan: noSuratJalan ?? this.noSuratJalan,
+      gudangId: gudangId ?? this.gudangId,
+      pembeli: pembeli ?? this.pembeli,
+      tujuan: tujuan ?? this.tujuan,
+      batchIds: batchIds ?? this.batchIds,
+      beratKg: beratKg ?? this.beratKg,
+      catatan: catatan ?? this.catatan,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (kecamatan.present) {
+      map['kecamatan'] = Variable<String>(kecamatan.value);
+    }
+    if (diubahPada.present) {
+      map['diubah_pada'] = Variable<DateTime>(diubahPada.value);
+    }
+    if (diubahOleh.present) {
+      map['diubah_oleh'] = Variable<String>(diubahOleh.value);
+    }
+    if (seqServer.present) {
+      map['seq_server'] = Variable<int>(seqServer.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (noSuratJalan.present) {
+      map['no_surat_jalan'] = Variable<String>(noSuratJalan.value);
+    }
+    if (gudangId.present) {
+      map['gudang_id'] = Variable<String>(gudangId.value);
+    }
+    if (pembeli.present) {
+      map['pembeli'] = Variable<String>(pembeli.value);
+    }
+    if (tujuan.present) {
+      map['tujuan'] = Variable<String>(tujuan.value);
+    }
+    if (batchIds.present) {
+      map['batch_ids'] = Variable<String>(batchIds.value);
+    }
+    if (beratKg.present) {
+      map['berat_kg'] = Variable<double>(beratKg.value);
+    }
+    if (catatan.present) {
+      map['catatan'] = Variable<String>(catatan.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TabelPengirimanCompanion(')
+          ..write('kecamatan: $kecamatan, ')
+          ..write('diubahPada: $diubahPada, ')
+          ..write('diubahOleh: $diubahOleh, ')
+          ..write('seqServer: $seqServer, ')
+          ..write('id: $id, ')
+          ..write('noSuratJalan: $noSuratJalan, ')
+          ..write('gudangId: $gudangId, ')
+          ..write('pembeli: $pembeli, ')
+          ..write('tujuan: $tujuan, ')
+          ..write('batchIds: $batchIds, ')
+          ..write('beratKg: $beratKg, ')
+          ..write('catatan: $catatan, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TabelKirimBatchTable extends TabelKirimBatch
+    with TableInfo<$TabelKirimBatchTable, BarisKirimBatch> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TabelKirimBatchTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _pengirimanIdMeta = const VerificationMeta(
+    'pengirimanId',
+  );
+  @override
+  late final GeneratedColumn<String> pengirimanId = GeneratedColumn<String>(
+    'pengiriman_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _batchIdMeta = const VerificationMeta(
+    'batchId',
+  );
+  @override
+  late final GeneratedColumn<String> batchId = GeneratedColumn<String>(
+    'batch_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [pengirimanId, batchId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'kirim_batch';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BarisKirimBatch> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('pengiriman_id')) {
+      context.handle(
+        _pengirimanIdMeta,
+        pengirimanId.isAcceptableOrUnknown(
+          data['pengiriman_id']!,
+          _pengirimanIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_pengirimanIdMeta);
+    }
+    if (data.containsKey('batch_id')) {
+      context.handle(
+        _batchIdMeta,
+        batchId.isAcceptableOrUnknown(data['batch_id']!, _batchIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_batchIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {pengirimanId, batchId};
+  @override
+  BarisKirimBatch map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BarisKirimBatch(
+      pengirimanId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pengiriman_id'],
+      )!,
+      batchId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}batch_id'],
+      )!,
+    );
+  }
+
+  @override
+  $TabelKirimBatchTable createAlias(String alias) {
+    return $TabelKirimBatchTable(attachedDatabase, alias);
+  }
+}
+
+class BarisKirimBatch extends DataClass implements Insertable<BarisKirimBatch> {
+  final String pengirimanId;
+  final String batchId;
+  const BarisKirimBatch({required this.pengirimanId, required this.batchId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['pengiriman_id'] = Variable<String>(pengirimanId);
+    map['batch_id'] = Variable<String>(batchId);
+    return map;
+  }
+
+  TabelKirimBatchCompanion toCompanion(bool nullToAbsent) {
+    return TabelKirimBatchCompanion(
+      pengirimanId: Value(pengirimanId),
+      batchId: Value(batchId),
+    );
+  }
+
+  factory BarisKirimBatch.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BarisKirimBatch(
+      pengirimanId: serializer.fromJson<String>(json['pengirimanId']),
+      batchId: serializer.fromJson<String>(json['batchId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'pengirimanId': serializer.toJson<String>(pengirimanId),
+      'batchId': serializer.toJson<String>(batchId),
+    };
+  }
+
+  BarisKirimBatch copyWith({String? pengirimanId, String? batchId}) =>
+      BarisKirimBatch(
+        pengirimanId: pengirimanId ?? this.pengirimanId,
+        batchId: batchId ?? this.batchId,
+      );
+  BarisKirimBatch copyWithCompanion(TabelKirimBatchCompanion data) {
+    return BarisKirimBatch(
+      pengirimanId: data.pengirimanId.present
+          ? data.pengirimanId.value
+          : this.pengirimanId,
+      batchId: data.batchId.present ? data.batchId.value : this.batchId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BarisKirimBatch(')
+          ..write('pengirimanId: $pengirimanId, ')
+          ..write('batchId: $batchId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(pengirimanId, batchId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BarisKirimBatch &&
+          other.pengirimanId == this.pengirimanId &&
+          other.batchId == this.batchId);
+}
+
+class TabelKirimBatchCompanion extends UpdateCompanion<BarisKirimBatch> {
+  final Value<String> pengirimanId;
+  final Value<String> batchId;
+  final Value<int> rowid;
+  const TabelKirimBatchCompanion({
+    this.pengirimanId = const Value.absent(),
+    this.batchId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TabelKirimBatchCompanion.insert({
+    required String pengirimanId,
+    required String batchId,
+    this.rowid = const Value.absent(),
+  }) : pengirimanId = Value(pengirimanId),
+       batchId = Value(batchId);
+  static Insertable<BarisKirimBatch> custom({
+    Expression<String>? pengirimanId,
+    Expression<String>? batchId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (pengirimanId != null) 'pengiriman_id': pengirimanId,
+      if (batchId != null) 'batch_id': batchId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TabelKirimBatchCompanion copyWith({
+    Value<String>? pengirimanId,
+    Value<String>? batchId,
+    Value<int>? rowid,
+  }) {
+    return TabelKirimBatchCompanion(
+      pengirimanId: pengirimanId ?? this.pengirimanId,
+      batchId: batchId ?? this.batchId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (pengirimanId.present) {
+      map['pengiriman_id'] = Variable<String>(pengirimanId.value);
+    }
+    if (batchId.present) {
+      map['batch_id'] = Variable<String>(batchId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TabelKirimBatchCompanion(')
+          ..write('pengirimanId: $pengirimanId, ')
+          ..write('batchId: $batchId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TabelHasilPembeliTable extends TabelHasilPembeli
+    with TableInfo<$TabelHasilPembeliTable, BarisHasilPembeli> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TabelHasilPembeliTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _kecamatanMeta = const VerificationMeta(
+    'kecamatan',
+  );
+  @override
+  late final GeneratedColumn<String> kecamatan = GeneratedColumn<String>(
+    'kecamatan',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _diubahPadaMeta = const VerificationMeta(
+    'diubahPada',
+  );
+  @override
+  late final GeneratedColumn<DateTime> diubahPada = GeneratedColumn<DateTime>(
+    'diubah_pada',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _diubahOlehMeta = const VerificationMeta(
+    'diubahOleh',
+  );
+  @override
+  late final GeneratedColumn<String> diubahOleh = GeneratedColumn<String>(
+    'diubah_oleh',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _seqServerMeta = const VerificationMeta(
+    'seqServer',
+  );
+  @override
+  late final GeneratedColumn<int> seqServer = GeneratedColumn<int>(
+    'seq_server',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tanggalTerimaMeta = const VerificationMeta(
+    'tanggalTerima',
+  );
+  @override
+  late final GeneratedColumn<DateTime> tanggalTerima =
+      GeneratedColumn<DateTime>(
+        'tanggal_terima',
+        aliasedName,
+        false,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _itemMeta = const VerificationMeta('item');
+  @override
+  late final GeneratedColumn<String> item = GeneratedColumn<String>(
+    'item',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _catatanMeta = const VerificationMeta(
+    'catatan',
+  );
+  @override
+  late final GeneratedColumn<String> catatan = GeneratedColumn<String>(
+    'catatan',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    kecamatan,
+    diubahPada,
+    diubahOleh,
+    seqServer,
+    id,
+    tanggalTerima,
+    item,
+    catatan,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'hasil_pembeli';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BarisHasilPembeli> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('kecamatan')) {
+      context.handle(
+        _kecamatanMeta,
+        kecamatan.isAcceptableOrUnknown(data['kecamatan']!, _kecamatanMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kecamatanMeta);
+    }
+    if (data.containsKey('diubah_pada')) {
+      context.handle(
+        _diubahPadaMeta,
+        diubahPada.isAcceptableOrUnknown(data['diubah_pada']!, _diubahPadaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diubahPadaMeta);
+    }
+    if (data.containsKey('diubah_oleh')) {
+      context.handle(
+        _diubahOlehMeta,
+        diubahOleh.isAcceptableOrUnknown(data['diubah_oleh']!, _diubahOlehMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diubahOlehMeta);
+    }
+    if (data.containsKey('seq_server')) {
+      context.handle(
+        _seqServerMeta,
+        seqServer.isAcceptableOrUnknown(data['seq_server']!, _seqServerMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('tanggal_terima')) {
+      context.handle(
+        _tanggalTerimaMeta,
+        tanggalTerima.isAcceptableOrUnknown(
+          data['tanggal_terima']!,
+          _tanggalTerimaMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_tanggalTerimaMeta);
+    }
+    if (data.containsKey('item')) {
+      context.handle(
+        _itemMeta,
+        item.isAcceptableOrUnknown(data['item']!, _itemMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemMeta);
+    }
+    if (data.containsKey('catatan')) {
+      context.handle(
+        _catatanMeta,
+        catatan.isAcceptableOrUnknown(data['catatan']!, _catatanMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BarisHasilPembeli map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BarisHasilPembeli(
+      kecamatan: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kecamatan'],
+      )!,
+      diubahPada: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}diubah_pada'],
+      )!,
+      diubahOleh: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}diubah_oleh'],
+      )!,
+      seqServer: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seq_server'],
+      ),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      tanggalTerima: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}tanggal_terima'],
+      )!,
+      item: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item'],
+      )!,
+      catatan: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}catatan'],
+      ),
+    );
+  }
+
+  @override
+  $TabelHasilPembeliTable createAlias(String alias) {
+    return $TabelHasilPembeliTable(attachedDatabase, alias);
+  }
+}
+
+class BarisHasilPembeli extends DataClass
+    implements Insertable<BarisHasilPembeli> {
+  final String kecamatan;
+  final DateTime diubahPada;
+  final String diubahOleh;
+
+  /// Nomor urut server terakhir yang diketahui (null = belum pernah sampai
+  /// server). Dipakai sebagai `seqDasar` saat mengubah data master.
+  final int? seqServer;
+  final String id;
+  final DateTime tanggalTerima;
+
+  /// JSON daftar hasil per batch (berat diterima/ditolak/turun kelas, alasan).
+  final String item;
+  final String? catatan;
+  const BarisHasilPembeli({
+    required this.kecamatan,
+    required this.diubahPada,
+    required this.diubahOleh,
+    this.seqServer,
+    required this.id,
+    required this.tanggalTerima,
+    required this.item,
+    this.catatan,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['kecamatan'] = Variable<String>(kecamatan);
+    map['diubah_pada'] = Variable<DateTime>(diubahPada);
+    map['diubah_oleh'] = Variable<String>(diubahOleh);
+    if (!nullToAbsent || seqServer != null) {
+      map['seq_server'] = Variable<int>(seqServer);
+    }
+    map['id'] = Variable<String>(id);
+    map['tanggal_terima'] = Variable<DateTime>(tanggalTerima);
+    map['item'] = Variable<String>(item);
+    if (!nullToAbsent || catatan != null) {
+      map['catatan'] = Variable<String>(catatan);
+    }
+    return map;
+  }
+
+  TabelHasilPembeliCompanion toCompanion(bool nullToAbsent) {
+    return TabelHasilPembeliCompanion(
+      kecamatan: Value(kecamatan),
+      diubahPada: Value(diubahPada),
+      diubahOleh: Value(diubahOleh),
+      seqServer: seqServer == null && nullToAbsent
+          ? const Value.absent()
+          : Value(seqServer),
+      id: Value(id),
+      tanggalTerima: Value(tanggalTerima),
+      item: Value(item),
+      catatan: catatan == null && nullToAbsent
+          ? const Value.absent()
+          : Value(catatan),
+    );
+  }
+
+  factory BarisHasilPembeli.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BarisHasilPembeli(
+      kecamatan: serializer.fromJson<String>(json['kecamatan']),
+      diubahPada: serializer.fromJson<DateTime>(json['diubahPada']),
+      diubahOleh: serializer.fromJson<String>(json['diubahOleh']),
+      seqServer: serializer.fromJson<int?>(json['seqServer']),
+      id: serializer.fromJson<String>(json['id']),
+      tanggalTerima: serializer.fromJson<DateTime>(json['tanggalTerima']),
+      item: serializer.fromJson<String>(json['item']),
+      catatan: serializer.fromJson<String?>(json['catatan']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'kecamatan': serializer.toJson<String>(kecamatan),
+      'diubahPada': serializer.toJson<DateTime>(diubahPada),
+      'diubahOleh': serializer.toJson<String>(diubahOleh),
+      'seqServer': serializer.toJson<int?>(seqServer),
+      'id': serializer.toJson<String>(id),
+      'tanggalTerima': serializer.toJson<DateTime>(tanggalTerima),
+      'item': serializer.toJson<String>(item),
+      'catatan': serializer.toJson<String?>(catatan),
+    };
+  }
+
+  BarisHasilPembeli copyWith({
+    String? kecamatan,
+    DateTime? diubahPada,
+    String? diubahOleh,
+    Value<int?> seqServer = const Value.absent(),
+    String? id,
+    DateTime? tanggalTerima,
+    String? item,
+    Value<String?> catatan = const Value.absent(),
+  }) => BarisHasilPembeli(
+    kecamatan: kecamatan ?? this.kecamatan,
+    diubahPada: diubahPada ?? this.diubahPada,
+    diubahOleh: diubahOleh ?? this.diubahOleh,
+    seqServer: seqServer.present ? seqServer.value : this.seqServer,
+    id: id ?? this.id,
+    tanggalTerima: tanggalTerima ?? this.tanggalTerima,
+    item: item ?? this.item,
+    catatan: catatan.present ? catatan.value : this.catatan,
+  );
+  BarisHasilPembeli copyWithCompanion(TabelHasilPembeliCompanion data) {
+    return BarisHasilPembeli(
+      kecamatan: data.kecamatan.present ? data.kecamatan.value : this.kecamatan,
+      diubahPada: data.diubahPada.present
+          ? data.diubahPada.value
+          : this.diubahPada,
+      diubahOleh: data.diubahOleh.present
+          ? data.diubahOleh.value
+          : this.diubahOleh,
+      seqServer: data.seqServer.present ? data.seqServer.value : this.seqServer,
+      id: data.id.present ? data.id.value : this.id,
+      tanggalTerima: data.tanggalTerima.present
+          ? data.tanggalTerima.value
+          : this.tanggalTerima,
+      item: data.item.present ? data.item.value : this.item,
+      catatan: data.catatan.present ? data.catatan.value : this.catatan,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BarisHasilPembeli(')
+          ..write('kecamatan: $kecamatan, ')
+          ..write('diubahPada: $diubahPada, ')
+          ..write('diubahOleh: $diubahOleh, ')
+          ..write('seqServer: $seqServer, ')
+          ..write('id: $id, ')
+          ..write('tanggalTerima: $tanggalTerima, ')
+          ..write('item: $item, ')
+          ..write('catatan: $catatan')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    kecamatan,
+    diubahPada,
+    diubahOleh,
+    seqServer,
+    id,
+    tanggalTerima,
+    item,
+    catatan,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BarisHasilPembeli &&
+          other.kecamatan == this.kecamatan &&
+          other.diubahPada == this.diubahPada &&
+          other.diubahOleh == this.diubahOleh &&
+          other.seqServer == this.seqServer &&
+          other.id == this.id &&
+          other.tanggalTerima == this.tanggalTerima &&
+          other.item == this.item &&
+          other.catatan == this.catatan);
+}
+
+class TabelHasilPembeliCompanion extends UpdateCompanion<BarisHasilPembeli> {
+  final Value<String> kecamatan;
+  final Value<DateTime> diubahPada;
+  final Value<String> diubahOleh;
+  final Value<int?> seqServer;
+  final Value<String> id;
+  final Value<DateTime> tanggalTerima;
+  final Value<String> item;
+  final Value<String?> catatan;
+  final Value<int> rowid;
+  const TabelHasilPembeliCompanion({
+    this.kecamatan = const Value.absent(),
+    this.diubahPada = const Value.absent(),
+    this.diubahOleh = const Value.absent(),
+    this.seqServer = const Value.absent(),
+    this.id = const Value.absent(),
+    this.tanggalTerima = const Value.absent(),
+    this.item = const Value.absent(),
+    this.catatan = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TabelHasilPembeliCompanion.insert({
+    required String kecamatan,
+    required DateTime diubahPada,
+    required String diubahOleh,
+    this.seqServer = const Value.absent(),
+    required String id,
+    required DateTime tanggalTerima,
+    required String item,
+    this.catatan = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : kecamatan = Value(kecamatan),
+       diubahPada = Value(diubahPada),
+       diubahOleh = Value(diubahOleh),
+       id = Value(id),
+       tanggalTerima = Value(tanggalTerima),
+       item = Value(item);
+  static Insertable<BarisHasilPembeli> custom({
+    Expression<String>? kecamatan,
+    Expression<DateTime>? diubahPada,
+    Expression<String>? diubahOleh,
+    Expression<int>? seqServer,
+    Expression<String>? id,
+    Expression<DateTime>? tanggalTerima,
+    Expression<String>? item,
+    Expression<String>? catatan,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (kecamatan != null) 'kecamatan': kecamatan,
+      if (diubahPada != null) 'diubah_pada': diubahPada,
+      if (diubahOleh != null) 'diubah_oleh': diubahOleh,
+      if (seqServer != null) 'seq_server': seqServer,
+      if (id != null) 'id': id,
+      if (tanggalTerima != null) 'tanggal_terima': tanggalTerima,
+      if (item != null) 'item': item,
+      if (catatan != null) 'catatan': catatan,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TabelHasilPembeliCompanion copyWith({
+    Value<String>? kecamatan,
+    Value<DateTime>? diubahPada,
+    Value<String>? diubahOleh,
+    Value<int?>? seqServer,
+    Value<String>? id,
+    Value<DateTime>? tanggalTerima,
+    Value<String>? item,
+    Value<String?>? catatan,
+    Value<int>? rowid,
+  }) {
+    return TabelHasilPembeliCompanion(
+      kecamatan: kecamatan ?? this.kecamatan,
+      diubahPada: diubahPada ?? this.diubahPada,
+      diubahOleh: diubahOleh ?? this.diubahOleh,
+      seqServer: seqServer ?? this.seqServer,
+      id: id ?? this.id,
+      tanggalTerima: tanggalTerima ?? this.tanggalTerima,
+      item: item ?? this.item,
+      catatan: catatan ?? this.catatan,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (kecamatan.present) {
+      map['kecamatan'] = Variable<String>(kecamatan.value);
+    }
+    if (diubahPada.present) {
+      map['diubah_pada'] = Variable<DateTime>(diubahPada.value);
+    }
+    if (diubahOleh.present) {
+      map['diubah_oleh'] = Variable<String>(diubahOleh.value);
+    }
+    if (seqServer.present) {
+      map['seq_server'] = Variable<int>(seqServer.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (tanggalTerima.present) {
+      map['tanggal_terima'] = Variable<DateTime>(tanggalTerima.value);
+    }
+    if (item.present) {
+      map['item'] = Variable<String>(item.value);
+    }
+    if (catatan.present) {
+      map['catatan'] = Variable<String>(catatan.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TabelHasilPembeliCompanion(')
+          ..write('kecamatan: $kecamatan, ')
+          ..write('diubahPada: $diubahPada, ')
+          ..write('diubahOleh: $diubahOleh, ')
+          ..write('seqServer: $seqServer, ')
+          ..write('id: $id, ')
+          ..write('tanggalTerima: $tanggalTerima, ')
+          ..write('item: $item, ')
+          ..write('catatan: $catatan, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TabelUjiTelusurTable extends TabelUjiTelusur
+    with TableInfo<$TabelUjiTelusurTable, BarisUjiTelusur> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TabelUjiTelusurTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _kecamatanMeta = const VerificationMeta(
+    'kecamatan',
+  );
+  @override
+  late final GeneratedColumn<String> kecamatan = GeneratedColumn<String>(
+    'kecamatan',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _diubahPadaMeta = const VerificationMeta(
+    'diubahPada',
+  );
+  @override
+  late final GeneratedColumn<DateTime> diubahPada = GeneratedColumn<DateTime>(
+    'diubah_pada',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _diubahOlehMeta = const VerificationMeta(
+    'diubahOleh',
+  );
+  @override
+  late final GeneratedColumn<String> diubahOleh = GeneratedColumn<String>(
+    'diubah_oleh',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _seqServerMeta = const VerificationMeta(
+    'seqServer',
+  );
+  @override
+  late final GeneratedColumn<int> seqServer = GeneratedColumn<int>(
+    'seq_server',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _batchIdMeta = const VerificationMeta(
+    'batchId',
+  );
+  @override
+  late final GeneratedColumn<String> batchId = GeneratedColumn<String>(
+    'batch_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _terlacakMeta = const VerificationMeta(
+    'terlacak',
+  );
+  @override
+  late final GeneratedColumn<bool> terlacak = GeneratedColumn<bool>(
+    'terlacak',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("terlacak" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _catatanMeta = const VerificationMeta(
+    'catatan',
+  );
+  @override
+  late final GeneratedColumn<String> catatan = GeneratedColumn<String>(
+    'catatan',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    kecamatan,
+    diubahPada,
+    diubahOleh,
+    seqServer,
+    id,
+    batchId,
+    terlacak,
+    catatan,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'uji_telusur';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BarisUjiTelusur> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('kecamatan')) {
+      context.handle(
+        _kecamatanMeta,
+        kecamatan.isAcceptableOrUnknown(data['kecamatan']!, _kecamatanMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kecamatanMeta);
+    }
+    if (data.containsKey('diubah_pada')) {
+      context.handle(
+        _diubahPadaMeta,
+        diubahPada.isAcceptableOrUnknown(data['diubah_pada']!, _diubahPadaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diubahPadaMeta);
+    }
+    if (data.containsKey('diubah_oleh')) {
+      context.handle(
+        _diubahOlehMeta,
+        diubahOleh.isAcceptableOrUnknown(data['diubah_oleh']!, _diubahOlehMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_diubahOlehMeta);
+    }
+    if (data.containsKey('seq_server')) {
+      context.handle(
+        _seqServerMeta,
+        seqServer.isAcceptableOrUnknown(data['seq_server']!, _seqServerMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('batch_id')) {
+      context.handle(
+        _batchIdMeta,
+        batchId.isAcceptableOrUnknown(data['batch_id']!, _batchIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_batchIdMeta);
+    }
+    if (data.containsKey('terlacak')) {
+      context.handle(
+        _terlacakMeta,
+        terlacak.isAcceptableOrUnknown(data['terlacak']!, _terlacakMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_terlacakMeta);
+    }
+    if (data.containsKey('catatan')) {
+      context.handle(
+        _catatanMeta,
+        catatan.isAcceptableOrUnknown(data['catatan']!, _catatanMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BarisUjiTelusur map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BarisUjiTelusur(
+      kecamatan: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kecamatan'],
+      )!,
+      diubahPada: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}diubah_pada'],
+      )!,
+      diubahOleh: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}diubah_oleh'],
+      )!,
+      seqServer: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seq_server'],
+      ),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      batchId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}batch_id'],
+      )!,
+      terlacak: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}terlacak'],
+      )!,
+      catatan: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}catatan'],
+      ),
+    );
+  }
+
+  @override
+  $TabelUjiTelusurTable createAlias(String alias) {
+    return $TabelUjiTelusurTable(attachedDatabase, alias);
+  }
+}
+
+class BarisUjiTelusur extends DataClass implements Insertable<BarisUjiTelusur> {
+  final String kecamatan;
+  final DateTime diubahPada;
+  final String diubahOleh;
+
+  /// Nomor urut server terakhir yang diketahui (null = belum pernah sampai
+  /// server). Dipakai sebagai `seqDasar` saat mengubah data master.
+  final int? seqServer;
+  final String id;
+  final String batchId;
+  final bool terlacak;
+  final String? catatan;
+  const BarisUjiTelusur({
+    required this.kecamatan,
+    required this.diubahPada,
+    required this.diubahOleh,
+    this.seqServer,
+    required this.id,
+    required this.batchId,
+    required this.terlacak,
+    this.catatan,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['kecamatan'] = Variable<String>(kecamatan);
+    map['diubah_pada'] = Variable<DateTime>(diubahPada);
+    map['diubah_oleh'] = Variable<String>(diubahOleh);
+    if (!nullToAbsent || seqServer != null) {
+      map['seq_server'] = Variable<int>(seqServer);
+    }
+    map['id'] = Variable<String>(id);
+    map['batch_id'] = Variable<String>(batchId);
+    map['terlacak'] = Variable<bool>(terlacak);
+    if (!nullToAbsent || catatan != null) {
+      map['catatan'] = Variable<String>(catatan);
+    }
+    return map;
+  }
+
+  TabelUjiTelusurCompanion toCompanion(bool nullToAbsent) {
+    return TabelUjiTelusurCompanion(
+      kecamatan: Value(kecamatan),
+      diubahPada: Value(diubahPada),
+      diubahOleh: Value(diubahOleh),
+      seqServer: seqServer == null && nullToAbsent
+          ? const Value.absent()
+          : Value(seqServer),
+      id: Value(id),
+      batchId: Value(batchId),
+      terlacak: Value(terlacak),
+      catatan: catatan == null && nullToAbsent
+          ? const Value.absent()
+          : Value(catatan),
+    );
+  }
+
+  factory BarisUjiTelusur.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BarisUjiTelusur(
+      kecamatan: serializer.fromJson<String>(json['kecamatan']),
+      diubahPada: serializer.fromJson<DateTime>(json['diubahPada']),
+      diubahOleh: serializer.fromJson<String>(json['diubahOleh']),
+      seqServer: serializer.fromJson<int?>(json['seqServer']),
+      id: serializer.fromJson<String>(json['id']),
+      batchId: serializer.fromJson<String>(json['batchId']),
+      terlacak: serializer.fromJson<bool>(json['terlacak']),
+      catatan: serializer.fromJson<String?>(json['catatan']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'kecamatan': serializer.toJson<String>(kecamatan),
+      'diubahPada': serializer.toJson<DateTime>(diubahPada),
+      'diubahOleh': serializer.toJson<String>(diubahOleh),
+      'seqServer': serializer.toJson<int?>(seqServer),
+      'id': serializer.toJson<String>(id),
+      'batchId': serializer.toJson<String>(batchId),
+      'terlacak': serializer.toJson<bool>(terlacak),
+      'catatan': serializer.toJson<String?>(catatan),
+    };
+  }
+
+  BarisUjiTelusur copyWith({
+    String? kecamatan,
+    DateTime? diubahPada,
+    String? diubahOleh,
+    Value<int?> seqServer = const Value.absent(),
+    String? id,
+    String? batchId,
+    bool? terlacak,
+    Value<String?> catatan = const Value.absent(),
+  }) => BarisUjiTelusur(
+    kecamatan: kecamatan ?? this.kecamatan,
+    diubahPada: diubahPada ?? this.diubahPada,
+    diubahOleh: diubahOleh ?? this.diubahOleh,
+    seqServer: seqServer.present ? seqServer.value : this.seqServer,
+    id: id ?? this.id,
+    batchId: batchId ?? this.batchId,
+    terlacak: terlacak ?? this.terlacak,
+    catatan: catatan.present ? catatan.value : this.catatan,
+  );
+  BarisUjiTelusur copyWithCompanion(TabelUjiTelusurCompanion data) {
+    return BarisUjiTelusur(
+      kecamatan: data.kecamatan.present ? data.kecamatan.value : this.kecamatan,
+      diubahPada: data.diubahPada.present
+          ? data.diubahPada.value
+          : this.diubahPada,
+      diubahOleh: data.diubahOleh.present
+          ? data.diubahOleh.value
+          : this.diubahOleh,
+      seqServer: data.seqServer.present ? data.seqServer.value : this.seqServer,
+      id: data.id.present ? data.id.value : this.id,
+      batchId: data.batchId.present ? data.batchId.value : this.batchId,
+      terlacak: data.terlacak.present ? data.terlacak.value : this.terlacak,
+      catatan: data.catatan.present ? data.catatan.value : this.catatan,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BarisUjiTelusur(')
+          ..write('kecamatan: $kecamatan, ')
+          ..write('diubahPada: $diubahPada, ')
+          ..write('diubahOleh: $diubahOleh, ')
+          ..write('seqServer: $seqServer, ')
+          ..write('id: $id, ')
+          ..write('batchId: $batchId, ')
+          ..write('terlacak: $terlacak, ')
+          ..write('catatan: $catatan')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    kecamatan,
+    diubahPada,
+    diubahOleh,
+    seqServer,
+    id,
+    batchId,
+    terlacak,
+    catatan,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BarisUjiTelusur &&
+          other.kecamatan == this.kecamatan &&
+          other.diubahPada == this.diubahPada &&
+          other.diubahOleh == this.diubahOleh &&
+          other.seqServer == this.seqServer &&
+          other.id == this.id &&
+          other.batchId == this.batchId &&
+          other.terlacak == this.terlacak &&
+          other.catatan == this.catatan);
+}
+
+class TabelUjiTelusurCompanion extends UpdateCompanion<BarisUjiTelusur> {
+  final Value<String> kecamatan;
+  final Value<DateTime> diubahPada;
+  final Value<String> diubahOleh;
+  final Value<int?> seqServer;
+  final Value<String> id;
+  final Value<String> batchId;
+  final Value<bool> terlacak;
+  final Value<String?> catatan;
+  final Value<int> rowid;
+  const TabelUjiTelusurCompanion({
+    this.kecamatan = const Value.absent(),
+    this.diubahPada = const Value.absent(),
+    this.diubahOleh = const Value.absent(),
+    this.seqServer = const Value.absent(),
+    this.id = const Value.absent(),
+    this.batchId = const Value.absent(),
+    this.terlacak = const Value.absent(),
+    this.catatan = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TabelUjiTelusurCompanion.insert({
+    required String kecamatan,
+    required DateTime diubahPada,
+    required String diubahOleh,
+    this.seqServer = const Value.absent(),
+    required String id,
+    required String batchId,
+    required bool terlacak,
+    this.catatan = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : kecamatan = Value(kecamatan),
+       diubahPada = Value(diubahPada),
+       diubahOleh = Value(diubahOleh),
+       id = Value(id),
+       batchId = Value(batchId),
+       terlacak = Value(terlacak);
+  static Insertable<BarisUjiTelusur> custom({
+    Expression<String>? kecamatan,
+    Expression<DateTime>? diubahPada,
+    Expression<String>? diubahOleh,
+    Expression<int>? seqServer,
+    Expression<String>? id,
+    Expression<String>? batchId,
+    Expression<bool>? terlacak,
+    Expression<String>? catatan,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (kecamatan != null) 'kecamatan': kecamatan,
+      if (diubahPada != null) 'diubah_pada': diubahPada,
+      if (diubahOleh != null) 'diubah_oleh': diubahOleh,
+      if (seqServer != null) 'seq_server': seqServer,
+      if (id != null) 'id': id,
+      if (batchId != null) 'batch_id': batchId,
+      if (terlacak != null) 'terlacak': terlacak,
+      if (catatan != null) 'catatan': catatan,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TabelUjiTelusurCompanion copyWith({
+    Value<String>? kecamatan,
+    Value<DateTime>? diubahPada,
+    Value<String>? diubahOleh,
+    Value<int?>? seqServer,
+    Value<String>? id,
+    Value<String>? batchId,
+    Value<bool>? terlacak,
+    Value<String?>? catatan,
+    Value<int>? rowid,
+  }) {
+    return TabelUjiTelusurCompanion(
+      kecamatan: kecamatan ?? this.kecamatan,
+      diubahPada: diubahPada ?? this.diubahPada,
+      diubahOleh: diubahOleh ?? this.diubahOleh,
+      seqServer: seqServer ?? this.seqServer,
+      id: id ?? this.id,
+      batchId: batchId ?? this.batchId,
+      terlacak: terlacak ?? this.terlacak,
+      catatan: catatan ?? this.catatan,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (kecamatan.present) {
+      map['kecamatan'] = Variable<String>(kecamatan.value);
+    }
+    if (diubahPada.present) {
+      map['diubah_pada'] = Variable<DateTime>(diubahPada.value);
+    }
+    if (diubahOleh.present) {
+      map['diubah_oleh'] = Variable<String>(diubahOleh.value);
+    }
+    if (seqServer.present) {
+      map['seq_server'] = Variable<int>(seqServer.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (batchId.present) {
+      map['batch_id'] = Variable<String>(batchId.value);
+    }
+    if (terlacak.present) {
+      map['terlacak'] = Variable<bool>(terlacak.value);
+    }
+    if (catatan.present) {
+      map['catatan'] = Variable<String>(catatan.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TabelUjiTelusurCompanion(')
+          ..write('kecamatan: $kecamatan, ')
+          ..write('diubahPada: $diubahPada, ')
+          ..write('diubahOleh: $diubahOleh, ')
+          ..write('seqServer: $seqServer, ')
+          ..write('id: $id, ')
+          ..write('batchId: $batchId, ')
+          ..write('terlacak: $terlacak, ')
+          ..write('catatan: $catatan, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $TabelAuditTable extends TabelAudit
     with TableInfo<$TabelAuditTable, BarisAudit> {
   @override
@@ -12201,6 +15133,20 @@ abstract class _$BasisData extends GeneratedDatabase {
   late final $TabelStatusBayarTable tabelStatusBayar = $TabelStatusBayarTable(
     this,
   );
+  late final $TabelBatchTable tabelBatch = $TabelBatchTable(this);
+  late final $TabelAnggotaBatchTable tabelAnggotaBatch =
+      $TabelAnggotaBatchTable(this);
+  late final $TabelPengirimanTable tabelPengiriman = $TabelPengirimanTable(
+    this,
+  );
+  late final $TabelKirimBatchTable tabelKirimBatch = $TabelKirimBatchTable(
+    this,
+  );
+  late final $TabelHasilPembeliTable tabelHasilPembeli =
+      $TabelHasilPembeliTable(this);
+  late final $TabelUjiTelusurTable tabelUjiTelusur = $TabelUjiTelusurTable(
+    this,
+  );
   late final $TabelAuditTable tabelAudit = $TabelAuditTable(this);
   late final $TabelOutboxTable tabelOutbox = $TabelOutboxTable(this);
   late final $TabelLogSinkronTable tabelLogSinkron = $TabelLogSinkronTable(
@@ -12227,6 +15173,12 @@ abstract class _$BasisData extends GeneratedDatabase {
     tabelUjiSilang,
     tabelSlip,
     tabelStatusBayar,
+    tabelBatch,
+    tabelAnggotaBatch,
+    tabelPengiriman,
+    tabelKirimBatch,
+    tabelHasilPembeli,
+    tabelUjiTelusur,
     tabelAudit,
     tabelOutbox,
     tabelLogSinkron,
@@ -17132,6 +20084,1519 @@ typedef $$TabelStatusBayarTableProcessedTableManager =
       BarisStatusBayar,
       PrefetchHooks Function()
     >;
+typedef $$TabelBatchTableCreateCompanionBuilder =
+    TabelBatchCompanion Function({
+      required String kecamatan,
+      required DateTime diubahPada,
+      required String diubahOleh,
+      Value<int?> seqServer,
+      required String id,
+      required String kode,
+      required String gudangId,
+      required String komoditas,
+      required String grade,
+      required String pembelianIds,
+      required double beratKg,
+      Value<String?> catatan,
+      Value<int> rowid,
+    });
+typedef $$TabelBatchTableUpdateCompanionBuilder =
+    TabelBatchCompanion Function({
+      Value<String> kecamatan,
+      Value<DateTime> diubahPada,
+      Value<String> diubahOleh,
+      Value<int?> seqServer,
+      Value<String> id,
+      Value<String> kode,
+      Value<String> gudangId,
+      Value<String> komoditas,
+      Value<String> grade,
+      Value<String> pembelianIds,
+      Value<double> beratKg,
+      Value<String?> catatan,
+      Value<int> rowid,
+    });
+
+class $$TabelBatchTableFilterComposer
+    extends Composer<_$BasisData, $TabelBatchTable> {
+  $$TabelBatchTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get kecamatan => $composableBuilder(
+    column: $table.kecamatan,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get diubahOleh => $composableBuilder(
+    column: $table.diubahOleh,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get seqServer => $composableBuilder(
+    column: $table.seqServer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kode => $composableBuilder(
+    column: $table.kode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get gudangId => $composableBuilder(
+    column: $table.gudangId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get komoditas => $composableBuilder(
+    column: $table.komoditas,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get grade => $composableBuilder(
+    column: $table.grade,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pembelianIds => $composableBuilder(
+    column: $table.pembelianIds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get beratKg => $composableBuilder(
+    column: $table.beratKg,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get catatan => $composableBuilder(
+    column: $table.catatan,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TabelBatchTableOrderingComposer
+    extends Composer<_$BasisData, $TabelBatchTable> {
+  $$TabelBatchTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get kecamatan => $composableBuilder(
+    column: $table.kecamatan,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get diubahOleh => $composableBuilder(
+    column: $table.diubahOleh,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get seqServer => $composableBuilder(
+    column: $table.seqServer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kode => $composableBuilder(
+    column: $table.kode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get gudangId => $composableBuilder(
+    column: $table.gudangId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get komoditas => $composableBuilder(
+    column: $table.komoditas,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get grade => $composableBuilder(
+    column: $table.grade,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pembelianIds => $composableBuilder(
+    column: $table.pembelianIds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get beratKg => $composableBuilder(
+    column: $table.beratKg,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get catatan => $composableBuilder(
+    column: $table.catatan,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TabelBatchTableAnnotationComposer
+    extends Composer<_$BasisData, $TabelBatchTable> {
+  $$TabelBatchTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get kecamatan =>
+      $composableBuilder(column: $table.kecamatan, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get diubahOleh => $composableBuilder(
+    column: $table.diubahOleh,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get seqServer =>
+      $composableBuilder(column: $table.seqServer, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kode =>
+      $composableBuilder(column: $table.kode, builder: (column) => column);
+
+  GeneratedColumn<String> get gudangId =>
+      $composableBuilder(column: $table.gudangId, builder: (column) => column);
+
+  GeneratedColumn<String> get komoditas =>
+      $composableBuilder(column: $table.komoditas, builder: (column) => column);
+
+  GeneratedColumn<String> get grade =>
+      $composableBuilder(column: $table.grade, builder: (column) => column);
+
+  GeneratedColumn<String> get pembelianIds => $composableBuilder(
+    column: $table.pembelianIds,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get beratKg =>
+      $composableBuilder(column: $table.beratKg, builder: (column) => column);
+
+  GeneratedColumn<String> get catatan =>
+      $composableBuilder(column: $table.catatan, builder: (column) => column);
+}
+
+class $$TabelBatchTableTableManager
+    extends
+        RootTableManager<
+          _$BasisData,
+          $TabelBatchTable,
+          BarisBatch,
+          $$TabelBatchTableFilterComposer,
+          $$TabelBatchTableOrderingComposer,
+          $$TabelBatchTableAnnotationComposer,
+          $$TabelBatchTableCreateCompanionBuilder,
+          $$TabelBatchTableUpdateCompanionBuilder,
+          (
+            BarisBatch,
+            BaseReferences<_$BasisData, $TabelBatchTable, BarisBatch>,
+          ),
+          BarisBatch,
+          PrefetchHooks Function()
+        > {
+  $$TabelBatchTableTableManager(_$BasisData db, $TabelBatchTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TabelBatchTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TabelBatchTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TabelBatchTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> kecamatan = const Value.absent(),
+                Value<DateTime> diubahPada = const Value.absent(),
+                Value<String> diubahOleh = const Value.absent(),
+                Value<int?> seqServer = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> kode = const Value.absent(),
+                Value<String> gudangId = const Value.absent(),
+                Value<String> komoditas = const Value.absent(),
+                Value<String> grade = const Value.absent(),
+                Value<String> pembelianIds = const Value.absent(),
+                Value<double> beratKg = const Value.absent(),
+                Value<String?> catatan = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TabelBatchCompanion(
+                kecamatan: kecamatan,
+                diubahPada: diubahPada,
+                diubahOleh: diubahOleh,
+                seqServer: seqServer,
+                id: id,
+                kode: kode,
+                gudangId: gudangId,
+                komoditas: komoditas,
+                grade: grade,
+                pembelianIds: pembelianIds,
+                beratKg: beratKg,
+                catatan: catatan,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String kecamatan,
+                required DateTime diubahPada,
+                required String diubahOleh,
+                Value<int?> seqServer = const Value.absent(),
+                required String id,
+                required String kode,
+                required String gudangId,
+                required String komoditas,
+                required String grade,
+                required String pembelianIds,
+                required double beratKg,
+                Value<String?> catatan = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TabelBatchCompanion.insert(
+                kecamatan: kecamatan,
+                diubahPada: diubahPada,
+                diubahOleh: diubahOleh,
+                seqServer: seqServer,
+                id: id,
+                kode: kode,
+                gudangId: gudangId,
+                komoditas: komoditas,
+                grade: grade,
+                pembelianIds: pembelianIds,
+                beratKg: beratKg,
+                catatan: catatan,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TabelBatchTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BasisData,
+      $TabelBatchTable,
+      BarisBatch,
+      $$TabelBatchTableFilterComposer,
+      $$TabelBatchTableOrderingComposer,
+      $$TabelBatchTableAnnotationComposer,
+      $$TabelBatchTableCreateCompanionBuilder,
+      $$TabelBatchTableUpdateCompanionBuilder,
+      (BarisBatch, BaseReferences<_$BasisData, $TabelBatchTable, BarisBatch>),
+      BarisBatch,
+      PrefetchHooks Function()
+    >;
+typedef $$TabelAnggotaBatchTableCreateCompanionBuilder =
+    TabelAnggotaBatchCompanion Function({
+      required String batchId,
+      required String pembelianId,
+      Value<int> rowid,
+    });
+typedef $$TabelAnggotaBatchTableUpdateCompanionBuilder =
+    TabelAnggotaBatchCompanion Function({
+      Value<String> batchId,
+      Value<String> pembelianId,
+      Value<int> rowid,
+    });
+
+class $$TabelAnggotaBatchTableFilterComposer
+    extends Composer<_$BasisData, $TabelAnggotaBatchTable> {
+  $$TabelAnggotaBatchTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get batchId => $composableBuilder(
+    column: $table.batchId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pembelianId => $composableBuilder(
+    column: $table.pembelianId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TabelAnggotaBatchTableOrderingComposer
+    extends Composer<_$BasisData, $TabelAnggotaBatchTable> {
+  $$TabelAnggotaBatchTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get batchId => $composableBuilder(
+    column: $table.batchId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pembelianId => $composableBuilder(
+    column: $table.pembelianId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TabelAnggotaBatchTableAnnotationComposer
+    extends Composer<_$BasisData, $TabelAnggotaBatchTable> {
+  $$TabelAnggotaBatchTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get batchId =>
+      $composableBuilder(column: $table.batchId, builder: (column) => column);
+
+  GeneratedColumn<String> get pembelianId => $composableBuilder(
+    column: $table.pembelianId,
+    builder: (column) => column,
+  );
+}
+
+class $$TabelAnggotaBatchTableTableManager
+    extends
+        RootTableManager<
+          _$BasisData,
+          $TabelAnggotaBatchTable,
+          BarisAnggotaBatch,
+          $$TabelAnggotaBatchTableFilterComposer,
+          $$TabelAnggotaBatchTableOrderingComposer,
+          $$TabelAnggotaBatchTableAnnotationComposer,
+          $$TabelAnggotaBatchTableCreateCompanionBuilder,
+          $$TabelAnggotaBatchTableUpdateCompanionBuilder,
+          (
+            BarisAnggotaBatch,
+            BaseReferences<
+              _$BasisData,
+              $TabelAnggotaBatchTable,
+              BarisAnggotaBatch
+            >,
+          ),
+          BarisAnggotaBatch,
+          PrefetchHooks Function()
+        > {
+  $$TabelAnggotaBatchTableTableManager(
+    _$BasisData db,
+    $TabelAnggotaBatchTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TabelAnggotaBatchTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TabelAnggotaBatchTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TabelAnggotaBatchTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> batchId = const Value.absent(),
+                Value<String> pembelianId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TabelAnggotaBatchCompanion(
+                batchId: batchId,
+                pembelianId: pembelianId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String batchId,
+                required String pembelianId,
+                Value<int> rowid = const Value.absent(),
+              }) => TabelAnggotaBatchCompanion.insert(
+                batchId: batchId,
+                pembelianId: pembelianId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TabelAnggotaBatchTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BasisData,
+      $TabelAnggotaBatchTable,
+      BarisAnggotaBatch,
+      $$TabelAnggotaBatchTableFilterComposer,
+      $$TabelAnggotaBatchTableOrderingComposer,
+      $$TabelAnggotaBatchTableAnnotationComposer,
+      $$TabelAnggotaBatchTableCreateCompanionBuilder,
+      $$TabelAnggotaBatchTableUpdateCompanionBuilder,
+      (
+        BarisAnggotaBatch,
+        BaseReferences<_$BasisData, $TabelAnggotaBatchTable, BarisAnggotaBatch>,
+      ),
+      BarisAnggotaBatch,
+      PrefetchHooks Function()
+    >;
+typedef $$TabelPengirimanTableCreateCompanionBuilder =
+    TabelPengirimanCompanion Function({
+      required String kecamatan,
+      required DateTime diubahPada,
+      required String diubahOleh,
+      Value<int?> seqServer,
+      required String id,
+      required String noSuratJalan,
+      required String gudangId,
+      required String pembeli,
+      Value<String?> tujuan,
+      required String batchIds,
+      required double beratKg,
+      Value<String?> catatan,
+      Value<int> rowid,
+    });
+typedef $$TabelPengirimanTableUpdateCompanionBuilder =
+    TabelPengirimanCompanion Function({
+      Value<String> kecamatan,
+      Value<DateTime> diubahPada,
+      Value<String> diubahOleh,
+      Value<int?> seqServer,
+      Value<String> id,
+      Value<String> noSuratJalan,
+      Value<String> gudangId,
+      Value<String> pembeli,
+      Value<String?> tujuan,
+      Value<String> batchIds,
+      Value<double> beratKg,
+      Value<String?> catatan,
+      Value<int> rowid,
+    });
+
+class $$TabelPengirimanTableFilterComposer
+    extends Composer<_$BasisData, $TabelPengirimanTable> {
+  $$TabelPengirimanTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get kecamatan => $composableBuilder(
+    column: $table.kecamatan,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get diubahOleh => $composableBuilder(
+    column: $table.diubahOleh,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get seqServer => $composableBuilder(
+    column: $table.seqServer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get noSuratJalan => $composableBuilder(
+    column: $table.noSuratJalan,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get gudangId => $composableBuilder(
+    column: $table.gudangId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pembeli => $composableBuilder(
+    column: $table.pembeli,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tujuan => $composableBuilder(
+    column: $table.tujuan,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get batchIds => $composableBuilder(
+    column: $table.batchIds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get beratKg => $composableBuilder(
+    column: $table.beratKg,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get catatan => $composableBuilder(
+    column: $table.catatan,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TabelPengirimanTableOrderingComposer
+    extends Composer<_$BasisData, $TabelPengirimanTable> {
+  $$TabelPengirimanTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get kecamatan => $composableBuilder(
+    column: $table.kecamatan,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get diubahOleh => $composableBuilder(
+    column: $table.diubahOleh,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get seqServer => $composableBuilder(
+    column: $table.seqServer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get noSuratJalan => $composableBuilder(
+    column: $table.noSuratJalan,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get gudangId => $composableBuilder(
+    column: $table.gudangId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pembeli => $composableBuilder(
+    column: $table.pembeli,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tujuan => $composableBuilder(
+    column: $table.tujuan,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get batchIds => $composableBuilder(
+    column: $table.batchIds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get beratKg => $composableBuilder(
+    column: $table.beratKg,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get catatan => $composableBuilder(
+    column: $table.catatan,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TabelPengirimanTableAnnotationComposer
+    extends Composer<_$BasisData, $TabelPengirimanTable> {
+  $$TabelPengirimanTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get kecamatan =>
+      $composableBuilder(column: $table.kecamatan, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get diubahOleh => $composableBuilder(
+    column: $table.diubahOleh,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get seqServer =>
+      $composableBuilder(column: $table.seqServer, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get noSuratJalan => $composableBuilder(
+    column: $table.noSuratJalan,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get gudangId =>
+      $composableBuilder(column: $table.gudangId, builder: (column) => column);
+
+  GeneratedColumn<String> get pembeli =>
+      $composableBuilder(column: $table.pembeli, builder: (column) => column);
+
+  GeneratedColumn<String> get tujuan =>
+      $composableBuilder(column: $table.tujuan, builder: (column) => column);
+
+  GeneratedColumn<String> get batchIds =>
+      $composableBuilder(column: $table.batchIds, builder: (column) => column);
+
+  GeneratedColumn<double> get beratKg =>
+      $composableBuilder(column: $table.beratKg, builder: (column) => column);
+
+  GeneratedColumn<String> get catatan =>
+      $composableBuilder(column: $table.catatan, builder: (column) => column);
+}
+
+class $$TabelPengirimanTableTableManager
+    extends
+        RootTableManager<
+          _$BasisData,
+          $TabelPengirimanTable,
+          BarisPengiriman,
+          $$TabelPengirimanTableFilterComposer,
+          $$TabelPengirimanTableOrderingComposer,
+          $$TabelPengirimanTableAnnotationComposer,
+          $$TabelPengirimanTableCreateCompanionBuilder,
+          $$TabelPengirimanTableUpdateCompanionBuilder,
+          (
+            BarisPengiriman,
+            BaseReferences<_$BasisData, $TabelPengirimanTable, BarisPengiriman>,
+          ),
+          BarisPengiriman,
+          PrefetchHooks Function()
+        > {
+  $$TabelPengirimanTableTableManager(
+    _$BasisData db,
+    $TabelPengirimanTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TabelPengirimanTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TabelPengirimanTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TabelPengirimanTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> kecamatan = const Value.absent(),
+                Value<DateTime> diubahPada = const Value.absent(),
+                Value<String> diubahOleh = const Value.absent(),
+                Value<int?> seqServer = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> noSuratJalan = const Value.absent(),
+                Value<String> gudangId = const Value.absent(),
+                Value<String> pembeli = const Value.absent(),
+                Value<String?> tujuan = const Value.absent(),
+                Value<String> batchIds = const Value.absent(),
+                Value<double> beratKg = const Value.absent(),
+                Value<String?> catatan = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TabelPengirimanCompanion(
+                kecamatan: kecamatan,
+                diubahPada: diubahPada,
+                diubahOleh: diubahOleh,
+                seqServer: seqServer,
+                id: id,
+                noSuratJalan: noSuratJalan,
+                gudangId: gudangId,
+                pembeli: pembeli,
+                tujuan: tujuan,
+                batchIds: batchIds,
+                beratKg: beratKg,
+                catatan: catatan,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String kecamatan,
+                required DateTime diubahPada,
+                required String diubahOleh,
+                Value<int?> seqServer = const Value.absent(),
+                required String id,
+                required String noSuratJalan,
+                required String gudangId,
+                required String pembeli,
+                Value<String?> tujuan = const Value.absent(),
+                required String batchIds,
+                required double beratKg,
+                Value<String?> catatan = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TabelPengirimanCompanion.insert(
+                kecamatan: kecamatan,
+                diubahPada: diubahPada,
+                diubahOleh: diubahOleh,
+                seqServer: seqServer,
+                id: id,
+                noSuratJalan: noSuratJalan,
+                gudangId: gudangId,
+                pembeli: pembeli,
+                tujuan: tujuan,
+                batchIds: batchIds,
+                beratKg: beratKg,
+                catatan: catatan,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TabelPengirimanTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BasisData,
+      $TabelPengirimanTable,
+      BarisPengiriman,
+      $$TabelPengirimanTableFilterComposer,
+      $$TabelPengirimanTableOrderingComposer,
+      $$TabelPengirimanTableAnnotationComposer,
+      $$TabelPengirimanTableCreateCompanionBuilder,
+      $$TabelPengirimanTableUpdateCompanionBuilder,
+      (
+        BarisPengiriman,
+        BaseReferences<_$BasisData, $TabelPengirimanTable, BarisPengiriman>,
+      ),
+      BarisPengiriman,
+      PrefetchHooks Function()
+    >;
+typedef $$TabelKirimBatchTableCreateCompanionBuilder =
+    TabelKirimBatchCompanion Function({
+      required String pengirimanId,
+      required String batchId,
+      Value<int> rowid,
+    });
+typedef $$TabelKirimBatchTableUpdateCompanionBuilder =
+    TabelKirimBatchCompanion Function({
+      Value<String> pengirimanId,
+      Value<String> batchId,
+      Value<int> rowid,
+    });
+
+class $$TabelKirimBatchTableFilterComposer
+    extends Composer<_$BasisData, $TabelKirimBatchTable> {
+  $$TabelKirimBatchTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get pengirimanId => $composableBuilder(
+    column: $table.pengirimanId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get batchId => $composableBuilder(
+    column: $table.batchId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TabelKirimBatchTableOrderingComposer
+    extends Composer<_$BasisData, $TabelKirimBatchTable> {
+  $$TabelKirimBatchTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get pengirimanId => $composableBuilder(
+    column: $table.pengirimanId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get batchId => $composableBuilder(
+    column: $table.batchId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TabelKirimBatchTableAnnotationComposer
+    extends Composer<_$BasisData, $TabelKirimBatchTable> {
+  $$TabelKirimBatchTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get pengirimanId => $composableBuilder(
+    column: $table.pengirimanId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get batchId =>
+      $composableBuilder(column: $table.batchId, builder: (column) => column);
+}
+
+class $$TabelKirimBatchTableTableManager
+    extends
+        RootTableManager<
+          _$BasisData,
+          $TabelKirimBatchTable,
+          BarisKirimBatch,
+          $$TabelKirimBatchTableFilterComposer,
+          $$TabelKirimBatchTableOrderingComposer,
+          $$TabelKirimBatchTableAnnotationComposer,
+          $$TabelKirimBatchTableCreateCompanionBuilder,
+          $$TabelKirimBatchTableUpdateCompanionBuilder,
+          (
+            BarisKirimBatch,
+            BaseReferences<_$BasisData, $TabelKirimBatchTable, BarisKirimBatch>,
+          ),
+          BarisKirimBatch,
+          PrefetchHooks Function()
+        > {
+  $$TabelKirimBatchTableTableManager(
+    _$BasisData db,
+    $TabelKirimBatchTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TabelKirimBatchTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TabelKirimBatchTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TabelKirimBatchTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> pengirimanId = const Value.absent(),
+                Value<String> batchId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TabelKirimBatchCompanion(
+                pengirimanId: pengirimanId,
+                batchId: batchId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String pengirimanId,
+                required String batchId,
+                Value<int> rowid = const Value.absent(),
+              }) => TabelKirimBatchCompanion.insert(
+                pengirimanId: pengirimanId,
+                batchId: batchId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TabelKirimBatchTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BasisData,
+      $TabelKirimBatchTable,
+      BarisKirimBatch,
+      $$TabelKirimBatchTableFilterComposer,
+      $$TabelKirimBatchTableOrderingComposer,
+      $$TabelKirimBatchTableAnnotationComposer,
+      $$TabelKirimBatchTableCreateCompanionBuilder,
+      $$TabelKirimBatchTableUpdateCompanionBuilder,
+      (
+        BarisKirimBatch,
+        BaseReferences<_$BasisData, $TabelKirimBatchTable, BarisKirimBatch>,
+      ),
+      BarisKirimBatch,
+      PrefetchHooks Function()
+    >;
+typedef $$TabelHasilPembeliTableCreateCompanionBuilder =
+    TabelHasilPembeliCompanion Function({
+      required String kecamatan,
+      required DateTime diubahPada,
+      required String diubahOleh,
+      Value<int?> seqServer,
+      required String id,
+      required DateTime tanggalTerima,
+      required String item,
+      Value<String?> catatan,
+      Value<int> rowid,
+    });
+typedef $$TabelHasilPembeliTableUpdateCompanionBuilder =
+    TabelHasilPembeliCompanion Function({
+      Value<String> kecamatan,
+      Value<DateTime> diubahPada,
+      Value<String> diubahOleh,
+      Value<int?> seqServer,
+      Value<String> id,
+      Value<DateTime> tanggalTerima,
+      Value<String> item,
+      Value<String?> catatan,
+      Value<int> rowid,
+    });
+
+class $$TabelHasilPembeliTableFilterComposer
+    extends Composer<_$BasisData, $TabelHasilPembeliTable> {
+  $$TabelHasilPembeliTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get kecamatan => $composableBuilder(
+    column: $table.kecamatan,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get diubahOleh => $composableBuilder(
+    column: $table.diubahOleh,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get seqServer => $composableBuilder(
+    column: $table.seqServer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get tanggalTerima => $composableBuilder(
+    column: $table.tanggalTerima,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get item => $composableBuilder(
+    column: $table.item,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get catatan => $composableBuilder(
+    column: $table.catatan,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TabelHasilPembeliTableOrderingComposer
+    extends Composer<_$BasisData, $TabelHasilPembeliTable> {
+  $$TabelHasilPembeliTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get kecamatan => $composableBuilder(
+    column: $table.kecamatan,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get diubahOleh => $composableBuilder(
+    column: $table.diubahOleh,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get seqServer => $composableBuilder(
+    column: $table.seqServer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get tanggalTerima => $composableBuilder(
+    column: $table.tanggalTerima,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get item => $composableBuilder(
+    column: $table.item,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get catatan => $composableBuilder(
+    column: $table.catatan,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TabelHasilPembeliTableAnnotationComposer
+    extends Composer<_$BasisData, $TabelHasilPembeliTable> {
+  $$TabelHasilPembeliTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get kecamatan =>
+      $composableBuilder(column: $table.kecamatan, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get diubahOleh => $composableBuilder(
+    column: $table.diubahOleh,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get seqServer =>
+      $composableBuilder(column: $table.seqServer, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get tanggalTerima => $composableBuilder(
+    column: $table.tanggalTerima,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get item =>
+      $composableBuilder(column: $table.item, builder: (column) => column);
+
+  GeneratedColumn<String> get catatan =>
+      $composableBuilder(column: $table.catatan, builder: (column) => column);
+}
+
+class $$TabelHasilPembeliTableTableManager
+    extends
+        RootTableManager<
+          _$BasisData,
+          $TabelHasilPembeliTable,
+          BarisHasilPembeli,
+          $$TabelHasilPembeliTableFilterComposer,
+          $$TabelHasilPembeliTableOrderingComposer,
+          $$TabelHasilPembeliTableAnnotationComposer,
+          $$TabelHasilPembeliTableCreateCompanionBuilder,
+          $$TabelHasilPembeliTableUpdateCompanionBuilder,
+          (
+            BarisHasilPembeli,
+            BaseReferences<
+              _$BasisData,
+              $TabelHasilPembeliTable,
+              BarisHasilPembeli
+            >,
+          ),
+          BarisHasilPembeli,
+          PrefetchHooks Function()
+        > {
+  $$TabelHasilPembeliTableTableManager(
+    _$BasisData db,
+    $TabelHasilPembeliTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TabelHasilPembeliTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TabelHasilPembeliTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TabelHasilPembeliTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> kecamatan = const Value.absent(),
+                Value<DateTime> diubahPada = const Value.absent(),
+                Value<String> diubahOleh = const Value.absent(),
+                Value<int?> seqServer = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<DateTime> tanggalTerima = const Value.absent(),
+                Value<String> item = const Value.absent(),
+                Value<String?> catatan = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TabelHasilPembeliCompanion(
+                kecamatan: kecamatan,
+                diubahPada: diubahPada,
+                diubahOleh: diubahOleh,
+                seqServer: seqServer,
+                id: id,
+                tanggalTerima: tanggalTerima,
+                item: item,
+                catatan: catatan,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String kecamatan,
+                required DateTime diubahPada,
+                required String diubahOleh,
+                Value<int?> seqServer = const Value.absent(),
+                required String id,
+                required DateTime tanggalTerima,
+                required String item,
+                Value<String?> catatan = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TabelHasilPembeliCompanion.insert(
+                kecamatan: kecamatan,
+                diubahPada: diubahPada,
+                diubahOleh: diubahOleh,
+                seqServer: seqServer,
+                id: id,
+                tanggalTerima: tanggalTerima,
+                item: item,
+                catatan: catatan,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TabelHasilPembeliTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BasisData,
+      $TabelHasilPembeliTable,
+      BarisHasilPembeli,
+      $$TabelHasilPembeliTableFilterComposer,
+      $$TabelHasilPembeliTableOrderingComposer,
+      $$TabelHasilPembeliTableAnnotationComposer,
+      $$TabelHasilPembeliTableCreateCompanionBuilder,
+      $$TabelHasilPembeliTableUpdateCompanionBuilder,
+      (
+        BarisHasilPembeli,
+        BaseReferences<_$BasisData, $TabelHasilPembeliTable, BarisHasilPembeli>,
+      ),
+      BarisHasilPembeli,
+      PrefetchHooks Function()
+    >;
+typedef $$TabelUjiTelusurTableCreateCompanionBuilder =
+    TabelUjiTelusurCompanion Function({
+      required String kecamatan,
+      required DateTime diubahPada,
+      required String diubahOleh,
+      Value<int?> seqServer,
+      required String id,
+      required String batchId,
+      required bool terlacak,
+      Value<String?> catatan,
+      Value<int> rowid,
+    });
+typedef $$TabelUjiTelusurTableUpdateCompanionBuilder =
+    TabelUjiTelusurCompanion Function({
+      Value<String> kecamatan,
+      Value<DateTime> diubahPada,
+      Value<String> diubahOleh,
+      Value<int?> seqServer,
+      Value<String> id,
+      Value<String> batchId,
+      Value<bool> terlacak,
+      Value<String?> catatan,
+      Value<int> rowid,
+    });
+
+class $$TabelUjiTelusurTableFilterComposer
+    extends Composer<_$BasisData, $TabelUjiTelusurTable> {
+  $$TabelUjiTelusurTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get kecamatan => $composableBuilder(
+    column: $table.kecamatan,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get diubahOleh => $composableBuilder(
+    column: $table.diubahOleh,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get seqServer => $composableBuilder(
+    column: $table.seqServer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get batchId => $composableBuilder(
+    column: $table.batchId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get terlacak => $composableBuilder(
+    column: $table.terlacak,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get catatan => $composableBuilder(
+    column: $table.catatan,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TabelUjiTelusurTableOrderingComposer
+    extends Composer<_$BasisData, $TabelUjiTelusurTable> {
+  $$TabelUjiTelusurTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get kecamatan => $composableBuilder(
+    column: $table.kecamatan,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get diubahOleh => $composableBuilder(
+    column: $table.diubahOleh,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get seqServer => $composableBuilder(
+    column: $table.seqServer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get batchId => $composableBuilder(
+    column: $table.batchId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get terlacak => $composableBuilder(
+    column: $table.terlacak,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get catatan => $composableBuilder(
+    column: $table.catatan,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TabelUjiTelusurTableAnnotationComposer
+    extends Composer<_$BasisData, $TabelUjiTelusurTable> {
+  $$TabelUjiTelusurTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get kecamatan =>
+      $composableBuilder(column: $table.kecamatan, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get diubahPada => $composableBuilder(
+    column: $table.diubahPada,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get diubahOleh => $composableBuilder(
+    column: $table.diubahOleh,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get seqServer =>
+      $composableBuilder(column: $table.seqServer, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get batchId =>
+      $composableBuilder(column: $table.batchId, builder: (column) => column);
+
+  GeneratedColumn<bool> get terlacak =>
+      $composableBuilder(column: $table.terlacak, builder: (column) => column);
+
+  GeneratedColumn<String> get catatan =>
+      $composableBuilder(column: $table.catatan, builder: (column) => column);
+}
+
+class $$TabelUjiTelusurTableTableManager
+    extends
+        RootTableManager<
+          _$BasisData,
+          $TabelUjiTelusurTable,
+          BarisUjiTelusur,
+          $$TabelUjiTelusurTableFilterComposer,
+          $$TabelUjiTelusurTableOrderingComposer,
+          $$TabelUjiTelusurTableAnnotationComposer,
+          $$TabelUjiTelusurTableCreateCompanionBuilder,
+          $$TabelUjiTelusurTableUpdateCompanionBuilder,
+          (
+            BarisUjiTelusur,
+            BaseReferences<_$BasisData, $TabelUjiTelusurTable, BarisUjiTelusur>,
+          ),
+          BarisUjiTelusur,
+          PrefetchHooks Function()
+        > {
+  $$TabelUjiTelusurTableTableManager(
+    _$BasisData db,
+    $TabelUjiTelusurTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TabelUjiTelusurTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TabelUjiTelusurTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TabelUjiTelusurTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> kecamatan = const Value.absent(),
+                Value<DateTime> diubahPada = const Value.absent(),
+                Value<String> diubahOleh = const Value.absent(),
+                Value<int?> seqServer = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> batchId = const Value.absent(),
+                Value<bool> terlacak = const Value.absent(),
+                Value<String?> catatan = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TabelUjiTelusurCompanion(
+                kecamatan: kecamatan,
+                diubahPada: diubahPada,
+                diubahOleh: diubahOleh,
+                seqServer: seqServer,
+                id: id,
+                batchId: batchId,
+                terlacak: terlacak,
+                catatan: catatan,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String kecamatan,
+                required DateTime diubahPada,
+                required String diubahOleh,
+                Value<int?> seqServer = const Value.absent(),
+                required String id,
+                required String batchId,
+                required bool terlacak,
+                Value<String?> catatan = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TabelUjiTelusurCompanion.insert(
+                kecamatan: kecamatan,
+                diubahPada: diubahPada,
+                diubahOleh: diubahOleh,
+                seqServer: seqServer,
+                id: id,
+                batchId: batchId,
+                terlacak: terlacak,
+                catatan: catatan,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TabelUjiTelusurTableProcessedTableManager =
+    ProcessedTableManager<
+      _$BasisData,
+      $TabelUjiTelusurTable,
+      BarisUjiTelusur,
+      $$TabelUjiTelusurTableFilterComposer,
+      $$TabelUjiTelusurTableOrderingComposer,
+      $$TabelUjiTelusurTableAnnotationComposer,
+      $$TabelUjiTelusurTableCreateCompanionBuilder,
+      $$TabelUjiTelusurTableUpdateCompanionBuilder,
+      (
+        BarisUjiTelusur,
+        BaseReferences<_$BasisData, $TabelUjiTelusurTable, BarisUjiTelusur>,
+      ),
+      BarisUjiTelusur,
+      PrefetchHooks Function()
+    >;
 typedef $$TabelAuditTableCreateCompanionBuilder =
     TabelAuditCompanion Function({
       required String id,
@@ -18148,6 +22613,18 @@ class $BasisDataManager {
       $$TabelSlipTableTableManager(_db, _db.tabelSlip);
   $$TabelStatusBayarTableTableManager get tabelStatusBayar =>
       $$TabelStatusBayarTableTableManager(_db, _db.tabelStatusBayar);
+  $$TabelBatchTableTableManager get tabelBatch =>
+      $$TabelBatchTableTableManager(_db, _db.tabelBatch);
+  $$TabelAnggotaBatchTableTableManager get tabelAnggotaBatch =>
+      $$TabelAnggotaBatchTableTableManager(_db, _db.tabelAnggotaBatch);
+  $$TabelPengirimanTableTableManager get tabelPengiriman =>
+      $$TabelPengirimanTableTableManager(_db, _db.tabelPengiriman);
+  $$TabelKirimBatchTableTableManager get tabelKirimBatch =>
+      $$TabelKirimBatchTableTableManager(_db, _db.tabelKirimBatch);
+  $$TabelHasilPembeliTableTableManager get tabelHasilPembeli =>
+      $$TabelHasilPembeliTableTableManager(_db, _db.tabelHasilPembeli);
+  $$TabelUjiTelusurTableTableManager get tabelUjiTelusur =>
+      $$TabelUjiTelusurTableTableManager(_db, _db.tabelUjiTelusur);
   $$TabelAuditTableTableManager get tabelAudit =>
       $$TabelAuditTableTableManager(_db, _db.tabelAudit);
   $$TabelOutboxTableTableManager get tabelOutbox =>

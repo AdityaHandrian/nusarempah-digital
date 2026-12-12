@@ -4,6 +4,7 @@ import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:nusarempah_digital/fitur/ketertelusuran/data/repositori_ketertelusuran_impl.dart';
 import 'package:nusarempah_digital/core/keamanan/penyandi.dart';
 import 'package:nusarempah_digital/core/keamanan/penyimpanan_rahasia.dart';
 import 'package:nusarempah_digital/data/jarak_jauh/klien_api.dart';
@@ -146,6 +147,7 @@ class PerangkatUji {
   late RepositoriMutuImpl mutu;
   late LayananFoto foto;
   late RepositoriStokImpl stok;
+  late RepositoriKetertelusuranImpl telusur;
   late MesinSinkron mesin;
   late KlienApi api;
 
@@ -164,6 +166,7 @@ class PerangkatUji {
     d.mutu = RepositoriMutuImpl(d.db, d.pencatat, d.foto);
     d.pembelian = RepositoriPembelianImpl(d.db, d.pencatat, d.mutu, d.foto);
     d.stok = RepositoriStokImpl(d.db, d.pencatat);
+    d.telusur = RepositoriKetertelusuranImpl(d.db, d.pencatat, PemetaSinkron(d.db, d.penyandi));
     d.mesin = MesinSinkron(
         db: d.db,
         api: api,
@@ -177,7 +180,7 @@ class PerangkatUji {
 
   /// Draf pembelian lengkap: grade, harga dari tabel, dan foto sampel.
   /// Tabel harga harus sudah tersinkron ke perangkat ini.
-  Future<DraftPembelian> draf(String petaniId, {double berat = 25, String komoditas = 'cengkeh', String grade = 'A', double potongan = 0}) async {
+  Future<DraftPembelian> draf(String petaniId, {double berat = 25, String komoditas = 'cengkeh', String grade = 'A', double potongan = 0, String? lahanId}) async {
     final h = await mutu.hargaBerlaku(komoditas, grade);
     return DraftPembelian(
       petaniId: petaniId,
@@ -187,6 +190,7 @@ class PerangkatUji {
       hargaPerKg: h?.hargaPerKg,
       hargaId: h?.id,
       grade: grade,
+      lahanId: lahanId,
       fotoSampel: fotoUji,
       durasiCatat: const Duration(seconds: 70),
     );

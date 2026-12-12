@@ -1,4 +1,4 @@
-# Skenario demo (iterasi 1 dan 2)
+# Skenario demo (iterasi 1–3)
 
 Lama demo sekitar 20 menit dengan satu HP Android: babak 1–4 untuk iterasi 1, babak 5–8 untuk iterasi 2. Demo ini memperlihatkan bagaimana aplikasi menjawab masalah di dokumen: pencatatan manual yang lambat, data terlambat sampai ke pusat, dan selisih stok yang tidak terlacak.
 
@@ -102,6 +102,36 @@ Masalah di dokumen: petani menunggu bayaran sekitar 8 hari. Target MOV adalah 5 
    - rata-rata waktu bayar (target 8 hari, MOV 5 hari),
    - persentase transaksi pilot yang tercatat di aplikasi (target 50%).
 2. Sebagai PGR01, buka **Akun**. Buat akun agen baru, misalnya `AGN09` untuk kecamatan Maluku, lalu masuk dengan akun itu. Akun bisa dinonaktifkan dan PIN-nya bisa diganti.
+
+## Babak 9: Dari karung ke petani (F11, ADR 5)
+
+Masalah di dokumen: pembeli menanyakan asal barang, tetapi koperasi tidak bisa menunjukkan petani dan lahannya.
+
+1. Masuk sebagai GDG01, buka **Batch & Label QR** → tab **Siap dibatch**. Barang yang sudah diterima dikelompokkan per komoditas dan grade.
+2. Pilih transaksi, ketuk **Bentuk batch**. Layar langsung menampilkan QR dan kode batch. Ini juga bisa dilakukan dalam mode pesawat.
+3. Ketuk **Cetak / bagikan label (PDF)**. Tunjukkan bahwa label tidak memuat nama petani.
+4. Gulir ke **Transaksi asal**: setiap nota menunjukkan petani, desa, dan lahannya. Ketuk satu petani untuk membuka datanya.
+5. Buka **Telusuri Batch** → **Pindai QR label karung** dan arahkan kamera ke label (bisa dari layar laptop). Kalau label rusak, ketik kode di bawah QR.
+
+## Babak 10: Pengiriman dan penolakan pembeli (F12, F8)
+
+1. Sebagai GDG01, buka **Pengiriman** → **Kirim batch**. Isi pembeli, pilih batch, lalu **Buat surat jalan**. Stok gudang berkurang otomatis.
+2. Buka pengiriman itu → **Catat hasil penerimaan pembeli**. Isi berat ditolak; aplikasi meminta alasan (kadar air, benda asing, ukuran, lainnya) sebelum menyimpan.
+3. Persen tolak pengiriman tampil di daftar dan di detail.
+
+## Babak 11: Uji telusur (indikator ketertelusuran ≥ 90%)
+
+1. Sebagai PGR01, buka **Uji Telusur** → **Ambil sampel acak 30 batch**.
+2. Buka satu batch dari sampel, ketuk **Catat hasil uji telusur**, pilih *Terlacak* atau *Tidak* dengan alasannya.
+3. Ringkasan di atas layar menunjukkan persentase batch terlacak bulan ini.
+
+## Babak 12: Dasbor MOV (F14, Soal 1)
+
+1. Sebagai PGR01 atau KEU01, buka **Dasbor MOV**. Tujuh indikator tampil dengan nilai, target 3 bulan, target 6 bulan, dan statusnya. Data demo bulan terakhir mencapai target 6 bulan untuk ketujuh indikator.
+2. Ganti bulan ke bulan sebelumnya untuk menunjukkan perbaikan dari waktu ke waktu.
+3. Buka kartu **Penolakan mutu** untuk melihat Pareto alasan penolakan, dan kartu **Biaya per transaksi** untuk rinciannya.
+4. Ketuk **Isi angka bulanan**: pengurus hanya bisa mengisi jumlah transaksi pilot dan survei, keuangan hanya komponen biaya (N4).
+5. Ketuk ikon unduh untuk **Ekspor CSV** (N10) dan buka berkasnya di Excel atau Google Sheets. Kolom NIK, telepon, dan rekening tidak ada.
 
 ## Catatan
 

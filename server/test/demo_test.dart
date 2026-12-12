@@ -19,8 +19,14 @@ void main() {
     final persen = (lap['sinkron_24_jam']! as Map)['persen']! as num;
     expect(persen, inInclusiveRange(90, 99.9));
 
-    // Opname selisih 3–5%: memenuhi target MOV ≤ 5%.
+    // Opname akhir bulan pertama ±5–7%, opname terakhir 3–5% (target MOV ≤ 5%).
+    final terakhir = <String, Rekaman>{};
     for (final o in await simpan.semua(Entitas.opname)) {
+      expect(o.data['selisih_persen'] as num, inInclusiveRange(2.9, 7.1));
+      final k = '${o.kecamatan}|${o.data['komoditas']}';
+      if (terakhir[k] == null || o.diubahPada.isAfter(terakhir[k]!.diubahPada)) terakhir[k] = o;
+    }
+    for (final o in terakhir.values) {
       expect(o.data['selisih_persen'] as num, inInclusiveRange(2.9, 5.1));
     }
 
@@ -59,5 +65,59 @@ void main() {
     // Foto contoh tersimpan dan berupa PNG.
     final foto = await simpan.ambilFoto('foto-demo-cengkeh-A');
     expect(foto!.sublist(1, 4), 'PNG'.codeUnits);
+  });
+
+  test('data demo iterasi 3: batch, pengiriman, hasil pembeli, dan dasbor konsisten', () async {
+    final kini = DateTime.utc(2027, 3, 10, 6);
+    final simpan = PenyimpananMemori(jam: () => kini);
+    final r = (await isiDataDemo(simpan, pin: '135790', sekarang: kini, iterasiPin: 1000))!;
+    expect(r.batch, greaterThan(50));
+    expect(r.pengiriman, greaterThan(10));
+    expect(r.hasilPembeli, greaterThan(5));
+    expect(r.ujiTelusur, greaterThan(30));
+
+    // Setiap pembelian paling banyak di satu batch; berat batch = jumlah berat terima.
+    final terima = {for (final t in await simpan.semua(Entitas.penerimaan)) t.id: t};
+    final dipakai = <String>{};
+    final batch = await simpan.semua(Entitas.batch);
+    for (final b in batch) {
+      final ids = (b.data['pembelian_ids']! as List).cast<String>();
+      expect(ids.every(dipakai.add), isTrue, reason: 'pembelian ganda di ${b.data['kode']}');
+      expect(QrBatch.kodeDari(b.data['kode']! as String), b.data['kode']);
+      final total = ids.fold(0.0, (t, id) => t + (terima[id]!.data['berat_terima_kg']! as num));
+      expect((b.data['berat_kg']! as num).toDouble(), closeTo(total, 0.02));
+    }
+    // Setiap batch paling banyak sekali dikirim; masih ada batch di gudang untuk demo.
+    final terkirim = <String>{};
+    for (final k in await simpan.semua(Entitas.pengiriman)) {
+      expect((k.data['batch_ids']! as List).cast<String>().every(terkirim.add), isTrue);
+    }
+    expect(terkirim.length, lessThan(batch.length));
+
+    // Hasil pembeli, stok keluar, dan uji telusur lolos aturan server.
+    final klaim = Klaim(penggunaId: 'u-PGR01', kode: 'PGR01', peran: Peran.pengurus, kecamatan: 'Pilot Maluku', kedaluwarsa: kini);
+    await simpan.transaksi((s) async {
+      for (final e in [Entitas.hasilPembeli, Entitas.ujiTelusur, Entitas.mutasiStok]) {
+        for (final x in await simpan.semua(e)) {
+          await pemeriksaIterasi3[e]!(s, x, klaim);
+        }
+      }
+    });
+
+    // Stok sistem tidak pernah negatif setelah pengiriman.
+    final stok = <String, double>{};
+    for (final t in terima.values) {
+      stok.update('${t.kecamatan}|${t.data['komoditas']}', (v) => v + (t.data['berat_terima_kg']! as num), ifAbsent: () => (t.data['berat_terima_kg']! as num).toDouble());
+    }
+    for (final m in await simpan.semua(Entitas.mutasiStok)) {
+      stok.update('${m.kecamatan}|${m.data['komoditas']}', (v) => v + (m.data['berat_kg']! as num), ifAbsent: () => (m.data['berat_kg']! as num).toDouble());
+    }
+    expect(stok.values.every((v) => v > -0.1), isTrue, reason: '$stok');
+
+    // Dasbor bulan berjalan: semua indikator punya angka dan memenuhi target 6 bulan.
+    final h = await Dasbor(simpan).hitung(Dasbor.bulanDari(kini));
+    for (final i in (h['indikator']! as List).cast<Map<String, Object?>>()) {
+      expect(i['status'], 'target_6_bulan', reason: '${i['kode']}: ${i['nilai']}');
+    }
   });
 }

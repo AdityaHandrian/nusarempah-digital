@@ -102,6 +102,12 @@ class KlienApi {
     return utf8.decode(await _mintaMentah(() => _http.post(_uri(jalur), headers: kepala)));
   }
 
+  /// GET teks (ekspor CSV, N10).
+  Future<String> ambilTeks(String jalur, [Map<String, String>? q]) async {
+    final kepala = await _kepala();
+    return utf8.decode(await _mintaMentah(() => _http.get(_uri(jalur, q), headers: kepala)));
+  }
+
   Future<Map<String, Object?>> sehat() => _minta(() => _http.get(_uri('/v1/sehat')));
 
   Future<void> unggahFoto(String id, List<int> isi) async {

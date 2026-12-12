@@ -6,7 +6,7 @@ Status:
 
 - **Iterasi 1** selesai: F1–F4, N1–N5, N7, N9.
 - **Iterasi 2** selesai: F5, F6, F7, F9, F10, F13, ditambah uji silang grading untuk acceptance criteria kesesuaian grading.
-- **Iterasi 3** belum dikerjakan: F8 dipindah ke sini bersama F12 (pengiriman).
+- **Iterasi 3** selesai: F8 (dipindah dari iterasi 2), F11, F12, F14, ditambah uji telusur 30 batch, ekspor CSV (N10), dan uji beban server.
 
 ## Isi repositori
 
@@ -68,6 +68,8 @@ Akun demo: `AGN01` dan `AGN02` (agen Maluku), `GDG01` (gudang Maluku), `AGN11`/`
 flutter analyze && flutter test                 # aplikasi: unit, widget, integrasi
 (cd server && dart analyze && dart test)        # server
 (cd packages/protokol && dart analyze && dart test)
+# Uji beban: 40 ponsel sinkron bersamaan ke server demo (lokal atau deploy).
+(cd server && NR_DEMO_PIN=<pin> dart run tool/uji_beban.dart --url http://127.0.0.1:8080)
 # Uji kontrak penyimpanan pada PostgreSQL sungguhan:
 docker run -d --rm --name nr-pg -e POSTGRES_PASSWORD=<sandi> -p 55432:5432 postgres:16-alpine
 (cd server && NR_TEST_DATABASE_URL=postgres://postgres:<sandi>@localhost:55432/postgres dart test)
@@ -107,4 +109,11 @@ Dasar keputusan ada di dokumen, terutama ADR Soal 5c.
   - Setiap status disimpan sebagai peristiwa yang tidak diubah (N3).
   - Waktu bayar diukur dari penerimaan gudang sampai tanggal dana masuk di bank.
   - Fitur keuangan dan kelola akun butuh sinyal, karena langsung memanggil server.
+- **Ketertelusuran (ADR 5, F11, F12, F8).**
+  - Gudang membentuk batch dari pembelian yang sudah diterima. Satu batch hanya satu komoditas dan satu grade, dan satu pembelian hanya bisa masuk satu batch. Batch bisa dibentuk tanpa sinyal.
+  - Label karung berisi QR (koreksi galat tinggi) dan kode batch tercetak besar sebagai cadangan. Label tidak memuat nama petani (N9); jejak batch → transaksi → petani → lahan hanya bisa dibuka lewat aplikasi.
+  - Pengiriman ke pembeli membuat surat jalan dan mencatat stok keluar otomatis. Hasil penerimaan pembeli (diterima, ditolak, turun kelas, alasan) dicatat per batch dan menjadi dasar indikator penolakan mutu.
+  - Uji telusur bulanan mengambil sampel acak 30 batch.
+- **Dasbor MOV (F14).** Tujuh indikator Soal 1 dihitung server dari data transaksi, lengkap dengan target 3 dan 6 bulan, rincian, dan Pareto alasan penolakan. Angka yang tidak berasal dari transaksi (jumlah transaksi pilot menurut nota, survei transparansi, komponen biaya) diisi bulanan oleh peran yang berhak. Biaya cloud di atas batas memunculkan peringatan (N11). Dasbor butuh sinyal.
+- **Ekspor terbuka (N10).** Petani, pembelian, batch, pengiriman, dan indikator bisa diekspor ke CSV. Ekspor tidak memuat NIK, telepon, dan rekening; laporan audit hanya untuk pengurus, dengan data pribadi disamarkan.
 - **Lapisan kode.** Setiap fitur di `lib/fitur/<fitur>/` punya lapisan `domain` (entitas dan aturan, tanpa Flutter), `data` (repositori drift), dan `presentasi` (layar). Infrastruktur bersama ada di `lib/core` dan `lib/data`, dan injeksi dependensi memakai Riverpod di `lib/app/penyedia.dart`.
