@@ -240,8 +240,15 @@ class LayarHasilPembeli extends ConsumerStatefulWidget {
 }
 
 class _IsianBatch {
-  _IsianBatch(Batch b) : terima = TextEditingController(text: Format.angkaIsian(b.beratKg));
+  _IsianBatch(Batch b)
+      : beratKirim = b.beratKg,
+        terima = TextEditingController(text: Format.angkaIsian(b.beratKg));
+  final double beratKirim;
   final TextEditingController terima;
+
+  /// Selama "Diterima" belum diketik sendiri, nilainya mengikuti
+  /// berat kirim dikurangi ditolak dan turun kelas (lebih sedikit ketikan, N5).
+  bool terimaDiubah = false;
   final tolak = TextEditingController();
   final turun = TextEditingController();
   final keterangan = TextEditingController();
@@ -335,6 +342,12 @@ class _LayarHasilPembeliState extends ConsumerState<LayarHasilPembeli> {
         ),
       );
 
+  void _sesuaikan(_IsianBatch i) => setState(() {
+        if (i.terimaDiubah) return;
+        final sisa = i.beratKirim - _angka(i.tolak) - _angka(i.turun);
+        i.terima.text = Format.angkaIsian(sisa < 0 ? 0 : sisa);
+      });
+
   Widget _kartu(Batch b) {
     final i = _isian[b.id]!;
     final adaTolak = _angka(i.tolak) + _angka(i.turun) > 0;
@@ -346,12 +359,17 @@ class _LayarHasilPembeliState extends ConsumerState<LayarHasilPembeli> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('${b.kode} · ${b.namaKomoditas} ${b.grade} · dikirim ${Format.kg(b.beratKg)}', style: const TextStyle(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
-          IsianAngka(kunci: Key('terima-${b.kode}'), controller: i.terima, label: 'Diterima', akhiran: 'kg', onChanged: (_) => setState(() {})),
+          IsianAngka(
+              kunci: Key('terima-${b.kode}'),
+              controller: i.terima,
+              label: 'Diterima',
+              akhiran: 'kg',
+              onChanged: (_) => setState(() => i.terimaDiubah = true)),
           const SizedBox(height: 8),
           Row(children: [
-            Expanded(child: IsianAngka(kunci: Key('tolak-${b.kode}'), controller: i.tolak, label: 'Ditolak', akhiran: 'kg', onChanged: (_) => setState(() {}))),
+            Expanded(child: IsianAngka(kunci: Key('tolak-${b.kode}'), controller: i.tolak, label: 'Ditolak', akhiran: 'kg', onChanged: (_) => _sesuaikan(i))),
             const SizedBox(width: 8),
-            Expanded(child: IsianAngka(kunci: Key('turun-${b.kode}'), controller: i.turun, label: 'Turun kelas', akhiran: 'kg', onChanged: (_) => setState(() {}))),
+            Expanded(child: IsianAngka(kunci: Key('turun-${b.kode}'), controller: i.turun, label: 'Turun kelas', akhiran: 'kg', onChanged: (_) => _sesuaikan(i))),
           ]),
           if (adaTolak) ...[
             const SizedBox(height: 8),

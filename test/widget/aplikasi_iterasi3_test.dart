@@ -97,9 +97,10 @@ void main() {
     await t.tap(find.textContaining('PT Rempah Uji'));
     await h.tunggu(t, kali: 10);
     await h.ketuk(t, const Key('catat-hasil'));
-    await t.enterText(find.byKey(Key('terima-$kode')), '41,5');
     await t.enterText(find.byKey(Key('tolak-$kode')), '2');
     await h.tunggu(t, kali: 3);
+    expect(find.descendant(of: find.byKey(Key('terima-$kode')), matching: find.text('41,5')), findsOneWidget,
+        reason: 'diterima menyesuaikan otomatis: 43,5 - 2');
     await h.ketuk(t, const Key('simpan-hasil'), kali: 10);
     expect(find.textContaining('Pilih alasan penolakan'), findsOneWidget);
     await h.ketuk(t, Key('alasan-$kode-kadar_air'), kali: 3);

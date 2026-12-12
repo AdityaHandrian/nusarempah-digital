@@ -136,4 +136,5 @@ Masalah di dokumen: pembeli menanyakan asal barang, tetapi koperasi tidak bisa m
 ## Catatan
 
 - Data demo fiktif dan ditandai `demo: true`. Untuk mengulang dari awal, kosongkan basis data lalu nyalakan ulang server dengan `NR_DEMO_PIN`.
+- Setelah data server diulang dari awal (atau server lokal tanpa `DATABASE_URL` dinyalakan ulang), hapus data aplikasi di setiap HP (**Setelan → Aplikasi → NusaRempah → Penyimpanan → Hapus data**) lalu masuk lagi. Kalau tidak, HP melanjutkan posisi sinkron lama dan sebagian data baru tidak tertarik.
 - Pada paket gratis Render, server tertidur setelah sekitar 15 menit tanpa akses. Buka `<server>/v1/sehat` 1 menit sebelum demo supaya server sudah bangun.

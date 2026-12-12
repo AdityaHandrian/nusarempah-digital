@@ -114,8 +114,11 @@ class _Isi extends ConsumerWidget {
             title: Text('${t.petaniNama} (${t.petaniKode})'),
             subtitle: Text([
               'Nota ${t.noNota} · ${Format.tanggal(t.tanggal)} · ${Format.kg(t.beratTerimaKg)}${t.grade == null ? '' : ' · Grade ${t.grade}'}',
-              'Desa ${t.desa}',
-              if (t.lahanNama != null) 'Lahan: ${t.lahanNama}${t.lahanLuasHa == null ? '' : ' (${t.lahanLuasHa} ha)'}' else 'Lahan tidak tercatat',
+              t.desa.toLowerCase().startsWith('desa') ? t.desa : 'Desa ${t.desa}',
+              if (t.lahanNama != null)
+                'Lahan: ${t.lahanNama}${t.lahanLuasHa == null ? '' : ' (${Format.angkaIsian(t.lahanLuasHa!)} ha)'}'
+              else
+                'Lahan tidak tercatat',
             ].join('\n')),
             isThreeLine: true,
             trailing: t.petaniDitemukan ? const Icon(Icons.chevron_right) : const Icon(Icons.help_outline),
