@@ -1,0 +1,19 @@
+# Blueprint Render (paket gratis) untuk server demo EAS.
+# Basis data: PostgreSQL gratis di Neon (region Singapura). Nilai rahasia
+# diisi di dasbor Render, bukan di berkas ini (sync: false).
+services:
+  - type: web
+    name: nusarempah-server
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: .
+    healthCheckPath: /v1/sehat
+    envVars:
+      - key: NR_TOKEN_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: NR_DEMO_PIN
+        sync: false

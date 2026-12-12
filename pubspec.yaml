@@ -1,0 +1,48 @@
+name: nusarempah_digital
+description: "NusaRempah Digital: pencatatan pembelian, stok, mutu, pembayaran, dan ketertelusuran rempah (offline-first)."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  nusarempah_protokol:
+    path: packages/protokol
+  connectivity_plus: ^7.3.2
+  cryptography: ^2.9.0
+  drift: ">=2.26.0 <2.35.0"
+  drift_flutter: ^0.3.1
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  flutter_secure_storage: ^11.2.0
+  http: ^1.7.0
+  intl: ^0.20.2
+  path: ^1.9.1
+  path_provider: ^2.1.6
+  uuid: ^4.7.0
+  workmanager: ^0.10.10
+  image_picker: ^1.2.4
+  share_plus: ^13.3.1
+  file_picker: ^13.6.1
+
+dev_dependencies:
+  nusarempah_server:
+    path: server
+  integration_test:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  drift_dev: ">=2.26.0 <2.35.0"
+  build_runner: ^2.15.1
+  mocktail: ^1.0.5
+  shelf: ^1.4.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/logo/logo.png

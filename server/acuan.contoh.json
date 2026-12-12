@@ -1,0 +1,19 @@
+{
+  "_catatan": "CONTOH/PLACEHOLDER. Nama kecamatan, gudang, komoditas, dan rentang validasi harus diganti dengan data koperasi (deliverable K dan L). PIN tidak ditulis di sini; berikan lewat NR_PIN_AWAL.",
+  "gudang": [
+    {"id": "gd-mlk", "nama": "Gudang Pilot Maluku", "kecamatan": "Pilot Maluku"},
+    {"id": "gd-sulut", "nama": "Gudang Pilot Sulawesi Utara", "kecamatan": "Pilot Sulawesi Utara"},
+    {"id": "gd-ntt", "nama": "Gudang Pilot NTT", "kecamatan": "Pilot NTT"}
+  ],
+  "komoditas": [
+    {"id": "cengkeh", "kode": "cengkeh", "nama": "Cengkeh", "berat_min_kg": 0.5, "berat_maks_kg": 2000, "harga_min": 20000, "harga_maks": 300000},
+    {"id": "pala", "kode": "pala", "nama": "Pala", "berat_min_kg": 0.5, "berat_maks_kg": 2000, "harga_min": 20000, "harga_maks": 300000},
+    {"id": "fuli", "kode": "fuli", "nama": "Fuli", "berat_min_kg": 0.1, "berat_maks_kg": 500, "harga_min": 50000, "harga_maks": 600000}
+  ],
+  "pengguna": [
+    {"kode": "AGN01", "nama": "Agen Contoh Maluku", "peran": "agen", "kecamatan": "Pilot Maluku"},
+    {"kode": "GDG01", "nama": "Petugas Gudang Contoh Maluku", "peran": "gudang", "kecamatan": "Pilot Maluku"},
+    {"kode": "KEU01", "nama": "Keuangan Contoh", "peran": "keuangan", "kecamatan": "Pilot Maluku"},
+    {"kode": "PGR01", "nama": "Pengurus Contoh", "peran": "pengurus", "kecamatan": "Pilot Maluku"}
+  ]
+}
