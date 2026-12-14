@@ -13,6 +13,8 @@ final _ringkasanProvider = StreamProvider.autoDispose((ref) => ref.watch(repoSli
 
 /// Pemantauan slip ke petani (F10). Slip gagal atau tanpa nomor HP perlu
 /// ditindaklanjuti (lengkapi nomor HP petani) supaya target ≥ 95% tercapai.
+///
+/// Use case: UC-13 (Rancangan Sistem Bab 6).
 class LayarSlip extends ConsumerWidget {
   const LayarSlip({super.key});
 

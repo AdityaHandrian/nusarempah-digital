@@ -14,6 +14,8 @@ final _ujiProvider = StreamProvider.autoDispose((ref) => ref.watch(repoMutuProvi
 
 /// Uji silang grading (AC iterasi 2: kesesuaian grade petugas dan pembeli
 /// ≥ 90% pada sampel). Gudang mencatat grade pembeli untuk sampel yang dikirim.
+///
+/// Use case: UC-12 (Rancangan Sistem Bab 6).
 class LayarUjiSilang extends ConsumerWidget {
   const LayarUjiSilang({super.key});
 
@@ -63,6 +65,7 @@ class LayarUjiSilang extends ConsumerWidget {
 final _diterimaProvider = StreamProvider.autoDispose(
     (ref) => ref.watch(repoPembelianProvider).tonton(status: StatusPembelian.diterimaGudang, batas: 60));
 
+/// Use case: UC-12 (Rancangan Sistem Bab 6).
 class LayarCatatUjiSilang extends ConsumerStatefulWidget {
   const LayarCatatUjiSilang({super.key});
   @override

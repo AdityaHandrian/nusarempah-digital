@@ -9,6 +9,7 @@ import '../../../core/galat.dart';
 import '../../autentikasi/domain/pengguna.dart';
 import '../domain/ketertelusuran.dart';
 import 'layar_batch.dart';
+import 'surat_jalan.dart';
 
 final _pengirimanProvider = StreamProvider.autoDispose<List<Pengiriman>>((ref) => ref.watch(repoKetertelusuranProvider).tontonPengiriman());
 final _siapKirimProvider =
@@ -19,6 +20,8 @@ final _detailProvider = FutureProvider.autoDispose.family<Pengiriman?, String>((
 });
 
 /// Pengiriman ke pembeli (F12) dan hasil penerimaan pembeli (F8).
+///
+/// Use case: UC-18, UC-19 (Rancangan Sistem Bab 6).
 class LayarPengiriman extends ConsumerWidget {
   const LayarPengiriman({super.key});
 
@@ -66,6 +69,7 @@ class LayarPengiriman extends ConsumerWidget {
   }
 }
 
+/// Use case: UC-18 (Rancangan Sistem Bab 6).
 class LayarFormPengiriman extends ConsumerStatefulWidget {
   const LayarFormPengiriman({super.key});
   @override
@@ -160,6 +164,7 @@ class _LayarFormPengirimanState extends ConsumerState<LayarFormPengiriman> {
   }
 }
 
+/// Use case: UC-18 (surat jalan), UC-19 (Rancangan Sistem Bab 6).
 class LayarDetailPengiriman extends ConsumerWidget {
   const LayarDetailPengiriman({super.key, required this.id});
   final String id;
@@ -191,6 +196,20 @@ class LayarDetailPengiriman extends ConsumerWidget {
                       ],
                     ]),
                   ),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  key: const Key('bagikan-surat-jalan'),
+                  style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                  onPressed: () async {
+                    try {
+                      await bagikanSuratJalan(k, await ref.read(folderAplikasiProvider)());
+                    } catch (e) {
+                      if (context.mounted) tampilkanPesan(context, pesanGalat(e), galat: true);
+                    }
+                  },
+                  icon: const Icon(Icons.print_outlined),
+                  label: const Text('Cetak / bagikan surat jalan (PDF)'),
                 ),
                 const SizedBox(height: 8),
                 for (final b in k.batch) ...[

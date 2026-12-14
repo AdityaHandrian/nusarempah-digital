@@ -12,6 +12,8 @@ final _saldoProvider = StreamProvider.autoDispose<List<SaldoStok>>((ref) => ref.
 final _mutasiProvider = StreamProvider.autoDispose<List<MutasiStok>>((ref) => ref.watch(repoStokProvider).tontonMutasi());
 
 /// F3: stok gudang per komoditas, dihitung dari catatan masuk dan keluar.
+///
+/// Use case: UC-06 (Rancangan Sistem Bab 6).
 class LayarStok extends ConsumerWidget {
   const LayarStok({super.key});
 

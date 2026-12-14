@@ -11,6 +11,7 @@ final _filterProvider = StateProvider.autoDispose<StatusPembelian?>((ref) => nul
 final _riwayatProvider =
     StreamProvider.autoDispose<List<Pembelian>>((ref) => ref.watch(repoPembelianProvider).tonton(status: ref.watch(_filterProvider)));
 
+/// Use case: UC-03, UC-04 (Rancangan Sistem Bab 6).
 class LayarRiwayatPembelian extends ConsumerWidget {
   const LayarRiwayatPembelian({super.key});
 

@@ -16,6 +16,8 @@ final _standarProvider = StreamProvider.autoDispose((ref) => ref.watch(repoMutuP
 /// Tabel harga per grade (F13). Semua peran bisa melihat harga yang
 /// berlaku; hanya pengurus yang mengumumkan harga baru. Harga lama tidak
 /// diubah, sehingga riwayat perubahan harga terlihat (transparansi).
+///
+/// Use case: UC-10 (Rancangan Sistem Bab 6).
 class LayarTabelHarga extends ConsumerWidget {
   const LayarTabelHarga({super.key});
 

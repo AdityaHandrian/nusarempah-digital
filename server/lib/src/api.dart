@@ -14,7 +14,8 @@ import 'layanan_sinkron.dart';
 import 'penyimpanan.dart';
 import 'slip.dart';
 
-/// HTTP API server pusat. Ringkasan kontrak ada di `docs/api.md`.
+/// HTTP API server pusat. Ringkasan kontrak ada di `docs/api.md`; pemetaan
+/// endpoint ke use case mengikuti Rancangan Sistem Bab 10.
 class ApiServer {
   ApiServer({
     required this.simpan,
@@ -55,24 +56,42 @@ class ApiServer {
   Handler get handler {
     final r = Router()
       ..get('/v1/sehat', (Request _) => _json({'status': 'ok', 'demo': demo}))
+      // UC-01
       ..post('/v1/masuk', _masuk)
+      // UC-08 (dan semua UC pencatatan)
       ..post('/v1/sinkron/kirim', _dgnKlaim(_kirim))
+      // UC-08
       ..get('/v1/sinkron/tarik', _dgnKlaim(_tarik))
+      // UC-15
       ..get('/v1/laporan/iterasi1', _dgnKlaim(_laporanIterasi1))
+      // UC-15
       ..get('/v1/laporan/pembelian.csv', _dgnKlaim(_csvPembelian))
+      // UC-15
       ..get('/v1/laporan/iterasi2', _dgnKlaim(_laporanIterasi2))
+      // UC-03, UC-11
       ..put('/v1/foto/<id>', (Request r, String id) => _dgnKlaim((r, k) => _unggahFoto(r, k, id))(r))
       ..get('/v1/foto/<id>', (Request r, String id) => _dgnKlaim((r, k) => _ambilFoto(r, k, id))(r))
+      // UC-14
       ..get('/v1/bayar', _dgnKlaim(_daftarBayar))
+      // UC-14
       ..post('/v1/bayar/setujui', _dgnKlaim(_setujui))
+      // UC-14
       ..post('/v1/bayar/ekspor', _dgnKlaim(_ekspor))
+      // UC-14
       ..post('/v1/bayar/impor-mutasi', _dgnKlaim(_imporMutasi))
+      // UC-14 (mode demo)
       ..post('/v1/bayar/simulasi-bank', _dgnKlaim(_simulasiBank))
+      // UC-21
       ..get('/v1/dasbor', _dgnKlaim(_dasbor))
+      // UC-21
       ..post('/v1/dasbor/input', _dgnKlaim(_inputDasbor))
+      // UC-22
       ..get('/v1/ekspor/<jenis>', (Request r, String jenis) => _dgnKlaim((r, k) => _ekspor3(r, k, jenis))(r))
+      // UC-09
       ..get('/v1/akun', _dgnKlaim(_daftarAkun))
+      // UC-09
       ..post('/v1/akun', _dgnKlaim(_buatAkun))
+      // UC-09
       ..post('/v1/akun/<kode>/pin', (Request r, String kode) => _dgnKlaim((r, k) => _gantiPin(r, k, kode))(r))
       ..post('/v1/akun/<kode>/aktif', (Request r, String kode) => _dgnKlaim((r, k) => _ubahAktif(r, k, kode))(r));
     return const Pipeline().addMiddleware(_batasiUkuran()).addHandler(r.call);

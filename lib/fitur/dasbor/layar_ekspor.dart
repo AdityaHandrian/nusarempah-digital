@@ -11,6 +11,8 @@ import 'layanan_dasbor.dart';
 
 /// Ekspor data format terbuka CSV (N10) supaya koperasi tidak terkunci pada
 /// satu vendor. Daftar berkas mengikuti hak peran (N4).
+///
+/// Use case: UC-22 (Rancangan Sistem Bab 6).
 class LayarEkspor extends ConsumerStatefulWidget {
   const LayarEkspor({super.key, this.bulan});
   final String? bulan;

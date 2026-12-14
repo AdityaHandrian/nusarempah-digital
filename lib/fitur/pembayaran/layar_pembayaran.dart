@@ -20,6 +20,8 @@ final _daftarProvider = StreamProvider.autoDispose.family<List<Pembelian>, Statu
 
 /// Pembayaran ke petani oleh bagian keuangan (F5, F6):
 /// menunggu → disetujui → berkas transfer bank → impor mutasi → dibayar.
+///
+/// Use case: UC-14 (Rancangan Sistem Bab 6).
 class LayarPembayaran extends ConsumerWidget {
   const LayarPembayaran({super.key});
 

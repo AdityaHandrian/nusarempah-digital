@@ -14,6 +14,8 @@ final _batchProvider =
 
 /// Batch gudang (F11): bentuk batch dari pembelian yang sudah diterima,
 /// lalu cetak label QR untuk karungnya.
+///
+/// Use case: UC-16 (Rancangan Sistem Bab 6).
 class LayarBatch extends ConsumerWidget {
   const LayarBatch({super.key});
 

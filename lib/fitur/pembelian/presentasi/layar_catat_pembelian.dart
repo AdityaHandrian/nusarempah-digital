@@ -17,6 +17,8 @@ import 'layar_nota.dart';
 /// dari tabel harga per grade (F13) sehingga agen tidak menawar harga sendiri.
 /// Grade dipilih dengan panduan foto, dan foto sampel wajib (F7, R5).
 /// Lama pengisian diukur dan dikirim untuk pengukuran lapangan.
+///
+/// Use case: UC-03 (Rancangan Sistem Bab 6).
 class LayarCatatPembelian extends ConsumerStatefulWidget {
   const LayarCatatPembelian({super.key, this.petaniAwal});
   final Petani? petaniAwal;

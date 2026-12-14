@@ -11,6 +11,8 @@ final _lap2Provider = FutureProvider.autoDispose((ref) => ref.watch(layananLapor
 
 /// Indikator acceptance criteria iterasi 1 dan 2 (Soal 4c, Soal 5e),
 /// dihitung server dari data semua perangkat.
+///
+/// Use case: UC-15 (Rancangan Sistem Bab 6).
 class LayarLaporan extends ConsumerWidget {
   const LayarLaporan({super.key});
 

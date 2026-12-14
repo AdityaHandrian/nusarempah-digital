@@ -13,6 +13,8 @@ final _menungguProvider = StreamProvider.autoDispose((ref) => ref.watch(repoStok
 /// F3 stok masuk: gudang menerima barang dari pembelian dan menimbang ulang.
 /// Selisih > 2% ditandai untuk diperiksa (R6). Grade dicek ulang dengan
 /// panduan yang sama dengan agen (F7, mitigasi R5).
+///
+/// Use case: UC-05 (Rancangan Sistem Bab 6).
 class LayarPenerimaan extends ConsumerWidget {
   const LayarPenerimaan({super.key});
 

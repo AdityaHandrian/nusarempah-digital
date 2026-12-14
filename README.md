@@ -1,6 +1,11 @@
 # NusaRempah Digital
 
-Aplikasi Android (Flutter) untuk Koperasi NusaRempah. Agen di desa mencatat pembelian rempah tanpa sinyal, gudang menerima barang dan menghitung stok, lalu data tersinkron ke server pusat saat ada jaringan. Rancangannya mengikuti dokumen perencanaan `Varian_H_NusaRempah.pdf`: kebutuhan F1–F14 dan N1–N11, ADR Soal 5c, serta iterasi Soal 4.
+Aplikasi Android (Flutter) untuk Koperasi NusaRempah. Agen di desa mencatat pembelian rempah tanpa sinyal, gudang menerima barang dan menghitung stok, lalu data tersinkron ke server pusat saat ada jaringan. Sumber kebenaran untuk kode ini adalah dokumen **Rancangan Sistem** (`Varian_H_NusaRempah_RancanganSistem.pdf`, diserahkan bersama repositori ini). Dokumen itu menurunkan sistem dengan rantai problem → pemetaan interest → kebutuhan informasi (KI) → fungsi (F/N) → use case (UC-01–UC-22) → node WBS, dan memuat prompt yang dipakai untuk membangun setiap node. Jadwal, biaya, dan iterasi ada di dokumen Perencanaan Proyek (`Varian_H_NusaRempah.pdf`).
+
+Ketertelusuran di kode:
+
+- Setiap layar (`lib/fitur/**/layar_*.dart`) dan setiap endpoint server (`server/lib/src/api.dart`) mencantumkan kode use case-nya dalam komentar.
+- Matriks hak akses per peran (Rancangan Sistem Bab 8.4) diuji di `test/unit/matriks_hak_akses_test.dart`.
 
 Status:
 
@@ -81,7 +86,7 @@ Server dijalankan di Render (paket gratis, Docker) dengan PostgreSQL di Neon (pa
 
 ## Catatan arsitektur
 
-Dasar keputusan ada di dokumen, terutama ADR Soal 5c.
+Dasar keputusan ada di Rancangan Sistem Bab 8.2 (ADR), yang sama dengan ADR Soal 5c dokumen Perencanaan Proyek.
 
 - **Offline-first (ADR 2, N1).** Semua pencatatan ditulis lebih dulu ke SQLite di ponsel (drift), sehingga aplikasi tetap bisa dipakai tanpa sinyal.
 - **Antrean kirim (outbox) dan sinkron periodik (ADR 6, N2).**

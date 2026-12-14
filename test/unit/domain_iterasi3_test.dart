@@ -7,6 +7,7 @@ import 'package:nusarempah_digital/fitur/autentikasi/domain/pengguna.dart';
 import 'package:nusarempah_digital/fitur/dasbor/layanan_dasbor.dart';
 import 'package:nusarempah_digital/fitur/ketertelusuran/domain/ketertelusuran.dart';
 import 'package:nusarempah_digital/fitur/ketertelusuran/presentasi/label_batch.dart';
+import 'package:nusarempah_digital/fitur/ketertelusuran/presentasi/surat_jalan.dart';
 import 'package:nusarempah_protokol/protokol.dart';
 
 void main() {
@@ -112,6 +113,21 @@ void main() {
     final b = batch('b1', 40);
     expect(b.isiQr, 'nusarempah:batch:${b.kode}');
     final pdf = await buatLabelBatch(b);
+    expect(String.fromCharCodes(pdf.take(5)), '%PDF-');
+  });
+
+  test('UC-18: surat jalan PDF terbentuk untuk pengiriman', () async {
+    final k = Pengiriman(
+      id: 'k1',
+      noSuratJalan: 'SJ-GDG01-270301-001',
+      pembeli: 'PT Contoh Rempah',
+      tujuan: 'Surabaya',
+      beratKg: 60,
+      dikirimPada: kirim,
+      batch: [batch('b1', 40), batch('b2', 20)],
+      kecamatan: 'K1',
+    );
+    final pdf = await buatSuratJalan(k);
     expect(String.fromCharCodes(pdf.take(5)), '%PDF-');
   });
 

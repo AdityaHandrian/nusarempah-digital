@@ -12,6 +12,8 @@ final _ujiProvider = StreamProvider.autoDispose<List<UjiTelusur>>((ref) => ref.w
 
 /// Uji telusur bulanan (indikator ketertelusuran ≥ 90%): ambil sampel acak
 /// batch yang belum diuji bulan ini, buka jejaknya, catat terlacak atau tidak.
+///
+/// Use case: UC-20 (Rancangan Sistem Bab 6).
 class LayarUjiTelusur extends ConsumerStatefulWidget {
   const LayarUjiTelusur({super.key});
   static const ukuranSampel = 30;

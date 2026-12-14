@@ -12,6 +12,8 @@ final _riwayatOpnameProvider = StreamProvider.autoDispose<List<Opname>>((ref) =>
 
 /// F4 stock opname dan rekonsiliasi: stok fisik dibandingkan stok sistem.
 /// Selisih (%) adalah indikator MOV "selisih stok ≤ 5%" (Soal 1c).
+///
+/// Use case: UC-07 (Rancangan Sistem Bab 6).
 class LayarOpname extends ConsumerStatefulWidget {
   const LayarOpname({super.key});
   @override

@@ -6,6 +6,7 @@ import '../../../app/penyedia.dart';
 import '../../../app/widget_umum.dart';
 import '../../../core/galat.dart';
 
+/// Use case: UC-01 (Rancangan Sistem Bab 6).
 class LayarMasuk extends ConsumerStatefulWidget {
   const LayarMasuk({super.key});
   @override

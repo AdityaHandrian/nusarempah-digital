@@ -27,6 +27,8 @@ final _pembelianProvider = StreamProvider.autoDispose.family<Pembelian?, String>
 
 /// Nota pembelian beserta grade, foto sampel, status slip ke petani (F10),
 /// dan status pembayaran (F5).
+///
+/// Use case: UC-03, UC-04 (Rancangan Sistem Bab 6).
 class LayarNota extends ConsumerWidget {
   const LayarNota({super.key, required this.pembelianId, this.baru = false});
   final String pembelianId;

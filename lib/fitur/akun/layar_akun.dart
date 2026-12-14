@@ -12,6 +12,8 @@ final _akunProvider = FutureProvider.autoDispose((ref) => ref.watch(layananAkunP
 
 /// Akun agen dan petugas (F9). Pengurus membuat akun, mengatur ulang PIN,
 /// dan menonaktifkan akun (mis. agen berhenti atau ponsel hilang, R15).
+///
+/// Use case: UC-09 (Rancangan Sistem Bab 6).
 class LayarAkun extends ConsumerWidget {
   const LayarAkun({super.key});
 

@@ -17,6 +17,8 @@ final _riwayatProvider =
 
 /// Detail petani: data diri (NIK disamarkan, N9), lahan, dan riwayat
 /// transaksi (kebijakan data: petani dapat melihat riwayatnya, Soal 3d).
+///
+/// Use case: UC-02 (Rancangan Sistem Bab 6).
 class LayarDetailPetani extends ConsumerWidget {
   const LayarDetailPetani({super.key, required this.petaniId});
   final String petaniId;

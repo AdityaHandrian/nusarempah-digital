@@ -8,6 +8,8 @@ import 'layar_jejak_batch.dart';
 
 /// Telusuri batch dengan memindai QR label karung, atau mengetik kode yang
 /// tercetak di bawah QR bila label rusak atau kamera tidak tersedia.
+///
+/// Use case: UC-17 (Rancangan Sistem Bab 6).
 class LayarTelusur extends ConsumerStatefulWidget {
   const LayarTelusur({super.key, this.pakaiKamera = true});
 

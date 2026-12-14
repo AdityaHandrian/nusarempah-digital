@@ -13,6 +13,8 @@ final _standarProvider = StreamProvider.autoDispose((ref) => ref.watch(repoMutuP
 
 /// Standar grading dengan panduan foto (F7). Semua peran bisa membaca;
 /// pengurus (bersama petugas mutu) menyusun dan mengubahnya.
+///
+/// Use case: UC-11 (Rancangan Sistem Bab 6).
 class LayarStandarGrade extends ConsumerWidget {
   const LayarStandarGrade({super.key});
 

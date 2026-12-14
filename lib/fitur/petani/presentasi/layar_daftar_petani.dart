@@ -14,6 +14,8 @@ final _daftarPetaniProvider = StreamProvider.autoDispose<List<Petani>>(
 
 /// Daftar petani. Jika [pilih] true, mengetuk petani mengembalikan petani
 /// itu (dipakai saat mencatat pembelian).
+///
+/// Use case: UC-02 (Rancangan Sistem Bab 6).
 class LayarDaftarPetani extends ConsumerWidget {
   const LayarDaftarPetani({super.key, this.pilih = false});
   final bool pilih;

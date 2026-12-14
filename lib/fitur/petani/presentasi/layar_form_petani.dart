@@ -14,6 +14,7 @@ const ringkasanKebijakanData =
     'Data produksi tidak dipakai untuk menentukan harga perorangan; harga hanya berdasarkan grade dan harga acuan yang diumumkan. '
     'Data pribadi tidak dibagikan ke pembeli. Petani dapat meminta melihat data dan riwayat transaksinya.';
 
+/// Use case: UC-02 (Rancangan Sistem Bab 6).
 class LayarFormPetani extends ConsumerStatefulWidget {
   const LayarFormPetani({super.key, this.petani});
   final Petani? petani;

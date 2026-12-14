@@ -14,6 +14,8 @@ final jejakBatchProvider = FutureProvider.autoDispose.family<JejakBatch?, String
 
 /// Jejak satu batch (F11, ADR 5): batch → transaksi → petani → lahan.
 /// Dipakai saat pembeli bertanya asal barang dan saat uji telusur.
+///
+/// Use case: UC-17 (Rancangan Sistem Bab 6).
 class LayarJejakBatch extends ConsumerWidget {
   const LayarJejakBatch({super.key, required this.batchId});
   final String batchId;

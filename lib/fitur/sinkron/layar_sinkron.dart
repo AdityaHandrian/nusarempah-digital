@@ -24,6 +24,8 @@ final _ditolakProvider = StreamProvider.autoDispose<List<BarisOutbox>>((ref) {
 
 /// Status sinkronisasi (N2), data yang ditolak server, dan riwayat percobaan
 /// (pembelajaran iterasi 1: mencatat kegagalan sinkronisasi).
+///
+/// Use case: UC-08 (Rancangan Sistem Bab 6).
 class LayarSinkron extends ConsumerWidget {
   const LayarSinkron({super.key});
 

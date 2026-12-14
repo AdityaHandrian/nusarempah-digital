@@ -13,6 +13,8 @@ final _dasborProvider = FutureProvider.autoDispose<DataDasbor>((ref) => ref.watc
 
 /// Dasbor MOV (F14): tujuh indikator dari Soal 1, dihitung server dari data
 /// transaksi, dengan target 3 dan 6 bulan. Butuh sinyal.
+///
+/// Use case: UC-21 (Rancangan Sistem Bab 6).
 class LayarDasbor extends ConsumerWidget {
   const LayarDasbor({super.key});
 
