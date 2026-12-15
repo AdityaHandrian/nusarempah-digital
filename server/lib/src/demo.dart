@@ -1,4 +1,4 @@
-import 'dart:io' show ZLibEncoder;
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:nusarempah_protokol/protokol.dart';
@@ -6,6 +6,7 @@ import 'package:nusarempah_protokol/protokol.dart';
 import 'acuan.dart';
 import 'aturan_iterasi3.dart';
 import 'dasbor.dart';
+import 'foto_demo.dart';
 import 'keamanan.dart';
 import 'penyimpanan.dart';
 import 'slip.dart';
@@ -80,51 +81,14 @@ abstract final class DataDemo {
     ('C', 'Mutu C', 0.78, 'CONTOH: kadar air ≤ 16%, benda asing ≤ 3%, banyak pecah atau warna kusam'),
   ];
 
-  /// Warna dasar foto contoh per komoditas (RGB).
-  static const _warna = {'cengkeh': (92, 52, 30), 'pala': (150, 105, 60), 'fuli': (190, 60, 40)};
-
   static const _bank = ['BRI', 'BNI', 'Mandiri', 'BPD Demo'];
 
   static String idHarga(String kom, String grade, int versi) => 'harga-$kom-$grade-$versi';
   static String idFotoContoh(String kom, String grade) => 'foto-demo-$kom-$grade';
 }
 
-/// Foto contoh sederhana (PNG bertekstur) agar demo tidak butuh berkas gambar.
-List<int> fotoContohPng(int r, int g, int b, {int ukuran = 96, int benih = 1}) {
-  final acak = Random(benih);
-  final mentah = <int>[];
-  for (var y = 0; y < ukuran; y++) {
-    mentah.add(0);
-    for (var x = 0; x < ukuran; x++) {
-      final t = acak.nextInt(50) - 25 + (((x ~/ 6) + (y ~/ 6)).isEven ? 12 : -12);
-      mentah..add((r + t).clamp(0, 255))..add((g + t).clamp(0, 255))..add((b + t).clamp(0, 255));
-    }
-  }
-  List<int> potong(String jenis, List<int> isi) {
-    final tipe = jenis.codeUnits;
-    final panjang = [isi.length >> 24 & 255, isi.length >> 16 & 255, isi.length >> 8 & 255, isi.length & 255];
-    final c = _crc32([...tipe, ...isi]);
-    return [...panjang, ...tipe, ...isi, c >> 24 & 255, c >> 16 & 255, c >> 8 & 255, c & 255];
-  }
-  final ihdr = [0, 0, 0, ukuran, 0, 0, 0, ukuran, 8, 2, 0, 0, 0];
-  return [
-    0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A,
-    ...potong('IHDR', ihdr),
-    ...potong('IDAT', ZLibEncoder().convert(mentah)),
-    ...potong('IEND', const []),
-  ];
-}
-
-int _crc32(List<int> data) {
-  var c = 0xFFFFFFFF;
-  for (final b in data) {
-    c ^= b;
-    for (var k = 0; k < 8; k++) {
-      c = (c & 1) != 0 ? 0xEDB88320 ^ (c >> 1) : c >> 1;
-    }
-  }
-  return c ^ 0xFFFFFFFF;
-}
+/// Foto asli rempah untuk panduan dan sampel demo (lihat docs/kredit-foto.md).
+List<int> fotoDemo(String komoditas, String grade) => base64Decode(fotoDemoBase64['$komoditas-$grade']!);
 
 /// Hasil pengisian, untuk dicetak di konsol.
 class RingkasanDemo {
@@ -181,12 +145,9 @@ Future<RingkasanDemo?> isiDataDemo(
   final keu = DataDemo.akun.firstWhere((a) => a.$3 == Peran.keuangan).$1;
 
   // Foto contoh (sampel dan panduan) dibagi semua transaksi demo.
-  for (final kom in DataDemo._warna.keys) {
-    for (final (i, g) in DataDemo.grade.indexed) {
-      final (r0, g0, b0) = DataDemo._warna[kom]!;
-      final redup = 1 - i * 0.15;
-      await simpan.simpanFoto(DataDemo.idFotoContoh(kom, g.$1),
-          fotoContohPng((r0 * redup).round(), (g0 * redup).round(), (b0 * redup).round(), benih: kom.length * 10 + i));
+  for (final kom in DataDemo._komoditas) {
+    for (final g in DataDemo.grade) {
+      await simpan.simpanFoto(DataDemo.idFotoContoh(kom.$1, g.$1), fotoDemo(kom.$1, g.$1));
     }
   }
 

@@ -60,6 +60,27 @@ void main() {
     await h.bongkar(t);
   });
 
+  testWidgets('Masuk cepat: tombol peran hanya ada di server demo, dan formulir akun tetap ada', (t) async {
+    await h.pasang(t);
+    await h.tunggu(t, kali: 5);
+    expect(find.byKey(const Key('demo-gudang')), findsNothing);
+    expect(find.byKey(const Key('isian-kode')), findsOneWidget);
+    await h.bongkar(t);
+  });
+
+  testWidgets('Masuk cepat: satu ketukan langsung masuk sesuai peran', (t) async {
+    final s = ServerUji(h.jam, masukCepat: true);
+    await t.runAsync(s.siapkan);
+    h.server = s;
+    await h.pasang(t);
+    await h.tunggu(t, kali: 5);
+    expect(find.byKey(const Key('isian-kode')), findsOneWidget);
+    await h.ketuk(t, const Key('demo-gudang'), kali: 30);
+    expect(find.byKey(const Key('menu-terima')), findsOneWidget);
+    expect(find.text('Nama GDG01'), findsOneWidget);
+    await h.bongkar(t);
+  });
+
   testWidgets('F7 + R5: pembelian tanpa foto sampel ditolak; panduan grading bisa dibuka; harga dari tabel', (t) async {
     await buatPetaniDiServer(t);
     await h.pasang(t);
@@ -92,6 +113,62 @@ void main() {
     final beli = (await t.runAsync(() => h.db.select(h.db.tabelPembelian).get()))!.single;
     expect(beli.grade, 'B');
     expect(beli.fotoSampelId, isNotNull);
+    await h.bongkar(t);
+  });
+
+  Future<void> buatLahan(WidgetTester t, String id, String nama, String komoditas) => t.runAsync(() => h.server.simpan.transaksi((s) => s.simpan(Rekaman(
+        entitas: Entitas.lahan,
+        id: id,
+        data: {'petani_id': 'p-1', 'nama': nama, 'desa': 'Hila', 'luas_ha': 1.5, 'komoditas': komoditas, 'aktif': true},
+        kecamatan: 'K1',
+        diubahPada: h.jam.sekarang,
+        diubahOleh: 'u-AGN01',
+        peran: Peran.agen,
+      ))));
+
+  Future<void> isiCengkeh(WidgetTester t) async {
+    await h.pasang(t);
+    await h.masuk(t, 'AGN01');
+    await h.ketuk(t, const Key('menu-catat'));
+    await h.ketuk(t, const Key('pilih-petani'));
+    await t.tap(find.text('Pak Yance'));
+    await h.tunggu(t, kali: 5);
+    await h.ketuk(t, const Key('komoditas-cengkeh'), kali: 5);
+    await h.ketuk(t, const Key('grade-B'), kali: 3);
+    await h.lihat(t, find.byKey(const Key('tombol-foto-sampel')));
+    await h.ketuk(t, const Key('tombol-foto-sampel'), kali: 3);
+    await h.lihat(t, find.byKey(const Key('isian-berat')));
+    await t.enterText(find.byKey(const Key('isian-berat')), '10');
+    await h.lihat(t, find.byKey(const Key('tombol-simpan-pembelian')));
+    await h.ketuk(t, const Key('tombol-simpan-pembelian'), kali: 15);
+  }
+
+  testWidgets('F11: satu lahan yang cocok dengan komoditas terpilih sendiri', (t) async {
+    await buatPetaniDiServer(t);
+    await buatLahan(t, 'l-1', 'Kebun Atas', 'cengkeh');
+    await buatLahan(t, 'l-2', 'Kebun Pantai', 'pala');
+    await isiCengkeh(t);
+    expect(find.byKey(const Key('nota-grade')), findsOneWidget);
+    final beli = (await t.runAsync(() => h.db.select(h.db.tabelPembelian).get()))!.single;
+    expect(beli.lahanId, 'l-1');
+    await h.bongkar(t);
+  });
+
+  testWidgets('F11: beberapa lahan yang cocok wajib dipilih salah satu', (t) async {
+    await buatPetaniDiServer(t);
+    await buatLahan(t, 'l-1', 'Kebun Atas', 'cengkeh');
+    await buatLahan(t, 'l-2', 'Kebun Bawah', 'cengkeh');
+    await isiCengkeh(t);
+    expect(find.textContaining('Pilih lahan asal barang'), findsWidgets);
+    expect(await t.runAsync(() => h.db.select(h.db.tabelPembelian).get()), isEmpty);
+    await h.tunggu(t, kali: 60); // pesan di bawah layar hilang dulu
+    await t.drag(find.byType(ListView).last, const Offset(0, 2000));
+    await h.tunggu(t, kali: 3);
+    await h.ketuk(t, const Key('lahan-l-2'), kali: 3);
+    await h.lihat(t, find.byKey(const Key('tombol-simpan-pembelian')));
+    await h.ketuk(t, const Key('tombol-simpan-pembelian'), kali: 15);
+    final beli = (await t.runAsync(() => h.db.select(h.db.tabelPembelian).get()))!.single;
+    expect(beli.lahanId, 'l-2');
     await h.bongkar(t);
   });
 

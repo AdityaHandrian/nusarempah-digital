@@ -69,13 +69,13 @@ class _Isi extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(children: [
-            BarisInfo('Komoditas', '${b.namaKomoditas} · Grade ${b.grade}'),
+            BarisInfo('Komoditas', '${b.namaKomoditas}, Grade ${b.grade}'),
             BarisInfo('Berat', Format.kg(b.beratKg), tebal: true),
             BarisInfo('Gudang', b.kecamatan),
             BarisInfo('Dibentuk', Format.tanggalJam(b.dibentukPada)),
             BarisInfo('Asal', '${j.transaksi.length} transaksi dari ${j.jumlahPetani} petani'),
             if (j.pengiriman != null) ...[
-              BarisInfo('Dikirim', '${j.pengiriman!.noSuratJalan} · ${Format.tanggal(j.pengiriman!.dikirimPada)}'),
+              BarisInfo('Dikirim', '${j.pengiriman!.noSuratJalan}, ${Format.tanggal(j.pengiriman!.dikirimPada)}'),
               BarisInfo('Pembeli', j.pengiriman!.pembeli),
             ],
           ]),
@@ -115,7 +115,7 @@ class _Isi extends ConsumerWidget {
           child: ListTile(
             title: Text('${t.petaniNama} (${t.petaniKode})'),
             subtitle: Text([
-              'Nota ${t.noNota} · ${Format.tanggal(t.tanggal)} · ${Format.kg(t.beratTerimaKg)}${t.grade == null ? '' : ' · Grade ${t.grade}'}',
+              'Nota ${t.noNota}, ${Format.tanggal(t.tanggal)}, ${Format.kg(t.beratTerimaKg)}${t.grade == null ? '' : ', Grade ${t.grade}'}',
               t.desa.toLowerCase().startsWith('desa') ? t.desa : 'Desa ${t.desa}',
               if (t.lahanNama != null)
                 'Lahan: ${t.lahanNama}${t.lahanLuasHa == null ? '' : ' (${Format.angkaIsian(t.lahanLuasHa!)} ha)'}'

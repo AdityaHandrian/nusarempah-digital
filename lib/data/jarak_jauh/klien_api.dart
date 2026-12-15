@@ -108,6 +108,9 @@ class KlienApi {
     return utf8.decode(await _mintaMentah(() => _http.get(_uri(jalur, q), headers: kepala)));
   }
 
+  /// Akun contoh untuk "Masuk cepat"; hanya dijawab server demo di laptop.
+  Future<Map<String, Object?>> akunDemo() => _minta(() => _http.get(_uri('/v1/demo/akun')));
+
   Future<Map<String, Object?>> sehat() => _minta(() => _http.get(_uri('/v1/sehat')));
 
   Future<void> unggahFoto(String id, List<int> isi) async {

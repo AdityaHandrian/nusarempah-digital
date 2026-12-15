@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/penyedia.dart';
+import '../../app/token.dart';
 import '../../app/widget_umum.dart';
 import '../../core/format.dart';
 import 'slip.dart';
@@ -28,12 +29,12 @@ class LayarSlip extends ConsumerWidget {
       body: Column(children: [
         Card(
           margin: const EdgeInsets.all(12),
-          color: persen == null ? null : (persen >= targetSlipTerkirimPersen ? const Color(0xFFDDF2DD) : Theme.of(context).colorScheme.errorContainer),
+          color: persen == null ? null : (persen >= targetSlipTerkirimPersen ? Warna.suksesLembut : Theme.of(context).colorScheme.errorContainer),
           child: ListTile(
             key: const Key('ringkasan-slip'),
             leading: const Icon(Icons.sms_outlined, size: 32),
             title: Text(persen == null ? 'Belum ada slip' : 'Slip pembelian terkirim ${Format.persen(persen)}', style: const TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: Text('${r?.terkirim ?? 0} dari ${r?.total ?? 0} · target ≥ ${targetSlipTerkirimPersen.round()}%. Mode simulasi: pesan tidak benar-benar dikirim.'),
+            subtitle: Text('${r?.terkirim ?? 0} dari ${r?.total ?? 0}, target ≥ ${targetSlipTerkirimPersen.round()}%. Mode simulasi: pesan tidak benar-benar dikirim.'),
           ),
         ),
         SingleChildScrollView(
@@ -60,15 +61,15 @@ class LayarSlip extends ConsumerWidget {
                           final s = l[i];
                           return ListTile(
                             leading: Icon(s.terkirim ? Icons.mark_chat_read_outlined : Icons.sms_failed_outlined,
-                                color: s.terkirim ? Colors.green : Theme.of(context).colorScheme.error),
-                            title: Text('${s.petaniNama ?? '-'} · ${s.jenis}'),
-                            subtitle: Text('${s.noNota ?? s.refId} · ${s.tujuan ?? 'tanpa nomor'} · ${Format.tanggalJam(s.pada)}'),
+                                color: s.terkirim ? Warna.sukses : Theme.of(context).colorScheme.error),
+                            title: Text(s.petaniNama ?? '-'),
+                            subtitle: Text('${s.jenis}, ${Format.tanggal(s.pada)}${s.tujuan == null ? ', tanpa nomor' : ''}'),
                             onTap: () => showDialog<void>(
                               context: context,
                               builder: (d) => AlertDialog(
                                 title: Text('Slip ${s.jenis}'),
                                 content: SingleChildScrollView(
-                                    child: Text('${s.isi}\n\nStatus: ${s.status}${s.keterangan == null ? '' : ' (${s.keterangan})'}\nKanal: ${s.kanal}')),
+                                    child: Text('${s.isi}\n\nStatus: ${s.status}${s.keterangan == null ? '' : ' (${s.keterangan})'}\nKanal: ${s.kanal}\nNota: ${s.noNota ?? s.refId}\nTujuan: ${s.tujuan ?? 'tanpa nomor'}')),
                                 actions: [TextButton(onPressed: () => Navigator.pop(d), child: const Text('Tutup'))],
                               ),
                             ),

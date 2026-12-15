@@ -51,6 +51,8 @@ $acak = New-Object byte[] 32
 [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($acak)
 $env:NR_TOKEN_SECRET = -join ($acak | ForEach-Object { $_.ToString('x2') })
 $env:NR_DEMO_PIN = $Pin
+# Tombol pilih peran di layar masuk. Dimatikan saat server dibuka ke internet.
+$env:NR_DEMO_MASUK_CEPAT = if ($Tunnel) { '0' } else { '1' }
 $env:PORT = "$Port"
 Remove-Item Env:DATABASE_URL -ErrorAction SilentlyContinue
 

@@ -35,9 +35,9 @@ class LayarPenerimaan extends ConsumerWidget {
                   final m = l[i];
                   return ListTile(
                     leading: const Icon(Icons.local_shipping_outlined),
-                    title: Text('${m.petaniNama} · ${m.komoditas}${m.grade == null ? '' : ' · mutu ${m.grade}'}',
+                    title: Text(m.petaniNama,
                         style: const TextStyle(fontWeight: FontWeight.w600)),
-                    subtitle: Text('${m.noNota} · ${Format.tanggalJam(m.pada)}'),
+                    subtitle: Text('${m.komoditas}${m.grade == null ? '' : ' ${m.grade}'}\nNota ${m.noNota}'),
                     trailing: Text(Format.kg(m.beratKg), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                     onTap: () => _terima(context, ref, m),
                   );

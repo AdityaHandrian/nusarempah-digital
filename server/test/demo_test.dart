@@ -62,9 +62,13 @@ void main() {
       }
     });
 
-    // Foto contoh tersimpan dan berupa PNG.
-    final foto = await simpan.ambilFoto('foto-demo-cengkeh-A');
-    expect(foto!.sublist(1, 4), 'PNG'.codeUnits);
+    // Foto contoh tiap komoditas dan grade tersimpan dan berupa JPEG.
+    for (final kom in ['cengkeh', 'pala', 'fuli']) {
+      for (final g in ['A', 'B', 'C']) {
+        final foto = await simpan.ambilFoto('foto-demo-$kom-$g');
+        expect(foto!.sublist(0, 3), [0xFF, 0xD8, 0xFF], reason: '$kom $g');
+      }
+    }
   });
 
   test('data demo iterasi 3: batch, pengiriman, hasil pembeli, dan dasbor konsisten', () async {

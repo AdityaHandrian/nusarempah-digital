@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/penyedia.dart';
+import '../../../app/token.dart';
 import '../../../app/widget_umum.dart';
 import '../../../core/format.dart';
 import '../../autentikasi/domain/pengguna.dart';
@@ -51,46 +52,54 @@ class LayarNota extends ConsumerWidget {
           return ListView(padding: const EdgeInsets.all(16), children: [
             if (baru)
               const Card(
-                color: Color(0xFFDDF2DD),
-                child: ListTile(leading: Icon(Icons.check_circle, color: Colors.green, size: 36), title: Text('Tersimpan di ponsel. Akan terkirim otomatis saat ada sinyal.')),
+                color: Warna.suksesLembut,
+                child: ListTile(
+                  leading: Icon(Icons.check_circle, color: Warna.sukses, size: 32),
+                  title: Text('Tersimpan di ponsel. Akan terkirim otomatis saat ada sinyal.'),
+                ),
               ),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('NOTA ${b.noNota}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-                  const Divider(),
-                  BarisInfo('Tanggal', Format.tanggalJam(b.dicatatPada)),
-                  BarisInfo('Petani', '${b.petaniNama} (${b.petaniKode})'),
-                  BarisInfo('Desa', b.desa),
-                  BarisInfo('Komoditas', b.komoditas),
-                  if (b.grade != null) BarisInfo('Grade', 'Mutu ${b.grade}', kunci: const Key('nota-grade')),
-                  BarisInfo('Berat timbangan', Format.kg(b.beratKotorKg)),
-                  BarisInfo('Potongan', Format.kg(b.potonganKg)),
-                  BarisInfo('Berat bersih', Format.kg(b.beratBersihKg)),
-                  BarisInfo('Harga per kg', '${Format.rupiah(b.hargaPerKg)}${b.hargaId != null ? ' (tabel harga)' : ''}'),
-                  BarisInfo('Total', Format.rupiah(b.totalRp), tebal: true),
-                  if (b.noNotaKertas != null) BarisInfo('Nota kertas', b.noNotaKertas!),
-                  BarisInfo('Dicatat oleh', b.dicatatOlehKode),
-                  const Divider(),
-                  BarisInfo('Status', b.status.label, tebal: true),
-                  if (b.beratTerimaKg != null) BarisInfo('Berat di gudang', Format.kg(b.beratTerimaKg!)),
-                  if (b.gradeGudang != null)
-                    BarisInfo('Grade cek gudang', b.gradeBerbeda ? 'Mutu ${b.gradeGudang} (BERBEDA dari agen)' : 'Mutu ${b.gradeGudang} (sama)'),
-                  if (b.alasanBatal != null) BarisInfo('Alasan batal', b.alasanBatal!),
-                  BarisInfo('Terkirim ke server', b.tersinkron ? 'Ya' : 'Belum'),
-                  BarisInfo('Slip ke petani', labelSlip(b.statusSlip), kunci: const Key('nota-slip')),
-                  BarisInfo('Pembayaran', b.statusBayar.label, tebal: true, kunci: const Key('nota-bayar')),
-                  if (b.tanggalDibayar != null) BarisInfo('Dana masuk', Format.tanggal(b.tanggalDibayar!)),
-                  if (b.fotoSampelId != null) ...[
-                    const SizedBox(height: 8),
-                    const Text('Foto sampel'),
-                    const SizedBox(height: 4),
-                    FotoNR(b.fotoSampelId, ukuran: 140),
-                  ],
-                ]),
-              ),
+            if (baru) const SizedBox(height: 8),
+            NotaTimbang(
+              kepala: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(b.petaniNama, style: Theme.of(context).textTheme.headlineSmall),
+                Text(Format.tanggalJam(b.dicatatPada), style: const TextStyle(color: Warna.tintaRedup)),
+              ]),
+              baris: [
+                BarisNota('Barang', '${b.komoditas}${b.grade == null ? '' : ', mutu ${b.grade}'}', key: const Key('nota-grade')),
+                if (b.potonganKg > 0) ...[
+                  BarisNota('Berat timbangan', Format.kg(b.beratKotorKg)),
+                  BarisNota('Potongan', Format.kg(b.potonganKg)),
+                ],
+                BarisNota('Berat bersih', Format.kg(b.beratBersihKg)),
+                BarisNota('Harga per kg', Format.rupiah(b.hargaPerKg)),
+              ],
+              labelTotal: 'Total',
+              total: Format.rupiah(b.totalRp),
             ),
+            const SizedBox(height: 16),
+            BarisInfo('Status', b.status.label, tebal: true),
+            BarisInfo('Pembayaran', b.statusBayar.label, tebal: true, kunci: const Key('nota-bayar')),
+            if (b.alasanBatal != null) BarisInfo('Alasan batal', b.alasanBatal!),
+            if (b.gradeGudang != null && b.gradeBerbeda) BarisInfo('Grade cek gudang', 'Mutu ${b.gradeGudang} (berbeda dari agen)', tebal: true),
+            const SizedBox(height: 4),
+            Rincian('Rincian nota', [
+              BarisInfo('Nomor nota', b.noNota),
+              BarisInfo('Petani', '${b.petaniKode}, ${b.desa}'),
+              BarisInfo('Dicatat oleh', b.dicatatOlehKode),
+              if (b.noNotaKertas != null) BarisInfo('Nota kertas', b.noNotaKertas!),
+              if (b.hargaId != null) const BarisInfo('Sumber harga', 'Tabel harga'),
+              if (b.beratTerimaKg != null) BarisInfo('Berat di gudang', Format.kg(b.beratTerimaKg!)),
+              if (b.gradeGudang != null && !b.gradeBerbeda) BarisInfo('Grade cek gudang', 'Mutu ${b.gradeGudang} (sama)'),
+              if (b.tanggalDibayar != null) BarisInfo('Dana masuk', Format.tanggal(b.tanggalDibayar!)),
+              BarisInfo('Terkirim ke server', b.tersinkron ? 'Ya' : 'Belum'),
+              BarisInfo('Slip ke petani', labelSlip(b.statusSlip), kunci: const Key('nota-slip')),
+              if (b.fotoSampelId != null) ...[
+                const SizedBox(height: 8),
+                const Text('Foto sampel', style: TextStyle(color: Warna.tintaRedup)),
+                const SizedBox(height: 6),
+                Align(alignment: Alignment.centerLeft, child: FotoNR(b.fotoSampelId, ukuran: 140)),
+              ],
+            ]),
             const SizedBox(height: 12),
             if (baru)
               FilledButton.icon(

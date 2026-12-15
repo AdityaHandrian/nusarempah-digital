@@ -167,7 +167,7 @@ class _DaftarBayarState extends ConsumerState<_DaftarBayar> {
                 child: Padding(
                   padding: const EdgeInsets.all(12),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    Text('${l.length} transaksi · ${Format.rupiah(total)}', key: Key('ringkasan-${s.kode}'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                    Text('${l.length} transaksi, ${Format.rupiah(total)}', key: Key('ringkasan-${s.kode}'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                     if (s == StatusBayar.disetujui && l.isNotEmpty) const Text('Petani tanpa rekening tidak masuk berkas transfer.'),
                     if (aksi.isNotEmpty) ...[const SizedBox(height: 8), Wrap(spacing: 8, runSpacing: 8, children: aksi)],
                     if (_proses) const Padding(padding: EdgeInsets.only(top: 8), child: LinearProgressIndicator()),
@@ -191,8 +191,8 @@ class _DaftarBayarState extends ConsumerState<_DaftarBayar> {
                                     onChanged: (v) => setState(() => v == true ? _pilih.add(b.id) : _pilih.remove(b.id)))
                                 : null,
                             title: Text('${b.petaniNama} · ${b.komoditas}${b.grade == null ? '' : ' ${b.grade}'}'),
-                            subtitle: Text('${b.noNota} · beli ${Format.tanggal(b.dicatatPada)}'
-                                '${b.tanggalDibayar == null ? '' : ' · dana masuk ${Format.tanggal(b.tanggalDibayar!)}'}'),
+                            subtitle: Text('Beli ${Format.tanggal(b.dicatatPada)}'
+                                '${b.tanggalDibayar == null ? '' : ', dana masuk ${Format.tanggal(b.tanggalDibayar!)}'}'),
                             trailing: Text(Format.rupiah(b.totalRp), style: const TextStyle(fontWeight: FontWeight.bold)),
                             onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => LayarNota(pembelianId: b.id))),
                           );

@@ -52,14 +52,12 @@ class LayarPengiriman extends ConsumerWidget {
                       final tolak = k.persenTolak;
                       return ListTile(
                         key: Key('kirim-${k.noSuratJalan}'),
-                        title: Text('${k.noSuratJalan} · ${k.pembeli}', style: const TextStyle(fontWeight: FontWeight.bold)),
-                        subtitle: Text('${Format.tanggal(k.dikirimPada)} · ${k.batch.length} batch · ${Format.kg(k.beratKg)} · ${k.kecamatan}'),
+                        title: Text(k.pembeli, style: const TextStyle(fontWeight: FontWeight.bold)),
+                        subtitle: Text('${Format.tanggal(k.dikirimPada)}, ${Format.kg(k.beratKg)}\n${k.noSuratJalan}'),
                         trailing: tolak == null
-                            ? const Chip(label: Text('Menunggu hasil'))
-                            : Chip(
-                                label: Text('Tolak ${Format.persen(tolak)}'),
-                                backgroundColor: tolak > IndikatorMov.penolakanMutu.target6 ? Theme.of(context).colorScheme.errorContainer : null,
-                              ),
+                            ? const LabelStatus('Menunggu hasil', NadaStatus.netral)
+                            : LabelStatus('Tolak ${Format.persen(tolak)}',
+                                tolak > IndikatorMov.penolakanMutu.target6 ? NadaStatus.buruk : NadaStatus.baik),
                         onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => LayarDetailPengiriman(id: k.id))),
                       );
                     },
@@ -143,7 +141,7 @@ class _LayarFormPengirimanState extends ConsumerState<LayarFormPengiriman> {
                       value: _pilih.contains(b.id),
                       onChanged: (v) => setState(() => v! ? _pilih.add(b.id) : _pilih.remove(b.id)),
                       title: Text(b.kode),
-                      subtitle: Text('${b.namaKomoditas} · Grade ${b.grade} · ${Format.kg(b.beratKg)}'),
+                      subtitle: Text('${b.namaKomoditas}, Grade ${b.grade}, ${Format.kg(b.beratKg)}'),
                     ),
                 ],
         ),
@@ -156,7 +154,7 @@ class _LayarFormPengirimanState extends ConsumerState<LayarFormPengiriman> {
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
             onPressed: _sibuk || _pilih.isEmpty || _pembeli.text.trim().isEmpty ? null : _kirim,
             icon: const Icon(Icons.local_shipping),
-            label: Text('Buat surat jalan (${_pilih.length} batch · ${Format.kg(berat)})'),
+            label: Text('Buat surat jalan (${_pilih.length} batch, ${Format.kg(berat)})'),
           ),
         ),
       ),
@@ -245,7 +243,7 @@ class _RingkasHasil extends StatelessWidget {
           if (i.turunKelasKg > 0) 'turun kelas ${Format.kg(i.turunKelasKg)}',
           if (i.alasan.isNotEmpty) 'alasan: ${i.alasan.map((a) => a.label).join(', ')}',
           if (i.keterangan != null) i.keterangan!,
-        ].join(' · ')),
+        ].join(', ')),
       );
 }
 
@@ -376,7 +374,7 @@ class _LayarHasilPembeliState extends ConsumerState<LayarHasilPembeli> {
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('${b.kode} · ${b.namaKomoditas} ${b.grade} · dikirim ${Format.kg(b.beratKg)}', style: const TextStyle(fontWeight: FontWeight.bold)),
+          Text('${b.kode}, ${b.namaKomoditas} ${b.grade}, dikirim ${Format.kg(b.beratKg)}', style: const TextStyle(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           IsianAngka(
               kunci: Key('terima-${b.kode}'),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/penyedia.dart';
+import '../../app/token.dart';
 import '../../app/widget_umum.dart';
 import '../../core/format.dart';
 
@@ -35,18 +36,18 @@ class LayarLaporan extends ConsumerWidget {
           ? const Center(child: CircularProgressIndicator())
           : (l1.hasError || l2.hasError)
               ? Kosong('${pesanGalat(l1.error ?? l2.error!)}\nLaporan butuh sinyal.', ikon: Icons.cloud_off)
-              : ListView(padding: const EdgeInsets.all(12), children: [
-                  _judul(context, 'Iterasi 2 · mutu, harga, pembayaran'),
+              : ListView(padding: const EdgeInsets.all(16), children: [
+                  _judul(context, 'Iterasi 2: mutu, harga, pembayaran'),
                   ..._iterasi2(context, ref, l2.value!),
                   const SizedBox(height: 12),
-                  _judul(context, 'Iterasi 1 · pencatatan'),
+                  _judul(context, 'Iterasi 1: pencatatan'),
                   ..._iterasi1(l1.value!),
                 ]),
     );
   }
 
   Widget _judul(BuildContext context, String t) =>
-      Padding(padding: const EdgeInsets.fromLTRB(4, 8, 4, 4), child: Text(t, style: Theme.of(context).textTheme.titleMedium));
+      Padding(padding: const EdgeInsets.only(top: 8), child: Text(t, style: Theme.of(context).textTheme.titleLarge));
 
   static Map<String, Object?> _m(Object? o) => Map<String, Object?>.from((o as Map?) ?? const {});
   static String _p(Object? v) => v == null ? '-' : Format.persen(v as num);
@@ -73,11 +74,11 @@ class LayarLaporan extends ConsumerWidget {
       ),
       KartuIndikator(
         kunci: const Key('ind-bayar'),
-        judul: 'Waktu bayar rata-rata (diterima → dana masuk)',
+        judul: 'Waktu bayar rata-rata (diterima sampai dana masuk)',
         nilai: b['rata_rata'] == null ? '-' : '${b['rata_rata']} hari',
         target: '≤ 8 hari (MOV ≤ 5)',
         terpenuhi: b['terpenuhi'] as bool?,
-        rincian: '${b['dibayar']} dibayar · maks ${b['maks'] ?? '-'} hari · ${_p(b['persen_maks_5_hari'])} ≤ 5 hari · ${b['belum_dibayar']} belum',
+        rincian: '${b['dibayar']} dibayar, maks ${b['maks'] ?? '-'} hari, ${_p(b['persen_maks_5_hari'])} ≤ 5 hari, ${b['belum_dibayar']} belum',
       ),
       KartuIndikator(
         kunci: const Key('ind-tercatat'),
@@ -145,25 +146,34 @@ class KartuIndikator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = Theme.of(context).colorScheme;
-    return Card(
+    final (nada, label) = switch (terpenuhi) {
+      true => (NadaStatus.baik, 'Memenuhi target'),
+      false => (NadaStatus.buruk, 'Belum memenuhi target'),
+      null => (NadaStatus.netral, 'Belum bisa dinilai'),
+    };
+    return DecoratedBox(
       key: kunci,
-      color: terpenuhi == null ? null : (terpenuhi! ? const Color(0xFFDDF2DD) : s.errorContainer),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(children: [
-          Icon(terpenuhi == null ? Icons.help_outline : (terpenuhi! ? Icons.check_circle : Icons.warning_amber), size: 32),
+      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Warna.garis))),
+      child: ExpansionTile(
+        tilePadding: const EdgeInsets.symmetric(vertical: 2),
+        childrenPadding: const EdgeInsets.only(left: 36, bottom: 16),
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+        title: Row(children: [
+          Icon(nada.ikon, color: nada.warna, size: 24, semanticLabel: label),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(judul, style: const TextStyle(fontWeight: FontWeight.w600)),
-              Text(nilai, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-              Text('Target $target'),
-              if (rincian != null) Text(rincian!, style: TextStyle(color: s.onSurfaceVariant)),
+              Text(judul, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+              Text(nilai, style: const TextStyle(fontSize: 22, height: 1.3, fontWeight: FontWeight.w700, fontFeatures: angkaTabel)),
+              if (nada != NadaStatus.baik) Text(label, style: TextStyle(fontSize: 16, color: nada.warna)),
             ]),
           ),
-          ?aksi,
         ]),
+        children: [
+          Text('Target $target'),
+          if (rincian != null) Text(rincian!, style: const TextStyle(color: Warna.tintaRedup)),
+          ?aksi,
+        ],
       ),
     );
   }

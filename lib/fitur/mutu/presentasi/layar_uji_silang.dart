@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/penyedia.dart';
+import '../../../app/token.dart';
 import '../../../app/widget_umum.dart';
 import '../../../core/format.dart';
 import '../../../core/galat.dart';
@@ -40,20 +41,20 @@ class LayarUjiSilang extends ConsumerWidget {
               final lulus = persen != null && persen >= targetKesesuaianGradingPersen;
               return ListView(padding: const EdgeInsets.fromLTRB(12, 12, 12, 88), children: [
                 Card(
-                  color: persen == null ? null : (lulus ? const Color(0xFFDDF2DD) : Theme.of(context).colorScheme.errorContainer),
+                  color: persen == null ? null : (lulus ? Warna.suksesLembut : Theme.of(context).colorScheme.errorContainer),
                   child: ListTile(
                     key: const Key('ringkasan-uji'),
                     leading: Icon(lulus ? Icons.verified_outlined : Icons.rule, size: 36),
                     title: Text(persen == null ? 'Belum ada sampel' : 'Kesesuaian ${Format.persen(persen)}',
                         style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-                    subtitle: Text('${l.where((u) => u.sama).length} dari ${l.length} sampel sama · target ≥ ${targetKesesuaianGradingPersen.round()}%'),
+                    subtitle: Text('${l.where((u) => u.sama).length} dari ${l.length} sampel sama, target ≥ ${targetKesesuaianGradingPersen.round()}%'),
                   ),
                 ),
                 for (final u in l)
                   ListTile(
-                    leading: Icon(u.sama ? Icons.check_circle : Icons.cancel, color: u.sama ? Colors.green : Theme.of(context).colorScheme.error),
-                    title: Text('${u.noNota ?? u.pembelianId} · ${u.komoditas ?? ''}'),
-                    subtitle: Text('Petugas ${u.gradePetugas} · ${u.pembeli} ${u.gradePembeli} · ${Format.tanggal(u.pada)}'),
+                    leading: Icon(u.sama ? Icons.check_circle : Icons.cancel, color: u.sama ? Warna.sukses : Theme.of(context).colorScheme.error),
+                    title: Text('${u.noNota ?? u.pembelianId}, ${u.komoditas ?? ''}'),
+                    subtitle: Text('Petugas ${u.gradePetugas}, pembeli ${u.gradePembeli}'),
                   ),
               ]);
             },
@@ -125,7 +126,7 @@ class _LayarCatatUjiSilangState extends ConsumerState<LayarCatatUjiSilang> {
           initialValue: _beli?.id,
           items: [
             for (final b in daftar.where((b) => b.grade != null))
-              DropdownMenuItem(value: b.id, child: Text('${b.noNota} · ${b.komoditas} · mutu ${b.gradeGudang ?? b.grade}', overflow: TextOverflow.ellipsis)),
+              DropdownMenuItem(value: b.id, child: Text('${b.noNota}, ${b.komoditas}, mutu ${b.gradeGudang ?? b.grade}', overflow: TextOverflow.ellipsis)),
           ],
           onChanged: (id) {
             final b = daftar.where((x) => x.id == id).firstOrNull;

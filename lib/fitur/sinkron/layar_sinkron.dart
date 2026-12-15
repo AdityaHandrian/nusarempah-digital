@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/penyedia.dart';
+import '../../app/token.dart';
 import '../../app/widget_umum.dart';
 import '../../core/format.dart';
 import '../../data/lokal/basis_data.dart';
@@ -64,7 +65,7 @@ class LayarSinkron extends ConsumerWidget {
             Card(
               color: Theme.of(context).colorScheme.errorContainer,
               child: ListTile(
-                title: Text('${o.entitas} · ${_ringkas(o.muatan)}'),
+                title: Text('${o.entitas}, ${_ringkas(o.muatan)}'),
                 subtitle: Text('${o.alasanTolak ?? '-'}\n${Format.tanggalJam(o.dibuatPada)}'),
                 isThreeLine: true,
               ),
@@ -75,10 +76,9 @@ class LayarSinkron extends ConsumerWidget {
         if (log.isEmpty) const Padding(padding: EdgeInsets.all(8), child: Text('Belum pernah sinkron.')),
         for (final l in log)
           ListTile(
-            dense: true,
-            leading: Icon(l.berhasil ? Icons.check_circle_outline : Icons.error_outline, color: l.berhasil ? Colors.green : Theme.of(context).colorScheme.error),
+            leading: Icon(l.berhasil ? Icons.check_circle_outline : Icons.error_outline, color: l.berhasil ? Warna.sukses : Theme.of(context).colorScheme.error),
             title: Text(Format.tanggalJam(l.mulai)),
-            subtitle: Text(l.berhasil ? '${l.terkirim} terkirim · ${l.ditarik} diterima · ${l.ditolak} ditolak' : (l.galat ?? 'Gagal')),
+            subtitle: Text(l.berhasil ? '${l.terkirim} terkirim, ${l.ditarik} diterima, ${l.ditolak} ditolak' : (l.galat ?? 'Gagal')),
           ),
       ]),
     );

@@ -5,6 +5,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
+import 'package:nusarempah_protokol/protokol.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../core/alamat_server.dart';
@@ -148,6 +149,31 @@ final repoPembelianProvider = Provider<RepositoriPembelian>((ref) => RepositoriP
 final layananPembayaranProvider = Provider<LayananPembayaran>((ref) => LayananPembayaran(ref.watch(klienApiProvider)));
 final layananAkunProvider = Provider<LayananAkun>((ref) => LayananAkun(ref.watch(klienApiProvider)));
 final layananLaporanProvider = Provider<LayananLaporan>((ref) => LayananLaporan(ref.watch(klienApiProvider)));
+
+/// Akun contoh satu per peran dari server demo, untuk tombol "Masuk cepat".
+/// Kosong di server biasa. Dicoba lagi selama server belum terjangkau.
+final akunDemoProvider = FutureProvider.autoDispose<List<({String kode, String pin, Peran peran})>>((ref) async {
+  final api = ref.watch(klienApiProvider);
+  var dibuang = false;
+  Timer? ulang;
+  ref.onDispose(() {
+    dibuang = true;
+    ulang?.cancel();
+  });
+  if (ref.watch(urlServerProvider).isEmpty) return const [];
+  try {
+    final j = await api.akunDemo();
+    return [
+      for (final a in (j['akun']! as List).cast<Map<String, Object?>>())
+        (kode: a['kode']! as String, pin: j['pin']! as String, peran: Peran.dariKode(a['peran']! as String)),
+    ];
+  } on GalatJaringan {
+    if (!dibuang) ulang = Timer(const Duration(seconds: 5), ref.invalidateSelf);
+    return const [];
+  } on Object {
+    return const [];
+  }
+});
 
 /// Server dalam mode demo (menampilkan tombol simulasi bank).
 final modeDemoProvider = FutureProvider<bool>((ref) => ref.watch(layananLaporanProvider).modeDemo());

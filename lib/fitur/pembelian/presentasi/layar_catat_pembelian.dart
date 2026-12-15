@@ -9,6 +9,7 @@ import '../../mutu/domain/mutu.dart';
 import '../../mutu/presentasi/widget_mutu.dart';
 import '../../petani/domain/petani.dart';
 import '../../petani/presentasi/layar_daftar_petani.dart';
+import '../../petani/presentasi/layar_detail_petani.dart';
 import '../domain/pembelian.dart';
 import 'layar_nota.dart';
 
@@ -30,6 +31,7 @@ class _LayarCatatPembelianState extends ConsumerState<LayarCatatPembelian> {
   final _stopwatch = Stopwatch()..start();
   late Petani? _petani = widget.petaniAwal;
   Komoditas? _komoditas;
+  String? _lahanId;
   List<StandarGrade> _daftarGrade = const [];
   String? _grade;
   HargaGrade? _harga;
@@ -48,8 +50,24 @@ class _LayarCatatPembelianState extends ConsumerState<LayarCatatPembelian> {
     super.dispose();
   }
 
+  /// Lahan yang mungkin menjadi asal barang (F11): yang ditanami komoditas
+  /// ini, atau semua lahan petani bila tidak ada (misalnya fuli dari kebun pala).
+  List<Lahan> get _calonLahan {
+    if (_petani == null || _komoditas == null) return const [];
+    final semua = ref.read(lahanPetaniProvider(_petani!.id)).valueOrNull ?? const <Lahan>[];
+    final cocok = semua.where((l) => l.komoditas == _komoditas!.id).toList();
+    return cocok.isEmpty ? semua : cocok;
+  }
+
+  /// Terpilih sendiri bila hanya ada satu kemungkinan.
+  String? get _lahanTerpilih {
+    final calon = _calonLahan;
+    return calon.length == 1 ? calon.single.id : calon.where((l) => l.id == _lahanId).firstOrNull?.id;
+  }
+
   DraftPembelian _draft() => DraftPembelian(
         petaniId: _petani?.id,
+        lahanId: _lahanTerpilih,
         komoditasId: _komoditas?.id,
         beratKotorKg: Format.bacaAngka(_berat.text),
         potonganKg: Format.bacaAngka(_potongan.text) ?? 0,
@@ -66,6 +84,7 @@ class _LayarCatatPembelianState extends ConsumerState<LayarCatatPembelian> {
     if (!mounted) return;
     setState(() {
       _komoditas = k;
+      _lahanId = null;
       _daftarGrade = grade;
       _grade = null;
       _harga = null;
@@ -89,7 +108,12 @@ class _LayarCatatPembelianState extends ConsumerState<LayarCatatPembelian> {
 
   Future<void> _pilihPetani() async {
     final p = await Navigator.of(context).push<Petani>(MaterialPageRoute(builder: (_) => const LayarDaftarPetani(pilih: true)));
-    if (p != null) setState(() => _petani = p);
+    if (p != null) {
+      setState(() {
+        _petani = p;
+        _lahanId = null;
+      });
+    }
   }
 
   Future<void> _simpan() async {
@@ -97,8 +121,11 @@ class _LayarCatatPembelianState extends ConsumerState<LayarCatatPembelian> {
     setState(() => _galat = null);
     try {
       draft.validasi(_komoditas);
+      if (draft.lahanId == null && _calonLahan.isNotEmpty) throw const GalatValidasi('Pilih lahan asal barang.', kolom: 'lahan');
     } on GalatValidasi catch (e) {
       setState(() => _galat = e);
+      // Pilihan lahan ada di atas layar, jadi pesannya bisa tidak terlihat.
+      if (e.kolom == 'lahan') tampilkanPesan(context, e.pesan, galat: true);
       return;
     }
     final repo = ref.read(repoPembelianProvider);
@@ -134,6 +161,7 @@ class _LayarCatatPembelianState extends ConsumerState<LayarCatatPembelian> {
   @override
   Widget build(BuildContext context) {
     final komoditas = ref.watch(daftarKomoditasProvider);
+    final lahan = _petani == null ? null : ref.watch(lahanPetaniProvider(_petani!.id)).valueOrNull;
     final t = Theme.of(context);
     String? g(String k) => _galat?.kolom == k ? _galat!.pesan : null;
     final d = _draft();
@@ -148,7 +176,7 @@ class _LayarCatatPembelianState extends ConsumerState<LayarCatatPembelian> {
             key: const Key('pilih-petani'),
             leading: const Icon(Icons.person_search, size: 32),
             title: Text(_petani?.nama ?? 'Ketuk untuk memilih petani', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
-            subtitle: Text(_petani == null ? (g('petani') ?? 'Cari nama atau daftarkan petani baru') : '${_petani!.kode} · ${_petani!.desa}'),
+            subtitle: Text(_petani == null ? (g('petani') ?? 'Cari nama atau daftarkan petani baru') : '${_petani!.kode}, ${_petani!.desa}'),
             trailing: const Icon(Icons.chevron_right),
             onTap: _pilihPetani,
           ),
@@ -167,6 +195,28 @@ class _LayarCatatPembelianState extends ConsumerState<LayarCatatPembelian> {
                 ]),
         ),
         if (g('komoditas') != null) Text(g('komoditas')!, style: TextStyle(color: t.colorScheme.error)),
+        if (_komoditas != null && lahan != null) ...[
+          const SizedBox(height: 12),
+          if (lahan.isEmpty)
+            Row(children: [
+              const Expanded(child: Text('Lahan petani ini belum dicatat.')),
+              TextButton(key: const Key('tambah-lahan'), onPressed: () => tampilkanFormLahan(context, ref, _petani!), child: const Text('Tambah lahan')),
+            ])
+          else ...[
+            const Text('Lahan asal'),
+            const SizedBox(height: 6),
+            Wrap(spacing: 10, runSpacing: 8, children: [
+              for (final l in _calonLahan)
+                ChoiceChip(
+                  key: Key('lahan-${l.id}'),
+                  label: Text('${l.nama}, ${Format.angkaIsian(l.luasHa)} ha'),
+                  selected: _lahanTerpilih == l.id,
+                  onSelected: (_) => setState(() => _lahanId = l.id),
+                ),
+            ]),
+            if (g('lahan') != null) Text(g('lahan')!, style: TextStyle(color: t.colorScheme.error)),
+          ],
+        ],
         if (_komoditas != null) ...[
           const SizedBox(height: 16),
           Row(children: [
@@ -184,8 +234,8 @@ class _LayarCatatPembelianState extends ConsumerState<LayarCatatPembelian> {
           else
             PemilihGrade(grade: _daftarGrade, terpilih: _grade, onPilih: _pilihGrade),
           if (g('grade') != null) Text(g('grade')!, style: TextStyle(color: t.colorScheme.error)),
-          const SizedBox(height: 10),
-          Card(
+          if (_grade != null) const SizedBox(height: 10),
+          if (_grade != null) Card(
             color: g('foto') != null ? t.colorScheme.errorContainer : null,
             child: ListTile(
               key: const Key('tombol-foto-sampel'),
@@ -197,6 +247,8 @@ class _LayarCatatPembelianState extends ConsumerState<LayarCatatPembelian> {
             ),
           ),
         ],
+        // Timbangan dan nota baru muncul setelah grade dipilih.
+        if (_grade != null) ...[
         const SizedBox(height: 16),
         Text('4. Timbangan', style: t.textTheme.titleMedium),
         const SizedBox(height: 8),
@@ -205,35 +257,35 @@ class _LayarCatatPembelianState extends ConsumerState<LayarCatatPembelian> {
         IsianAngka(
             kunci: const Key('isian-potongan'), controller: _potongan, label: 'Potongan (karung, air)', akhiran: 'kg', galat: g('potongan'), onChanged: (_) => setState(() {})),
         const SizedBox(height: 12),
-        Card(
-          color: t.colorScheme.secondaryContainer,
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(children: [
-              BarisInfo(
-                'Harga per kg',
-                _harga != null
-                    ? '${Format.rupiah(_harga!.hargaPerKg)} (tabel harga${_grade == null ? '' : ' mutu $_grade'})'
-                    : _grade == null
-                        ? 'Pilih grade dulu'
-                        : 'Belum ada di tabel harga',
-                kunci: const Key('harga-tabel'),
-              ),
-              if (g('harga') != null) Text(g('harga')!, style: TextStyle(color: t.colorScheme.error)),
-              BarisInfo('Berat bersih', Format.kg(d.beratBersihKg)),
-              BarisInfo('Total dibayar', Format.rupiah(d.totalRp), tebal: true),
-            ]),
-          ),
+        NotaTimbang(
+          baris: [
+            BarisNota('Berat bersih', Format.kg(d.beratBersihKg)),
+            BarisNota(
+              'Harga per kg',
+              _harga != null
+                  ? Format.rupiah(_harga!.hargaPerKg)
+                  : _grade == null
+                      ? 'Pilih grade dulu'
+                      : 'Belum ada di tabel harga',
+              key: const Key('harga-tabel'),
+            ),
+            if (g('harga') != null) Text(g('harga')!, style: TextStyle(color: t.colorScheme.error)),
+          ],
+          labelTotal: 'Total dibayar',
+          total: Format.rupiah(d.totalRp),
         ),
         const SizedBox(height: 12),
-        TextField(controller: _notaKertas, decoration: const InputDecoration(labelText: 'No. nota kertas (selama uji paralel, opsional)')),
-        const SizedBox(height: 20),
+        Rincian('Tambah nomor nota kertas', [
+          TextField(controller: _notaKertas, decoration: const InputDecoration(labelText: 'No. nota kertas (opsional)')),
+        ]),
+        const SizedBox(height: 8),
         FilledButton.icon(
           key: const Key('tombol-simpan-pembelian'),
           onPressed: _proses ? null : _simpan,
           icon: const Icon(Icons.check),
           label: const Text('Simpan Pembelian'),
         ),
+        ],
       ]),
     );
   }

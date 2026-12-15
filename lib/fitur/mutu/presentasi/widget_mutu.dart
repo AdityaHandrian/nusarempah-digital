@@ -23,7 +23,7 @@ class FotoNR extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = Theme.of(context).colorScheme;
     Widget kotak(Widget anak) => ClipRRect(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           child: Container(width: ukuran, height: ukuran, color: s.surfaceContainerHighest, child: anak),
         );
     if (isi != null) return kotak(Image.memory(Uint8List.fromList(isi!), fit: BoxFit.cover, cacheWidth: (ukuran * 2).round()));
@@ -61,7 +61,7 @@ Future<void> tampilkanPanduanGrade(BuildContext context, List<StandarGrade> grad
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('${g.grade} · ${g.nama}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      Text(labelGrade(g), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                       const SizedBox(height: 4),
                       Text(g.kriteria),
                     ]),
@@ -72,6 +72,9 @@ Future<void> tampilkanPanduanGrade(BuildContext context, List<StandarGrade> grad
         ]),
       ),
     );
+
+/// "Mutu A" sudah menyebut gradenya; nama lain diberi awalan grade.
+String labelGrade(StandarGrade g) => g.nama.split(' ').contains(g.grade) ? g.nama : '${g.grade}: ${g.nama}';
 
 /// Pilihan grade dengan ketukan (N5, N7).
 class PemilihGrade extends StatelessWidget {
@@ -86,7 +89,7 @@ class PemilihGrade extends StatelessWidget {
         for (final g in grade)
           ChoiceChip(
             key: Key('$awalanKunci-${g.grade}'),
-            label: Text('${g.grade} · ${g.nama}'),
+            label: Text(labelGrade(g)),
             selected: terpilih == g.grade,
             onSelected: (_) => onPilih(g.grade),
           ),

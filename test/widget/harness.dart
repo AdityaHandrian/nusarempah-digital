@@ -72,11 +72,13 @@ class Harness {
     await t.pump();
   }
 
-  Future<void> masuk(WidgetTester t, String kode, {String pin = pinUji}) async {
+  Future<void> masuk(WidgetTester t, String kode, {String pin = pinUji, bool bukaSemuaMenu = true}) async {
     await t.enterText(find.byKey(const Key('isian-kode')), kode);
     await t.enterText(find.byKey(const Key('isian-pin')), pin);
     await t.tap(find.byKey(const Key('tombol-masuk')));
     await tunggu(t);
+    // Sebagian menu ada di balik "Semua menu".
+    if (bukaSemuaMenu && find.byKey(const Key('menu-semua')).evaluate().isNotEmpty) await ketuk(t, const Key('menu-semua'), kali: 1);
   }
 
   /// Gulir layar sampai [f] terlihat (daftar dibangun malas).

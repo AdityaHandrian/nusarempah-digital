@@ -48,15 +48,15 @@ class LayarStok extends ConsumerWidget {
               ),
             ),
           const SizedBox(height: 12),
-          Text('Mutasi terakhir', style: Theme.of(context).textTheme.titleMedium),
+          Rincian('Mutasi terakhir', [
           if (mutasi.isEmpty) const Padding(padding: EdgeInsets.all(8), child: Text('Belum ada mutasi selain penerimaan.')),
           for (final m in mutasi.take(30))
             ListTile(
-              dense: true,
               leading: Icon(m.beratKg < 0 ? Icons.remove_circle_outline : Icons.add_circle_outline),
-              title: Text('${m.komoditasId} · ${m.jenis} · ${Format.kg(m.beratKg)}'),
-              subtitle: Text('${Format.tanggalJam(m.pada)} · ${m.catatan}'),
+              title: Text('${m.komoditasId}, ${m.jenis}, ${Format.kg(m.beratKg)}'),
+              subtitle: Text('${Format.tanggalJam(m.pada)}, ${m.catatan}'),
             ),
+          ]),
         ]),
       ),
     );

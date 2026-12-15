@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:nusarempah_protokol/protokol.dart';
 
 import '../../../app/penyedia.dart';
+import '../../../app/token.dart';
 import '../../../app/widget_umum.dart';
 import '../../../core/galat.dart';
 
@@ -26,14 +28,16 @@ class _LayarMasukState extends ConsumerState<LayarMasuk> {
     super.dispose();
   }
 
-  Future<void> _masuk() async {
+  Future<void> _masuk() => _masukDengan(_kode.text, _pin.text);
+
+  Future<void> _masukDengan(String kode, String pin) async {
     FocusScope.of(context).unfocus();
     setState(() {
       _proses = true;
       _galat = null;
     });
     try {
-      await ref.read(sesiProvider.notifier).masuk(_kode.text, _pin.text);
+      await ref.read(sesiProvider.notifier).masuk(kode, pin);
       // Tarik data acuan dan data kecamatan segera setelah masuk.
       ref.read(pengendaliSinkronProvider.notifier).sinkronkan();
     } on GalatPengguna catch (e) {
@@ -48,19 +52,61 @@ class _LayarMasukState extends ConsumerState<LayarMasuk> {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
+    final demo = ref.watch(akunDemoProvider).valueOrNull ?? const [];
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: SingleChildScrollView(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            // Latar logo sama dengan warna ini, jadi gambarnya menyatu.
+            Container(
+              color: Warna.cokelat,
+              child: SafeArea(
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Transform.translate(
+                      offset: const Offset(-48, 0),
+                      child: Image.asset('assets/logo/logo.png', key: const Key('logo'), width: 190, height: 190, semanticLabel: 'Logo NusaRempah'),
+                    ),
+                    const FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text('NusaRempah', style: TextStyle(fontSize: 42, height: 1.1, fontWeight: FontWeight.w700, color: Warna.krem)),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text('Koperasi NusaRempah', style: TextStyle(fontSize: 18, color: Warna.krem)),
+                  ]),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Center(child: Image.asset('assets/logo/logo.png', key: const Key('logo'), width: 96, height: 96, semanticLabel: 'Logo NusaRempah')),
-                const SizedBox(height: 8),
-                Text('NusaRempah', textAlign: TextAlign.center, style: t.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
-                Text('Koperasi NusaRempah', textAlign: TextAlign.center, style: t.textTheme.titleMedium),
-                const SizedBox(height: 32),
+                if (demo.isNotEmpty) ...[
+                  Text('Masuk cepat (demo)', style: t.textTheme.titleMedium),
+                  const SizedBox(height: 10),
+                  for (var i = 0; i < demo.length; i += 2) ...[
+                    if (i > 0) const SizedBox(height: 10),
+                    Row(children: [
+                      for (final (n, a) in demo.skip(i).take(2).indexed) ...[
+                        if (n > 0) const SizedBox(width: 10),
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            key: Key('demo-${a.peran.kode}'),
+                            style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14)),
+                            onPressed: _proses ? null : () => _masukDengan(a.kode, a.pin),
+                            icon: Icon(_ikonPeran(a.peran)),
+                            label: FittedBox(fit: BoxFit.scaleDown, child: Text(_namaPeran(a.peran))),
+                          ),
+                        ),
+                      ],
+                    ]),
+                  ],
+                  const SizedBox(height: 28),
+                  Text('Masuk dengan akun', style: t.textTheme.titleMedium),
+                  const SizedBox(height: 14),
+                ],
                 TextField(
                   key: const Key('isian-kode'),
                   controller: _kode,
@@ -76,9 +122,10 @@ class _LayarMasukState extends ConsumerState<LayarMasuk> {
                   keyboardType: TextInputType.number,
                   maxLength: 6,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  decoration: const InputDecoration(labelText: 'PIN (6 angka)', prefixIcon: Icon(Icons.lock_outline)),
+                  decoration: const InputDecoration(labelText: 'PIN (6 angka)', counterText: '', prefixIcon: Icon(Icons.lock_outline)),
                   onSubmitted: (_) => _masuk(),
                 ),
+                const SizedBox(height: 16),
                 if (_galat != null)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
@@ -93,7 +140,6 @@ class _LayarMasukState extends ConsumerState<LayarMasuk> {
                 const SizedBox(height: 16),
                 Text(
                   'Tanpa sinyal tetap bisa masuk jika ponsel ini pernah dipakai masuk dengan sinyal dalam 14 hari terakhir.',
-                  textAlign: TextAlign.center,
                   style: t.textTheme.bodySmall,
                 ),
                 const SizedBox(height: 8),
@@ -108,12 +154,26 @@ class _LayarMasukState extends ConsumerState<LayarMasuk> {
                 ),
               ]),
             ),
-          ),
+          ]),
         ),
       ),
     );
   }
 }
+
+String _namaPeran(Peran p) => switch (p) {
+      Peran.agen => 'Agen',
+      Peran.gudang => 'Gudang',
+      Peran.keuangan => 'Keuangan',
+      Peran.pengurus => 'Pengurus',
+    };
+
+IconData _ikonPeran(Peran p) => switch (p) {
+      Peran.agen => Icons.add_shopping_cart,
+      Peran.gudang => Icons.warehouse_outlined,
+      Peran.keuangan => Icons.payments_outlined,
+      Peran.pengurus => Icons.dashboard_outlined,
+    };
 
 /// Mengatur alamat server (demo dengan laptop lewat hotspot atau tunnel).
 class DialogServer extends ConsumerStatefulWidget {
@@ -182,7 +242,7 @@ class _DialogServerState extends ConsumerState<DialogServer> {
             padding: const EdgeInsets.only(top: 12),
             child: Text(_status!,
                 key: const Key('status-server'),
-                style: TextStyle(color: _berhasil ? t.colorScheme.primary : t.colorScheme.error)),
+                style: TextStyle(color: _berhasil ? Warna.sukses : t.colorScheme.error)),
           ),
       ]),
       actions: [

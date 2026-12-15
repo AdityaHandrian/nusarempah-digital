@@ -16,6 +16,8 @@ import 'package:shelf/shelf_io.dart' as io;
 /// - `NR_PIN_AWAL` (opsional): PIN untuk akun awal di `NR_ACUAN`.
 /// - `NR_DEMO_PIN` (opsional): jika diisi, server mengisi data contoh demo
 ///   (fiktif) bila belum ada, dengan PIN ini untuk semua akun demo.
+/// - `NR_DEMO_MASUK_CEPAT` (opsional, `1`): aplikasi menampilkan tombol masuk
+///   per peran tanpa mengetik PIN. Jangan dipakai di server internet.
 /// - `PORT` (opsional, bawaan 8080).
 Future<void> main() async {
   final env = Platform.environment;
@@ -42,7 +44,13 @@ Future<void> main() async {
     final r = await isiDataDemo(simpan, pin: pinDemo);
     stdout.writeln(r == null ? 'Data demo sudah ada, tidak diisi ulang.' : 'Data demo diisi: $r');
   }
-  final api = ApiServer(simpan: simpan, token: PenerbitToken(rahasia), demo: pinDemo != null && pinDemo.isNotEmpty);
+  final demo = pinDemo != null && pinDemo.isNotEmpty;
+  final api = ApiServer(
+    simpan: simpan,
+    token: PenerbitToken(rahasia),
+    demo: demo,
+    pinMasukCepat: demo && env['NR_DEMO_MASUK_CEPAT'] == '1' ? pinDemo : null,
+  );
   final port = int.tryParse(env['PORT'] ?? '') ?? 8080;
   final server = await io.serve(const Pipeline().addMiddleware(logRequests()).addHandler(api.handler), InternetAddress.anyIPv4, port);
   stdout.writeln('Server NusaRempah berjalan di port ${server.port}');

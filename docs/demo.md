@@ -15,17 +15,19 @@ Lama demo sekitar 20 menit dengan satu HP Android: babak 1–4 untuk iterasi 1, 
    - penerimaan gudang dengan selisih timbang lebih dari 2%,
    - stock opname dengan selisih sekitar 4%.
 
-Semua akun memakai PIN dari `NR_DEMO_PIN`.
+Semua akun memakai PIN dari `NR_DEMO_PIN`. Bila server dijalankan dengan `demo_laptop.ps1` (tanpa `-Tunnel`), layar masuk juga menampilkan **Masuk cepat (demo)**: satu tombol untuk tiap peran, tanpa mengetik PIN. Sumber foto panduan mutu ada di [kredit-foto.md](kredit-foto.md).
+
+Beranda hanya menampilkan empat menu utama tiap peran. Menu lain ada di balik tombol **Semua menu**.
 
 ## Babak 1: Agen mencatat tanpa sinyal (F1, F2, N1, N5)
 
 Masalah di dokumen: agen di desa sering tidak mendapat sinyal, sehingga pembelian dicatat di nota kertas dan baru direkap berhari-hari kemudian.
 
-1. Masuk sebagai **AGN01**. Tunjukkan bahwa beranda agen hanya berisi Catat Pembelian, Petani, Riwayat, dan Sinkron (N4).
+1. Masuk sebagai **AGN01**. Ketuk **Semua menu** dan tunjukkan bahwa agen tidak punya menu gudang, pembayaran, atau dasbor (N4).
 2. **Aktifkan mode pesawat.**
 3. Buka **Petani → +**, lalu daftarkan petani baru. Tunjukkan bahwa penyimpanan ditolak sebelum kotak persetujuan kebijakan data dicentang (F1, N9).
 4. Buka **Catat Pembelian**:
-   - pilih petani dan komoditas Cengkeh,
+   - pilih petani dan komoditas Cengkeh; lahan asal terpilih sendiri bila hanya satu yang cocok (F11),
    - tekan **Panduan** untuk melihat kriteria dan foto contoh tiap grade, lalu pilih grade,
    - harga per kg terisi sendiri dari tabel harga (F13), jadi agen tidak mengetik harga,
    - tekan **Ambil foto sampel** dan foto cengkeh yang ada (R5),
@@ -80,7 +82,7 @@ Masalah di dokumen: harga dan penilaian mutu berbeda-beda antaragen, sehingga pe
 
 1. Masih sebagai PGR01, buka **Slip**. Setiap pembelian, pembatalan, dan pembayaran membuat slip dari server ke nomor HP petani.
 2. Tunjukkan persentase slip terkirim (target minimal 95%) dan slip yang gagal karena petani tidak punya nomor HP.
-3. Di HP agen (AGN01), buka nota dari babak 1. Bagian **Slip** menunjukkan bahwa slip sudah dikirim oleh server, jadi agen tidak bisa menahannya.
+3. Di HP agen (AGN01), buka nota dari babak 1, lalu ketuk **Rincian nota**. Bagian **Slip** menunjukkan bahwa slip sudah dikirim oleh server, jadi agen tidak bisa menahannya.
 
 ## Babak 7: Pembayaran lewat bank (F5, F6)
 

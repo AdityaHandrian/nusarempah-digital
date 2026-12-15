@@ -7,6 +7,7 @@ import 'package:shelf_router/shelf_router.dart';
 
 import 'aturan_iterasi3.dart';
 import 'dasbor.dart';
+import 'demo.dart';
 import 'keamanan.dart';
 import 'laporan.dart';
 import 'layanan_bayar.dart';
@@ -24,6 +25,7 @@ class ApiServer {
     PembuatSlip? slip,
     DateTime Function()? jam,
     this.demo = false,
+    this.pinMasukCepat,
   })  : _jam = jam ?? (() => DateTime.now().toUtc()),
         slip = slip ?? PembuatSlip(PengirimSlipSimulasi(), jam: jam),
         laporan = Laporan(simpan),
@@ -34,6 +36,11 @@ class ApiServer {
 
   /// Mode demo: data contoh dan simulasi bank boleh dipakai.
   final bool demo;
+
+  /// PIN akun demo untuk tombol "Masuk cepat" di aplikasi. Null berarti
+  /// fitur ini mati. Hanya untuk server demo di laptop: siapa pun yang bisa
+  /// membuka server ini bisa masuk ke akun demonya.
+  final String? pinMasukCepat;
   final PembuatSlip slip;
   late final LayananBayar bayar;
 
@@ -58,6 +65,7 @@ class ApiServer {
       ..get('/v1/sehat', (Request _) => _json({'status': 'ok', 'demo': demo}))
       // UC-01
       ..post('/v1/masuk', _masuk)
+      ..get('/v1/demo/akun', _akunDemo)
       // UC-08 (dan semua UC pencatatan)
       ..post('/v1/sinkron/kirim', _dgnKlaim(_kirim))
       // UC-08
@@ -112,6 +120,18 @@ class ApiServer {
         if (p == null || !p.aktif) return _json({'galat': 'Akun tidak aktif'}, status: 403);
         return f(req, k);
       };
+
+  /// Satu akun contoh tiap peran untuk "Masuk cepat". Hanya di mode demo.
+  Response _akunDemo(Request _) {
+    final pin = pinMasukCepat;
+    if (!demo || pin == null) return _json({'galat': 'Tidak tersedia'}, status: 404);
+    return _json({
+      'pin': pin,
+      'akun': [
+        for (final p in Peran.values) {'kode': DataDemo.akun.firstWhere((a) => a.$3 == p).$1, 'peran': p.kode},
+      ],
+    });
+  }
 
   Future<Response> _masuk(Request req) async {
     final Map<String, Object?> j;

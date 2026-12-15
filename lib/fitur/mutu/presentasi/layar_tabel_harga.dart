@@ -91,10 +91,9 @@ class _BarisGrade extends StatelessWidget {
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
       children: [
         for (final h in akan)
-          ListTile(dense: true, title: Text('Mulai ${Format.tanggal(h.berlakuMulai)}'), trailing: Text(Format.rupiah(h.hargaPerKg)), subtitle: const Text('Akan berlaku')),
+          ListTile(title: Text('Mulai ${Format.tanggal(h.berlakuMulai)}'), trailing: Text(Format.rupiah(h.hargaPerKg)), subtitle: const Text('Akan berlaku')),
         for (final h in riwayat.where((h) => !h.berlakuMulai.isAfter(sekarang)))
           ListTile(
-            dense: true,
             title: Text('${Format.tanggal(h.berlakuMulai)}${h == berlaku ? ' (berlaku)' : ''}'),
             subtitle: h.catatan == null ? null : Text(h.catatan!),
             trailing: Text(Format.rupiah(h.hargaPerKg)),

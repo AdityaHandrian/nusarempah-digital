@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/penyedia.dart';
+import '../../../app/token.dart';
 import '../../../app/widget_umum.dart';
 import '../../../core/format.dart';
 import '../../../core/galat.dart';
@@ -53,7 +54,7 @@ class _LayarOpnameState extends ConsumerState<LayarOpname> {
             BarisInfo('Selisih', '${Format.kg(h.selisihKg)} (${Format.persen(h.selisihPersen)})', tebal: true),
             const SizedBox(height: 8),
             Text(h.memenuhiTargetMov ? 'Selisih ≤ 5%: sesuai target koperasi.' : 'Selisih > 5%: di atas target. Telusuri penyebabnya (penimbangan, susut, pencatatan).',
-                style: TextStyle(color: h.memenuhiTargetMov ? Colors.green.shade800 : Theme.of(c).colorScheme.error, fontWeight: FontWeight.w600)),
+                style: TextStyle(color: h.memenuhiTargetMov ? Warna.sukses : Theme.of(c).colorScheme.error, fontWeight: FontWeight.w600)),
           ]),
           actions: [FilledButton(onPressed: () => Navigator.pop(c), child: const Text('Tutup'))],
         ),
@@ -108,9 +109,9 @@ class _LayarOpnameState extends ConsumerState<LayarOpname> {
         if (riwayat.isEmpty) const Padding(padding: EdgeInsets.all(8), child: Text('Belum ada stock opname.')),
         for (final o in riwayat)
           ListTile(
-            leading: Icon(o.selisihPersen <= 5 ? Icons.check_circle_outline : Icons.warning_amber, color: o.selisihPersen <= 5 ? Colors.green : Colors.orange),
-            title: Text('${o.komoditasId}: selisih ${Format.persen(o.selisihPersen)} (${Format.kg(o.selisihKg)})'),
-            subtitle: Text('${Format.tanggalJam(o.pada)} · sistem ${Format.kg(o.beratSistemKg)}, fisik ${Format.kg(o.beratFisikKg)}${o.disesuaikan ? ' · disesuaikan' : ''}'),
+            leading: Icon(o.selisihPersen <= 5 ? Icons.check_circle_outline : Icons.warning_amber, color: o.selisihPersen <= 5 ? Warna.sukses : Warna.peringatan),
+            title: Text('${o.komoditasId}: selisih ${Format.persen(o.selisihPersen)}'),
+            subtitle: Text('${Format.tanggal(o.pada)}, ${Format.kg(o.selisihKg)}${o.disesuaikan ? ', disesuaikan' : ''}'),
           ),
       ]),
     );

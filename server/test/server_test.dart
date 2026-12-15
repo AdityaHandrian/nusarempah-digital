@@ -54,6 +54,23 @@ Rekaman beli(String id, String petaniId, {num berat = 10, DateTime? pada, int du
     pada: pada);
 
 void main() {
+  test('Masuk cepat hanya dijawab server demo yang mengaktifkannya', () async {
+    Future<(int, String)> minta({required bool demo, String? pin}) async {
+      final api = ApiServer(simpan: PenyimpananMemori(), token: PenerbitToken(rahasiaUji), demo: demo, pinMasukCepat: pin);
+      final r = await api.handler(Request('GET', Uri.parse('http://x/v1/demo/akun')));
+      return (r.statusCode, await r.readAsString());
+    }
+
+    for (final (s, isi) in [await minta(demo: false), await minta(demo: true), await minta(demo: false, pin: '123456')]) {
+      expect(s, 404);
+      expect(isi, isNot(contains('123456')));
+    }
+    final (s, isi) = await minta(demo: true, pin: '123456');
+    expect(s, 200);
+    final akun = ((jsonDecode(isi) as Map)['akun'] as List).map((a) => (a as Map)['kode']);
+    expect(akun, ['AGN01', 'GDG01', 'KEU01', 'PGR01']);
+  });
+
   late Uji u;
   setUp(() async {
     u = Uji();

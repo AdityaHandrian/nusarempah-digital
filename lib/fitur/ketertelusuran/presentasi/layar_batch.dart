@@ -105,15 +105,15 @@ class _KartuKelompokState extends ConsumerState<_KartuKelompok> {
       child: ExpansionTile(
         initiallyExpanded: true,
         title: Text('${k.namaKomoditas} · Grade ${k.grade}', style: const TextStyle(fontWeight: FontWeight.bold)),
-        subtitle: Text('${k.item.length} transaksi · ${Format.kg(k.beratKg)}'),
+        subtitle: Text('${k.item.length} transaksi, ${Format.kg(k.beratKg)}'),
         children: [
           for (final i in k.item)
             CheckboxListTile(
               key: Key('calon-${i.pembelianId}'),
               value: _pilih.contains(i.pembelianId),
               onChanged: (v) => setState(() => v! ? _pilih.add(i.pembelianId) : _pilih.remove(i.pembelianId)),
-              title: Text('${i.petaniNama} · ${Format.kg(i.beratKg)}'),
-              subtitle: Text('Nota ${i.noNota} · diterima ${Format.tanggal(i.diterimaPada)}'),
+              title: Text('${i.petaniNama}, ${Format.kg(i.beratKg)}'),
+              subtitle: Text('Diterima ${Format.tanggal(i.diterimaPada)}'),
             ),
           Padding(
             padding: const EdgeInsets.all(12),
@@ -122,7 +122,7 @@ class _KartuKelompokState extends ConsumerState<_KartuKelompok> {
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
               onPressed: _pilih.isEmpty || _sibuk ? null : _bentuk,
               icon: const Icon(Icons.inventory_2_outlined),
-              label: Text('Bentuk batch (${_pilih.length} · ${Format.kg(berat)})'),
+              label: Text('Bentuk batch (${_pilih.length} transaksi, ${Format.kg(berat)})'),
             ),
           ),
         ],
@@ -160,8 +160,8 @@ class KartuBatch extends StatelessWidget {
         leading: Icon(b.sudahDikirim ? Icons.local_shipping_outlined : Icons.qr_code_2, size: 32),
         title: Text(b.kode, style: const TextStyle(fontWeight: FontWeight.bold)),
         subtitle: Text([
-          '${b.namaKomoditas} · Grade ${b.grade} · ${Format.kg(b.beratKg)} · ${b.jumlahTransaksi} transaksi',
-          if (b.noSuratJalan != null) 'Dikirim ${b.noSuratJalan}' else 'Dibentuk ${Format.tanggal(b.dibentukPada)} · ${b.kecamatan}',
+          '${b.namaKomoditas}, Grade ${b.grade}, ${Format.kg(b.beratKg)}',
+          if (b.noSuratJalan != null) 'Dikirim ${b.noSuratJalan}' else 'Dibentuk ${Format.tanggal(b.dibentukPada)}',
           if (!b.terkirimKeServer) 'Belum tersinkron',
         ].join('\n')),
         isThreeLine: true,

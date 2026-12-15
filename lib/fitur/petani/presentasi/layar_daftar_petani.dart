@@ -63,7 +63,7 @@ class LayarDaftarPetani extends ConsumerWidget {
                       return ListTile(
                         leading: CircleAvatar(child: Text(p.nama.characters.first.toUpperCase())),
                         title: Text(p.nama, style: const TextStyle(fontWeight: FontWeight.w600)),
-                        subtitle: Text('${p.kode} · ${p.desa}${p.kelompokTani == null ? '' : ' · ${p.kelompokTani}'}'),
+                        subtitle: Text('${p.desa}, ${p.kode}'),
                         trailing: p.seqServer == null ? const Tooltip(message: 'Belum terkirim', child: Icon(Icons.cloud_upload_outlined)) : null,
                         onTap: () => pilih
                             ? Navigator.of(context).pop(p)

@@ -58,9 +58,9 @@ class JamUji {
 /// Dihubungkan ke klien HTTP tanpa jaringan sungguhan, dan bisa
 /// disimulasikan putus sinyal.
 class ServerUji {
-  ServerUji(this.jam) {
+  ServerUji(this.jam, {bool masukCepat = false}) {
     simpan = PenyimpananMemori(jam: jam.call);
-    api = ApiServer(simpan: simpan, token: PenerbitToken(rahasiaUji), jam: jam.call);
+    api = ApiServer(simpan: simpan, token: PenerbitToken(rahasiaUji), jam: jam.call, demo: masukCepat, pinMasukCepat: masukCepat ? pinUji : null);
   }
 
   final JamUji jam;

@@ -11,7 +11,8 @@ import '../domain/petani.dart';
 import 'layar_form_petani.dart';
 
 final _petaniProvider = FutureProvider.autoDispose.family<Petani?, String>((ref, id) => ref.watch(repoPetaniProvider).ambil(id));
-final _lahanProvider = StreamProvider.autoDispose.family<List<Lahan>, String>((ref, id) => ref.watch(repoPetaniProvider).tontonLahan(id));
+/// Lahan aktif milik satu petani.
+final lahanPetaniProvider = StreamProvider.autoDispose.family<List<Lahan>, String>((ref, id) => ref.watch(repoPetaniProvider).tontonLahan(id));
 final _riwayatProvider =
     StreamProvider.autoDispose.family<List<Pembelian>, String>((ref, id) => ref.watch(repoPembelianProvider).tonton(petaniId: id, batas: 50));
 
@@ -58,7 +59,7 @@ class LayarDetailPetani extends ConsumerWidget {
   }
 
   Widget _tabData(BuildContext context, WidgetRef ref, Petani p, bool boleh) {
-    final lahan = ref.watch(_lahanProvider(petaniId)).valueOrNull ?? const [];
+    final lahan = ref.watch(lahanPetaniProvider(petaniId)).valueOrNull ?? const [];
     return ListView(padding: const EdgeInsets.all(16), children: [
       BarisInfo('Kode', p.kode),
       BarisInfo('Desa', p.desa),
@@ -71,7 +72,7 @@ class LayarDetailPetani extends ConsumerWidget {
       const Divider(height: 32),
       Row(children: [
         Expanded(child: Text('Lahan (${lahan.length})', style: Theme.of(context).textTheme.titleMedium)),
-        if (boleh) TextButton.icon(onPressed: () => _formLahan(context, ref, p), icon: const Icon(Icons.add), label: const Text('Tambah lahan')),
+        if (boleh) TextButton.icon(onPressed: () => tampilkanFormLahan(context, ref, p), icon: const Icon(Icons.add), label: const Text('Tambah lahan')),
       ]),
       if (lahan.isEmpty) const Padding(padding: EdgeInsets.all(8), child: Text('Belum ada data lahan.')),
       for (final l in lahan)
@@ -79,8 +80,8 @@ class LayarDetailPetani extends ConsumerWidget {
           child: ListTile(
             leading: const Icon(Icons.park_outlined),
             title: Text(l.nama),
-            subtitle: Text('${l.desa} · ${Format.kg(l.luasHa).replaceAll('kg', 'ha')} · ${l.komoditas}${l.jumlahPohon == null ? '' : ' · ${l.jumlahPohon} pohon'}'),
-            onTap: boleh ? () => _formLahan(context, ref, p, lahan: l) : null,
+            subtitle: Text('${l.desa}, ${Format.kg(l.luasHa).replaceAll('kg', 'ha')}, ${l.komoditas}${l.jumlahPohon == null ? '' : ', ${l.jumlahPohon} pohon'}'),
+            onTap: boleh ? () => tampilkanFormLahan(context, ref, p, lahan: l) : null,
           ),
         ),
     ]);
@@ -96,22 +97,23 @@ class LayarDetailPetani extends ConsumerWidget {
           : ListView(children: [
               for (final b in l)
                 ListTile(
-                  title: Text('${b.komoditas} · ${Format.kg(b.beratBersihKg)} · ${Format.rupiah(b.totalRp)}'),
-                  subtitle: Text('${b.noNota} · ${Format.tanggalJam(b.dicatatPada)} · ${b.status.label}'),
+                  title: Text('${b.komoditas}, ${Format.kg(b.beratBersihKg)}, ${Format.rupiah(b.totalRp)}'),
+                  subtitle: Text('${b.noNota}, ${Format.tanggalJam(b.dicatatPada)}, ${b.status.label}'),
                 ),
             ]),
     );
   }
+}
 
-  Future<void> _formLahan(BuildContext context, WidgetRef ref, Petani p, {Lahan? lahan}) async {
-    final komoditas = await ref.read(daftarKomoditasProvider.future);
-    if (!context.mounted) return;
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (c) => _FormLahan(petani: p, lahan: lahan, komoditas: komoditas),
-    );
-  }
+/// Formulir tambah atau ubah lahan, dipakai juga saat mencatat pembelian.
+Future<void> tampilkanFormLahan(BuildContext context, WidgetRef ref, Petani p, {Lahan? lahan}) async {
+  final komoditas = await ref.read(daftarKomoditasProvider.future);
+  if (!context.mounted) return;
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (c) => _FormLahan(petani: p, lahan: lahan, komoditas: komoditas),
+  );
 }
 
 class _FormLahan extends ConsumerStatefulWidget {

@@ -47,7 +47,7 @@ class LayarRiwayatPembelian extends ConsumerWidget {
               return Column(children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                  child: Text('${l.length} transaksi · ${Format.kg(total)} (tanpa yang dibatalkan)'),
+                  child: Text('${l.length} transaksi, ${Format.kg(total)} (tanpa yang dibatalkan)'),
                 ),
                 Expanded(
                   child: ListView.separated(
@@ -65,16 +65,12 @@ class LayarRiwayatPembelian extends ConsumerWidget {
                           },
                           color: batal ? Theme.of(context).colorScheme.error : null,
                         ),
-                        title: Text('${b.petaniNama} · ${b.komoditas}',
+                        title: Text(b.petaniNama,
                             style: TextStyle(decoration: batal ? TextDecoration.lineThrough : null, fontWeight: FontWeight.w600)),
-                        subtitle: Text('${b.noNota} · ${Format.tanggalJam(b.dicatatPada)}${b.grade == null ? '' : ' · mutu ${b.grade}'}\n'
-                            '${b.status.label}${b.tersinkron ? '' : ' · belum terkirim'}'
-                            '${b.status == StatusPembelian.diterimaGudang ? ' · ${b.statusBayar.label}' : ''}'),
+                        subtitle: Text('${b.komoditas}${b.grade == null ? '' : ' ${b.grade}'}, ${Format.kg(b.beratBersihKg)}\n'
+                            '${b.status == StatusPembelian.diterimaGudang ? b.statusBayar.label : b.status.label}${b.tersinkron ? '' : ', belum terkirim'}'),
                         isThreeLine: true,
-                        trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                          Text(Format.kg(b.beratBersihKg), style: const TextStyle(fontWeight: FontWeight.bold)),
-                          Text(Format.rupiah(b.totalRp)),
-                        ]),
+                        trailing: Text(Format.rupiah(b.totalRp), style: const TextStyle(fontWeight: FontWeight.bold)),
                         onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => LayarNota(pembelianId: b.id))),
                       );
                     },

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/penyedia.dart';
+import '../../../app/token.dart';
 import '../../../app/widget_umum.dart';
 import '../../../core/format.dart';
 import '../domain/ketertelusuran.dart';
@@ -63,7 +64,7 @@ class _LayarUjiTelusurState extends ConsumerState<LayarUjiTelusur> {
           const SizedBox(height: 8),
           Text('Sampel (${_sampel!.length}). Buka tiap batch lalu catat hasilnya.', style: Theme.of(context).textTheme.titleSmall),
           for (final b in _sampel!)
-            KartuBatch(b, trailing: diuji.contains(b.id) ? const Icon(Icons.check_circle, color: Colors.green) : const Icon(Icons.chevron_right)),
+            KartuBatch(b, trailing: diuji.contains(b.id) ? const Icon(Icons.check_circle, color: Warna.sukses) : const Icon(Icons.chevron_right)),
         ],
         const SizedBox(height: 12),
         Text('Riwayat uji', style: Theme.of(context).textTheme.titleMedium),
@@ -77,7 +78,7 @@ class _LayarUjiTelusurState extends ConsumerState<LayarUjiTelusur> {
                     ListTile(
                       leading: Icon(u.terlacak ? Icons.check_circle_outline : Icons.cancel_outlined),
                       title: Text(u.kodeBatch),
-                      subtitle: Text([Format.tanggal(u.pada), ?u.catatan].join(' · ')),
+                      subtitle: Text([Format.tanggal(u.pada), ?u.catatan].join(', ')),
                       onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => LayarJejakBatch(batchId: u.batchId))),
                     ),
                 ],

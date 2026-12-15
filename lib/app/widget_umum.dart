@@ -5,6 +5,7 @@ import '../core/format.dart';
 import '../core/galat.dart';
 import '../core/konfigurasi.dart';
 import 'penyedia.dart';
+import 'token.dart';
 
 /// Pesan kesalahan yang dimengerti pengguna (N7). Kesalahan tak terduga
 /// tidak menampilkan detail teknis.
@@ -20,40 +21,178 @@ void tampilkanPesan(BuildContext context, String pesan, {bool galat = false}) {
     ));
 }
 
-/// Tombol menu besar dengan ikon dan label (N7).
+/// Baris menu: ikon, nama, dan panah. Seluruh baris bisa diketuk (N7).
 class TombolMenu extends StatelessWidget {
-  const TombolMenu({super.key, required this.ikon, required this.label, required this.onTap, this.warna});
+  const TombolMenu({super.key, required this.ikon, required this.label, required this.onTap});
   final IconData ikon;
   final String label;
   final VoidCallback onTap;
-  final Color? warna;
 
   @override
-  Widget build(BuildContext context) {
-    final s = Theme.of(context).colorScheme;
-    return Material(
-      color: warna ?? s.primaryContainer,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+  Widget build(BuildContext context) => InkWell(
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(ikon, size: 40, color: s.onPrimaryContainer),
-            const SizedBox(height: 6),
-            Flexible(
-              child: Text(label,
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: s.onPrimaryContainer, height: 1.15)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 54),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            child: Row(children: [
+              Icon(ikon, size: 26, color: Warna.cokelat),
+              const SizedBox(width: 16),
+              Expanded(child: Text(label, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600, height: 1.2))),
+              const Icon(Icons.chevron_right, color: Warna.garisIsian),
+            ]),
+          ),
+        ),
+      );
+}
+
+/// Tugas utama peran, satu per beranda: paling besar dan paling atas.
+class TombolUtama extends StatelessWidget {
+  const TombolUtama({super.key, required this.ikon, required this.label, required this.onTap});
+  final IconData ikon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+        color: Warna.krem,
+        borderRadius: BorderRadius.circular(Sudut.besar),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(Sudut.besar),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+            child: Row(children: [
+              Icon(ikon, size: 40, color: Warna.cokelat),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(label, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.15, color: Warna.cokelatTua)),
+              ),
+              const Icon(Icons.arrow_forward, size: 28, color: Warna.cokelat),
+            ]),
+          ),
+        ),
+      );
+}
+
+enum NadaStatus {
+  baik(Warna.sukses, Warna.suksesLembut, Icons.check_circle),
+  waspada(Warna.peringatan, Warna.peringatanLembut, Icons.trending_up),
+  buruk(Warna.bahaya, Warna.bahayaLembut, Icons.warning_amber),
+  netral(Warna.tintaRedup, Warna.panel, Icons.help_outline);
+
+  const NadaStatus(this.warna, this.latar, this.ikon);
+  final Color warna;
+  final Color latar;
+  final IconData ikon;
+}
+
+/// Status selalu ikon dan kata, tidak pernah warna saja (N7).
+class LabelStatus extends StatelessWidget {
+  const LabelStatus(this.label, this.nada, {super.key});
+  final String label;
+  final NadaStatus nada;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.fromLTRB(8, 4, 10, 4),
+        decoration: BoxDecoration(color: nada.latar, borderRadius: BorderRadius.circular(Sudut.kecil)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(nada.ikon, size: 18, color: nada.warna),
+          const SizedBox(width: 6),
+          Flexible(child: Text(label, style: TextStyle(fontSize: 15, height: 1.2, fontWeight: FontWeight.w600, color: nada.warna))),
+        ]),
+      );
+}
+
+/// Nota timbang: berat x harga = total. Dipakai saat mencatat (angkanya
+/// berubah selagi diketik) dan di nota, jadi agen dan petani melihat hitungan
+/// yang sama.
+class NotaTimbang extends StatelessWidget {
+  const NotaTimbang({super.key, this.kepala, required this.baris, required this.labelTotal, required this.total, this.kaki});
+  final Widget? kepala;
+  final List<Widget> baris;
+  final String labelTotal;
+  final String total;
+  final Widget? kaki;
+
+  @override
+  Widget build(BuildContext context) => ClipPath(
+        clipper: const _TepiSobek(),
+        child: Container(
+          color: Warna.krem,
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            if (kepala != null) ...[kepala!, const Divider(color: Warna.garisIsian)],
+            ...baris,
+            const Divider(color: Warna.garisIsian),
+            Text(labelTotal, style: const TextStyle(fontSize: 16, color: Warna.tintaRedup)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(total,
+                  style: const TextStyle(fontSize: 40, height: 1.15, fontWeight: FontWeight.w700, color: Warna.cokelatTua, fontFeatures: angkaTabel)),
             ),
+            if (kaki != null) ...[const SizedBox(height: 8), kaki!],
           ]),
         ),
-      ),
-    );
+      );
+}
+
+/// Tepi bawah bergerigi seperti kertas nota yang disobek.
+class _TepiSobek extends CustomClipper<Path> {
+  const _TepiSobek();
+  @override
+  Path getClip(Size size) {
+    const tinggi = 8.0;
+    final n = (size.width / 14).round().clamp(1, 1000);
+    final l = size.width / n;
+    final p = Path()
+      ..lineTo(size.width, 0)
+      ..lineTo(size.width, size.height - tinggi);
+    for (var i = n; i > 0; i--) {
+      p
+        ..lineTo(l * (i - 0.5), size.height)
+        ..lineTo(l * (i - 1), size.height - tinggi);
+    }
+    return p..close();
   }
+
+  @override
+  bool shouldReclip(_TepiSobek oldClipper) => false;
+}
+
+/// Baris nota: label di kiri, angka rata kanan.
+class BarisNota extends StatelessWidget {
+  const BarisNota(this.label, this.nilai, {super.key});
+  final String label;
+  final String nilai;
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 5),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(label, style: const TextStyle(fontSize: 16, color: Warna.tintaRedup)),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text(nilai, textAlign: TextAlign.end, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, fontFeatures: angkaTabel)),
+          ),
+        ]),
+      );
+}
+
+/// Rincian yang tidak dibutuhkan setiap kali; terbuka bila diketuk.
+class Rincian extends StatelessWidget {
+  const Rincian(this.judul, this.isi, {super.key});
+  final String judul;
+  final List<Widget> isi;
+  @override
+  Widget build(BuildContext context) => ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        childrenPadding: const EdgeInsets.only(top: 4, bottom: 12),
+        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+        title: Text(judul, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: Warna.cokelat)),
+        children: isi,
+      );
 }
 
 class Kosong extends StatelessWidget {
@@ -86,7 +225,7 @@ class BarisInfo extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           SizedBox(width: 140, child: Text(label, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant))),
-          Expanded(child: Text(nilai, style: TextStyle(fontWeight: tebal ? FontWeight.bold : FontWeight.w500, fontSize: tebal ? 18 : null))),
+          Expanded(child: Text(nilai, style: TextStyle(fontWeight: tebal ? FontWeight.bold : FontWeight.w500, fontSize: tebal ? 18 : null, fontFeatures: angkaTabel))),
         ]),
       );
 }
@@ -113,11 +252,11 @@ class KartuStatusSinkron extends ConsumerWidget {
     } else if (status == null || status.menunggu == 0) {
       judul = 'Semua data sudah terkirim';
       ikon = Icons.cloud_done_outlined;
-      warna = const Color(0xFFDDF2DD);
+      warna = Warna.suksesLembut;
     } else {
       judul = '${status.menunggu} data belum terkirim';
       ikon = Icons.cloud_upload_outlined;
-      warna = terlambat ? s.errorContainer : const Color(0xFFFFF1CC);
+      warna = terlambat ? s.errorContainer : Warna.peringatanLembut;
     }
     // Token ditolak server (mis. kedaluwarsa): data tetap di antrean, cukup masuk lagi.
     final sesiBerakhir = !keadaan.berjalan && keadaan.hasilTerakhir?.galat is GalatOtorisasi;
@@ -144,6 +283,23 @@ class KartuStatusSinkron extends ConsumerWidget {
       if ((status?.ditolak ?? 0) > 0) '${status!.ditolak} data ditolak server, lihat detail.',
       if (keadaan.hasilTerakhir?.galat != null && !keadaan.berjalan) keadaan.hasilTerakhir!.galat!.pesan,
     ];
+    // Semua aman: cukup satu baris tenang. Kartu besar hanya bila perlu tindakan.
+    if (!keadaan.berjalan && status != null && status.menunggu == 0 && terakhir != null && sub.length == 1) {
+      return InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Row(children: [
+            const SizedBox(width: 4),
+            const Icon(Icons.cloud_done_outlined, color: Warna.sukses, size: 24),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text('Semua terkirim, ${Format.tanggalJam(terakhir)}', style: const TextStyle(fontSize: 16, color: Warna.tintaRedup)),
+            ),
+          ]),
+        ),
+      );
+    }
     return Card(
       color: warna,
       child: ListTile(
@@ -174,7 +330,7 @@ class IsianAngka extends StatelessWidget {
         key: kunci,
         controller: controller,
         keyboardType: TextInputType.numberWithOptions(decimal: desimal),
-        style: TextStyle(fontSize: besar ? 26 : 18, fontWeight: besar ? FontWeight.bold : null),
+        style: TextStyle(fontFeatures: angkaTabel, fontSize: besar ? 30 : 18, fontWeight: besar ? FontWeight.bold : null),
         decoration: InputDecoration(labelText: label, suffixText: akhiran, errorText: galat),
         onChanged: onChanged,
       );

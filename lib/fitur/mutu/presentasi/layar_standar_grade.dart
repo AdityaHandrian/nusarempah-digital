@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/penyedia.dart';
+import '../../../app/token.dart';
 import '../../../app/widget_umum.dart';
 import '../../../core/galat.dart';
 import '../../autentikasi/domain/pengguna.dart';
@@ -42,7 +43,7 @@ class LayarStandarGrade extends ConsumerWidget {
               return ListView(padding: const EdgeInsets.fromLTRB(12, 12, 12, 88), children: [
                 if (l.any((g) => g.kriteria.startsWith('CONTOH')))
                   const Card(
-                    color: Color(0xFFFFF1CC),
+                    color: Warna.peringatanLembut,
                     child: ListTile(
                       leading: Icon(Icons.info_outline),
                       title: Text('Kriteria bertanda CONTOH menunggu standar resmi dari petugas mutu.'),
@@ -62,7 +63,7 @@ class LayarStandarGrade extends ConsumerWidget {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              Text('${nama[g.komoditas] ?? g.komoditas} · ${g.grade}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                              Text('${nama[g.komoditas] ?? g.komoditas}, ${g.grade}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                               Text(g.nama),
                               const SizedBox(height: 4),
                               Text(g.kriteria),

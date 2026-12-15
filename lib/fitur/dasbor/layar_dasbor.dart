@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:nusarempah_protokol/protokol.dart';
 
 import '../../app/penyedia.dart';
+import '../../app/token.dart';
 import '../../app/widget_umum.dart';
 import '../../core/format.dart';
 import 'layanan_dasbor.dart';
@@ -35,22 +37,29 @@ class LayarDasbor extends ConsumerWidget {
         child: d.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => ListView(children: [Kosong('${pesanGalat(e)}\nDasbor butuh sinyal. Tarik ke bawah untuk mencoba lagi.')]),
-          data: (d) => ListView(padding: const EdgeInsets.all(12), children: [
-            Wrap(spacing: 12, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              const Text('Bulan:'),
+          data: (d) => ListView(padding: const EdgeInsets.all(16), children: [
+            _Ringkas(d),
+            Row(children: [
+              const Text('Bulan'),
+              const SizedBox(width: 12),
               DropdownButton<String>(
                 key: const Key('pilih-bulan'),
                 value: d.bulan,
-                items: [for (final b in {...d.bulanTersedia, d.bulan}.toList()..sort((a, b) => b.compareTo(a))) DropdownMenuItem(value: b, child: Text(b))],
+                style: Theme.of(context).textTheme.titleMedium,
+                items: [
+                  for (final b in {...d.bulanTersedia, d.bulan}.toList()..sort((a, b) => b.compareTo(a)))
+                    DropdownMenuItem(value: b, child: Text(_namaBulan(b))),
+                ],
                 onChanged: (b) => ref.read(_bulanProvider.notifier).state = b,
               ),
-              _Ringkas(d),
             ]),
-            for (final n in d.indikator) _KartuIndikator(n),
             const SizedBox(height: 8),
-            FilledButton.tonalIcon(
+            const Divider(height: 1),
+            for (final n in d.indikator) _KartuIndikator(n),
+            const SizedBox(height: 20),
+            OutlinedButton.icon(
               key: const Key('isi-angka'),
-              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56)),
               onPressed: () async {
                 final ubah = await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => LayarIsiAngka(data: d)));
                 if (ubah ?? false) ref.invalidate(_dasborProvider);
@@ -71,8 +80,18 @@ class _Ringkas extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final capai = d.indikator.where((i) => i.status == 'target_6_bulan').length;
-    return Chip(key: const Key('ringkas-target'), label: Text('$capai/${d.indikator.length} capai target 6 bln'));
+    final t = Theme.of(context).textTheme;
+    return Column(key: const Key('ringkas-target'), crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text('$capai dari ${d.indikator.length}', style: t.displaySmall!.copyWith(fontWeight: FontWeight.w700, color: Warna.cokelat, height: 1.1)),
+      Text('indikator capai target 6 bulan', style: t.bodyLarge),
+    ]);
   }
+}
+
+/// "2027-03" menjadi "Maret 2027".
+String _namaBulan(String b) {
+  final t = DateTime.tryParse('$b-01');
+  return t == null ? b : DateFormat('MMMM yyyy', 'id_ID').format(t);
 }
 
 String _nilai(IndikatorMov m, num? v) {
@@ -89,32 +108,38 @@ class _KartuIndikator extends StatelessWidget {
   Widget build(BuildContext context) {
     final m = n.indikator;
     final w = Theme.of(context).colorScheme;
-    final (warna, label, ikon) = switch (n.status) {
-      'target_6_bulan' => (w.primaryContainer, 'Capai target 6 bulan', Icons.check_circle),
-      'target_3_bulan' => (w.secondaryContainer, 'Capai target 3 bulan', Icons.trending_up),
-      'belum_tercapai' => (w.errorContainer, 'Belum capai target', Icons.warning_amber),
-      _ => (w.surfaceContainerHighest, 'Belum ada data', Icons.help_outline),
+    final (nada, label) = switch (n.status) {
+      'target_6_bulan' => (NadaStatus.baik, 'Capai target 6 bulan'),
+      'target_3_bulan' => (NadaStatus.waspada, 'Capai target 3 bulan'),
+      'belum_tercapai' => (NadaStatus.buruk, 'Belum capai target'),
+      _ => (NadaStatus.netral, 'Belum ada data'),
     };
     final arah = m.arah == ArahTarget.paling ? '≤' : '≥';
     final r = n.rincian;
-    return Card(
+    return DecoratedBox(
       key: Key('indikator-${m.kode}'),
+      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Warna.garis))),
       child: ExpansionTile(
-        leading: Icon(ikon, size: 32),
-        title: Text(m.nama, style: const TextStyle(fontWeight: FontWeight.bold)),
-        subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(_nilai(m, n.nilai), key: Key('nilai-${m.kode}'), style: Theme.of(context).textTheme.headlineSmall),
-          Text('Target 3 bln ${n.target3 == null ? '–' : '$arah ${_nilai(m, n.target3)}'} · 6 bln $arah ${_nilai(m, n.target6)}'),
-          const SizedBox(height: 4),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(color: warna, borderRadius: BorderRadius.circular(8)),
-            child: Text(label),
-          ),
+        shape: const Border(),
+        collapsedShape: const Border(),
+        tilePadding: const EdgeInsets.symmetric(vertical: 2),
+        title: Row(children: [
+          Icon(nada.ikon, color: nada.warna, size: 24, semanticLabel: label),
+          const SizedBox(width: 12),
+          Expanded(child: Text(m.nama, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600))),
+          const SizedBox(width: 12),
+          Text(_nilai(m, n.nilai),
+              key: Key('nilai-${m.kode}'),
+              style: const TextStyle(fontSize: 22, height: 1.2, fontWeight: FontWeight.w700, fontFeatures: angkaTabel)),
         ]),
-        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        subtitle: nada == NadaStatus.baik
+            ? null
+            : Padding(padding: const EdgeInsets.only(left: 36), child: Text(label, style: TextStyle(color: nada.warna))),
+        childrenPadding: const EdgeInsets.only(bottom: 16),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          BarisInfo('Target 6 bulan', '$arah ${_nilai(m, n.target6)}'),
+          if (n.target3 != null) BarisInfo('Target 3 bulan', '$arah ${_nilai(m, n.target3)}'),
           if (m.baseline != null) BarisInfo('Kondisi awal', _nilai(m, m.baseline)),
           BarisInfo('Penanggung jawab', m.penanggungJawab),
           if (n.catatan != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(n.catatan!)),
@@ -124,7 +149,7 @@ class _KartuIndikator extends StatelessWidget {
             const SizedBox(height: 8),
             const Text('Penyebab penolakan (Pareto):', style: TextStyle(fontWeight: FontWeight.bold)),
             for (final a in p.cast<Map<String, Object?>>())
-              BarisInfo('${a['label']} (${a['kejadian']}×)', '${Format.kg(a['kg']! as num)} · kumulatif ${Format.persen(a['persen_kumulatif']! as num)}'),
+              BarisInfo('${a['label']} (${a['kejadian']}×)', '${Format.kg(a['kg']! as num)}, kumulatif ${Format.persen(a['persen_kumulatif']! as num)}'),
           ],
           if (r['biaya_cloud_melebihi_batas'] == true)
             Card(

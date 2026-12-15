@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:nusarempah_protokol/protokol.dart';
 
 import '../../app/penyedia.dart';
+import '../../app/token.dart';
 import '../../app/widget_umum.dart';
 import '../akun/layar_akun.dart';
 import '../autentikasi/domain/pengguna.dart';
@@ -26,73 +29,82 @@ import '../stok/presentasi/layar_penerimaan.dart';
 import '../stok/presentasi/layar_stok.dart';
 
 /// Beranda: menu sesuai peran (N4), status sinkron selalu terlihat (N2).
-class LayarBeranda extends ConsumerWidget {
+class LayarBeranda extends ConsumerStatefulWidget {
   const LayarBeranda({super.key});
+  @override
+  ConsumerState<LayarBeranda> createState() => _LayarBerandaState();
+}
+
+class _LayarBerandaState extends ConsumerState<LayarBeranda> {
+  bool _semua = false;
 
   void _buka(BuildContext context, Widget layar) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => layar));
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final k = ref.watch(sesiProvider)!;
     final p = k.pengguna;
-    final menu = <Widget>[
-      if (HakAkses.catatPembelian(p.peran))
-        TombolMenu(
-            key: const Key('menu-catat'),
-            ikon: Icons.add_shopping_cart,
-            label: 'Catat Pembelian',
-            warna: Theme.of(context).colorScheme.tertiaryContainer,
-            onTap: () => _buka(context, const LayarCatatPembelian())),
-      if (HakAkses.prosesPembayaran(p.peran))
-        TombolMenu(
-            key: const Key('menu-bayar'),
-            ikon: Icons.payments_outlined,
-            label: 'Pembayaran',
-            warna: Theme.of(context).colorScheme.tertiaryContainer,
-            onTap: () => _buka(context, const LayarPembayaran())),
-      if (HakAkses.kelolaGudang(p.peran))
-        TombolMenu(key: const Key('menu-terima'), ikon: Icons.move_to_inbox, label: 'Terima Barang', onTap: () => _buka(context, const LayarPenerimaan())),
-      if (HakAkses.lihatStok(p.peran))
-        TombolMenu(key: const Key('menu-stok'), ikon: Icons.warehouse_outlined, label: 'Stok Gudang', onTap: () => _buka(context, const LayarStok())),
-      if (HakAkses.kelolaGudang(p.peran))
-        TombolMenu(key: const Key('menu-opname'), ikon: Icons.fact_check_outlined, label: 'Stock Opname', onTap: () => _buka(context, const LayarOpname())),
-      if (HakAkses.lihatDasbor(p.peran))
-        TombolMenu(
-            key: const Key('menu-dasbor'),
-            ikon: Icons.dashboard_outlined,
-            label: 'Dasbor MOV',
-            warna: Theme.of(context).colorScheme.tertiaryContainer,
-            onTap: () => _buka(context, const LayarDasbor())),
-      if (HakAkses.telusuriBatch(p.peran))
-        TombolMenu(key: const Key('menu-batch'), ikon: Icons.qr_code_2, label: 'Batch & Label QR', onTap: () => _buka(context, const LayarBatch())),
-      if (HakAkses.telusuriBatch(p.peran))
-        TombolMenu(key: const Key('menu-telusur'), ikon: Icons.qr_code_scanner, label: 'Telusuri Batch', onTap: () => _buka(context, const LayarTelusur())),
-      if (HakAkses.lihatPengiriman(p.peran))
-        TombolMenu(key: const Key('menu-kirim'), ikon: Icons.local_shipping_outlined, label: 'Pengiriman', onTap: () => _buka(context, const LayarPengiriman())),
-      if (HakAkses.catatUjiTelusur(p.peran))
-        TombolMenu(key: const Key('menu-uji-telusur'), ikon: Icons.fact_check, label: 'Uji Telusur', onTap: () => _buka(context, const LayarUjiTelusur())),
-      if (HakAkses.lihatUjiSilang(p.peran))
-        TombolMenu(key: const Key('menu-uji'), ikon: Icons.rule, label: 'Uji Silang', onTap: () => _buka(context, const LayarUjiSilang())),
-      TombolMenu(key: const Key('menu-harga'), ikon: Icons.price_change_outlined, label: 'Tabel Harga', onTap: () => _buka(context, const LayarTabelHarga())),
-      TombolMenu(key: const Key('menu-grade'), ikon: Icons.menu_book_outlined, label: 'Panduan Grading', onTap: () => _buka(context, const LayarStandarGrade())),
-      if (HakAkses.lihatSlip(p.peran))
-        TombolMenu(key: const Key('menu-slip'), ikon: Icons.sms_outlined, label: 'Slip ke Petani', onTap: () => _buka(context, const LayarSlip())),
-      if (HakAkses.lihatLaporan(p.peran))
-        TombolMenu(key: const Key('menu-laporan'), ikon: Icons.insights_outlined, label: 'Indikator Uji', onTap: () => _buka(context, const LayarLaporan())),
-      if (HakAkses.ekspor(p.peran))
-        TombolMenu(key: const Key('menu-ekspor'), ikon: Icons.download_outlined, label: 'Ekspor CSV', onTap: () => _buka(context, const LayarEkspor())),
-      if (HakAkses.kelolaAkun(p.peran))
-        TombolMenu(key: const Key('menu-akun'), ikon: Icons.manage_accounts_outlined, label: 'Akun', onTap: () => _buka(context, const LayarAkun())),
-      TombolMenu(key: const Key('menu-petani'), ikon: Icons.people_alt_outlined, label: 'Petani', onTap: () => _buka(context, const LayarDaftarPetani())),
-      TombolMenu(
-          key: const Key('menu-riwayat'), ikon: Icons.receipt_long_outlined, label: 'Riwayat Pembelian', onTap: () => _buka(context, const LayarRiwayatPembelian())),
-      TombolMenu(key: const Key('menu-sinkron'), ikon: Icons.sync, label: 'Sinkron', onTap: () => _buka(context, const LayarSinkron())),
+    final grup = <(String, List<_Menu>)>[
+      ('Pembelian', [
+        _Menu('menu-catat', Icons.add_shopping_cart, 'Catat Pembelian', const LayarCatatPembelian(), boleh: HakAkses.catatPembelian(p.peran)),
+        _Menu('menu-petani', Icons.people_alt_outlined, 'Petani', const LayarDaftarPetani(), boleh: true),
+        _Menu('menu-riwayat', Icons.receipt_long_outlined, 'Riwayat Pembelian', const LayarRiwayatPembelian(), boleh: true),
+      ]),
+      ('Gudang', [
+        _Menu('menu-terima', Icons.move_to_inbox, 'Terima Barang', const LayarPenerimaan(), boleh: HakAkses.kelolaGudang(p.peran)),
+        _Menu('menu-stok', Icons.warehouse_outlined, 'Stok Gudang', const LayarStok(), boleh: HakAkses.lihatStok(p.peran)),
+        _Menu('menu-opname', Icons.fact_check_outlined, 'Stock Opname', const LayarOpname(), boleh: HakAkses.kelolaGudang(p.peran)),
+        _Menu('menu-batch', Icons.qr_code_2, 'Batch & Label QR', const LayarBatch(), boleh: HakAkses.telusuriBatch(p.peran)),
+        _Menu('menu-telusur', Icons.qr_code_scanner, 'Telusuri Batch', const LayarTelusur(), boleh: HakAkses.telusuriBatch(p.peran)),
+        _Menu('menu-kirim', Icons.local_shipping_outlined, 'Pengiriman', const LayarPengiriman(), boleh: HakAkses.lihatPengiriman(p.peran)),
+      ]),
+      ('Mutu dan harga', [
+        _Menu('menu-harga', Icons.price_change_outlined, 'Tabel Harga', const LayarTabelHarga(), boleh: true),
+        _Menu('menu-grade', Icons.menu_book_outlined, 'Panduan Grading', const LayarStandarGrade(), boleh: true),
+        _Menu('menu-uji', Icons.rule, 'Uji Silang', const LayarUjiSilang(), boleh: HakAkses.lihatUjiSilang(p.peran)),
+        _Menu('menu-uji-telusur', Icons.fact_check, 'Uji Telusur', const LayarUjiTelusur(), boleh: HakAkses.catatUjiTelusur(p.peran)),
+      ]),
+      ('Pembayaran dan laporan', [
+        _Menu('menu-bayar', Icons.payments_outlined, 'Pembayaran', const LayarPembayaran(), boleh: HakAkses.prosesPembayaran(p.peran)),
+        _Menu('menu-slip', Icons.sms_outlined, 'Slip ke Petani', const LayarSlip(), boleh: HakAkses.lihatSlip(p.peran)),
+        _Menu('menu-dasbor', Icons.dashboard_outlined, 'Dasbor MOV', const LayarDasbor(), boleh: HakAkses.lihatDasbor(p.peran)),
+        _Menu('menu-laporan', Icons.insights_outlined, 'Indikator Uji', const LayarLaporan(), boleh: HakAkses.lihatLaporan(p.peran)),
+        _Menu('menu-ekspor', Icons.download_outlined, 'Ekspor CSV', const LayarEkspor(), boleh: HakAkses.ekspor(p.peran)),
+      ]),
+      ('Ponsel dan akun', [
+        _Menu('menu-sinkron', Icons.sync, 'Sinkron', const LayarSinkron(), boleh: true),
+        _Menu('menu-akun', Icons.manage_accounts_outlined, 'Akun', const LayarAkun(), boleh: HakAkses.kelolaAkun(p.peran)),
+      ]),
     ];
+    // Tugas utama tiap peran, lalu tiga yang paling sering menyertainya.
+    // Menu lain tetap ada di "Semua menu".
+    final pilihan = switch (p.peran) {
+      Peran.agen => ['menu-catat', 'menu-petani', 'menu-riwayat', 'menu-harga'],
+      Peran.gudang => ['menu-terima', 'menu-stok', 'menu-batch', 'menu-kirim'],
+      Peran.keuangan => ['menu-bayar', 'menu-riwayat', 'menu-slip', 'menu-dasbor'],
+      Peran.pengurus => ['menu-dasbor', 'menu-harga', 'menu-laporan', 'menu-akun'],
+    };
+    final semua = {for (final g in grup) for (final m in g.$2) m.kunci: m};
+    final utama = semua[pilihan.first]!;
+    final pintasan = [for (final kunci in pilihan.skip(1)) semua[kunci]!];
+    List<Widget> baris(List<_Menu> l) => [
+          for (final (i, m) in l.indexed) ...[
+            if (i > 0) const Divider(height: 1, indent: 62),
+            TombolMenu(key: Key(m.kunci), ikon: m.ikon, label: m.label, onTap: () => _buka(context, m.layar)),
+          ],
+        ];
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Warna.cokelat,
+        foregroundColor: Warna.krem,
+        systemOverlayStyle: SystemUiOverlayStyle.light,
+        shape: const Border(),
+        toolbarHeight: 80,
+        titleSpacing: 20,
         title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(p.nama, style: const TextStyle(fontSize: 18)),
-          Text('${p.peran.label} · ${p.kecamatan}', style: const TextStyle(fontSize: 13)),
+          Text(p.nama, style: const TextStyle(fontSize: 21, height: 1.25, fontWeight: FontWeight.w700, color: Warna.krem)),
+          Text('${p.peran.label}, ${p.kecamatan}',
+              style: const TextStyle(fontSize: 16, height: 1.3, fontWeight: FontWeight.w400, color: Warna.krem)),
         ]),
         actions: [
           IconButton(
@@ -117,20 +129,48 @@ class LayarBeranda extends ConsumerWidget {
       ),
       body: RefreshIndicator(
         onRefresh: () async => ref.read(pengendaliSinkronProvider.notifier).sinkronkan(),
-        child: ListView(padding: const EdgeInsets.all(16), children: [
-          KartuStatusSinkron(onTap: () => _buka(context, const LayarSinkron())),
-          const SizedBox(height: 12),
-          GridView.count(
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: 1.15,
-            children: menu,
+        child: ListView(padding: EdgeInsets.zero, children: [
+          Container(
+            color: Warna.cokelat,
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+            child: TombolUtama(key: Key(utama.kunci), ikon: utama.ikon, label: utama.label, onTap: () => _buka(context, utama.layar)),
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            child: KartuStatusSinkron(onTap: () => _buka(context, const LayarSinkron())),
+          ),
+          ...baris(pintasan),
+          const SizedBox(height: 12),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: OutlinedButton.icon(
+              key: const Key('menu-semua'),
+              onPressed: () => setState(() => _semua = !_semua),
+              icon: Icon(_semua ? Icons.expand_less : Icons.expand_more),
+              label: Text(_semua ? 'Tutup menu lain' : 'Semua menu'),
+            ),
+          ),
+          if (_semua)
+            for (final (judul, isi) in grup)
+              if (isi.where((m) => m.boleh && !pilihan.contains(m.kunci)).toList() case final l when l.isNotEmpty) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 2),
+                  child: Text(judul, style: const TextStyle(fontSize: 16, color: Warna.tintaRedup)),
+                ),
+                ...baris(l),
+              ],
+          const SizedBox(height: 24),
         ]),
       ),
     );
   }
+}
+
+class _Menu {
+  const _Menu(this.kunci, this.ikon, this.label, this.layar, {required this.boleh});
+  final String kunci;
+  final IconData ikon;
+  final String label;
+  final Widget layar;
+  final bool boleh;
 }

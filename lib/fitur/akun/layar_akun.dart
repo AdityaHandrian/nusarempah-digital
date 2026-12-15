@@ -45,8 +45,8 @@ class LayarAkun extends ConsumerWidget {
             return ListTile(
               key: Key('akun-${a.kode}'),
               leading: CircleAvatar(child: Text(a.kode.substring(0, 1))),
-              title: Text('${a.kode} · ${a.nama}', style: TextStyle(decoration: a.aktif ? null : TextDecoration.lineThrough)),
-              subtitle: Text('${a.peran.label} · ${a.kecamatan}${a.aktif ? '' : ' · NONAKTIF'}${a.terkunci ? ' · terkunci' : ''}'),
+              title: Text('${a.kode}, ${a.nama}', style: TextStyle(decoration: a.aktif ? null : TextDecoration.lineThrough)),
+              subtitle: Text('${a.peran.label}, ${a.kecamatan}${a.aktif ? '' : ', nonaktif'}${a.terkunci ? ', terkunci' : ''}'),
               trailing: PopupMenuButton<String>(
                 key: Key('menu-akun-${a.kode}'),
                 onSelected: (v) => _aksi(context, ref, a, v),
